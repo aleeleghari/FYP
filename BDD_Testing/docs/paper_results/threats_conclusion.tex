@@ -1,0 +1,119 @@
+% =====================================================================
+% Sections 8 (Threats to Validity) and 9 (Conclusion) for
+% "NLP based Mapping of BDD Specification to its Implementation for
+%  Detection of Test Smells".
+% Paste in place of the current (empty) Sections 8 and 9.
+% Uses the same citation keys as results_section.tex.
+% =====================================================================
+
+\section{Threats to Validity}
+\label{sec:threats}
+
+We discuss the threats following the usual classification into
+construct, internal, external and conclusion validity.
+
+\paragraph{Construct validity}
+The main threat concerns the reference labels against which detection
+accuracy is measured. No human annotators were available, so the 400
+held-out steps were labelled by two LLM annotators and an LLM adjudicator,
+and the seeded benchmark and the re-worded steps were also written by LLMs.
+LLM labels can share systematic biases with each other and need not match
+what BDD practitioners would consider a smell. We reduced this threat by
+keeping the annotators blind to the tool and to each other, by reporting
+their agreement ($\kappa=0.555$), and by using a second oracle whose truth
+is known by construction (the seeded benchmark), but a human labelling
+study is still needed to confirm the figures. A second threat is that the
+smells themselves are defined in natural language and are partly
+subjective; the moderate agreement between annotators shows that some
+definitions admit more than one reading. One definition, Hard-Coded Data,
+changed after the labels were produced; we therefore report all accuracy
+figures both with and without that type. Finally, for RQ3 the number and
+prevalence of findings is only a proxy for quality and maintainability; we
+did not measure maintenance effort or the effect of refactoring.
+
+\paragraph{Internal validity}
+The rules were refined on a development sample of 400 steps and a
+development seeded benchmark, which can lead to over-fitting. To control
+this, the held-out step sample is disjoint from the development sample,
+the held-out benchmark was written by a different author, its hash was
+recorded before scoring, and we report the scores of the rules frozen
+before the held-out data were produced next to those of the final rules.
+Both versions score alike once Hard-Coded Data is excluded (F1 0.632 and
+0.635), so the later changes have little effect on the held-out scores.
+The development and held-out samples, however, come from the same projects,
+and the rule changes were motivated by those projects, so the prevalence
+figures of RQ3 are measured on projects that influenced the rules. For
+mapping on real projects we used Gauge's own step binding as the oracle,
+which removes human judgement; for re-worded steps the correct
+implementation is known by construction. Errors in our own analysis
+scripts are a further threat; all figures were produced by scripts and
+re-computed from the stored results, and the tool itself is covered by 352
+automated tests.
+
+\paragraph{External validity}
+The evaluation covers four open-source Gauge projects, two of which are
+small (three specifications each), so the prevalence and co-occurrence
+results are dominated by gauge-tests and taiko and partly reflect their
+particular styles. The projects are open source and maintained by the
+Gauge team or its community; industrial specifications, written by
+business analysts or in other domains, may show other smells. The tool
+supports Gauge only, maps Python and Java step code only, and processes
+English text only, so the results do not carry over directly to Cucumber
+and Gherkin or to other languages. The re-worded steps are based on the
+26 implementations of a single project.
+
+\paragraph{Conclusion validity}
+Some samples are small: 85 real steps for comparing mapping modes on the
+held-out sample (where no difference was significant), 78 re-worded steps,
+and four to six cases per smell type in the seeded benchmark, so per-type
+scores have wide uncertainty. We report 95\% bootstrap confidence
+intervals, use exact and non-parametric tests (McNemar, Cochran's $Q$,
+Mann--Whitney, Kruskal--Wallis, Fisher) that make no normality assumption,
+and apply Holm's correction where several methods are compared. The
+co-occurrence analysis tests many pairs of smells; we report it as
+descriptive and note that project membership confounds it.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper presented an approach that maps Gauge BDD specifications to the
+code that implements them using NLP, and detects test smells in the
+specifications and in the mapping. We implemented it as the BDD Smell
+Detector, which checks 58 rule-based smell types and reports orphaned
+steps, weak mappings and unused implementations, and evaluated it on four
+open-source Gauge projects with three oracles.
+
+The results answer our research questions as follows. \emph{RQ1}: when
+steps use the same words as their code, NLP mapping links them almost
+perfectly (100\% on the Python and Java examples and 99.5\% on Gauge's own
+test suite); when the wording differs, Sentence-BERT embeddings are
+significantly more robust than lexical similarity (88.5\% top-1 accuracy
+against 56--67\%, and 1.3\% for exact matching). \emph{RQ2}: on 400
+held-out real steps the detector reaches precision 0.70, recall 0.58 and
+F1 0.635, about the level at which two independent annotators agree, and
+on a blind benchmark of planted smells F1 0.788 with 87.5\% of the planted
+smells found. \emph{RQ3}: specification smells are the norm: they occur in
+every project and in 94.5\% of the specifications, mostly as duplicated
+steps and overloaded scenarios, and they cluster by project style.
+\emph{RQ4}: the main limitations are the subjectivity of natural-language
+smells, keyword rules that miss context outside the step, the fragility
+of lexical mapping on re-worded steps, and an evaluation based on LLM
+labels and few projects. \emph{RQ5}: the tool runs on unmodified Gauge
+projects, presents its findings and traceability in a web dashboard and
+standard report formats, and analyses the largest project within a minute.
+
+Two lessons stand out. First, smell rules must know the framework: rules
+written without regard to Gauge's concepts and parameters reported 2,541
+findings on the four projects, most of them false alarms, against 603 once
+the rules were made Gauge-aware. Second, specifications and code drift
+apart in wording, and sentence-level embeddings are needed to keep the
+link between them when they do.
+
+Future work will (i) validate the reference labels with human annotators,
+ideally BDD practitioners; (ii) judge a step together with its data table
+and scenario context, to improve the weakest rules; (iii) fine-tune
+sentence embeddings on pairs of steps and implementations; (iv) measure the
+effect of refactoring the detected smells on maintenance effort; (v) extend
+the tool to Cucumber and Gherkin and to further step-code languages; and
+(vi) integrate it into continuous integration, so that smells are reported
+on every pull request.

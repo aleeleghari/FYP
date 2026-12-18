@@ -1,0 +1,208 @@
+﻿Spec File,Scenario,Segment,Step Line,Step Text,Keyword,Mapped Implementation,Impl Function,Impl File,Similarity,Confidence,Status
+CustomerLogout.spec,(context),User Action,9,Go to active admin store,,Go to active admin store,(concept),GoToStoreWebsite.cpt,1.0,0.4727,MAPPED
+CustomerLogout.spec,Customer must be able to log out,User Action,13,Sign up as <name> with email <email> and <password>,,Sign up as <name> with email <email> and <password>,signupAs,signUp.py,1.0,0.2875,MAPPED
+CustomerLogout.spec,Customer must be able to log out,User Action,14,Log out,,Log out,(concept),Authentication.cpt,1.0,0.2172,MAPPED
+CustomerSignup.spec,(context),User Action,4,Go to active admin store,,Go to active admin store,(concept),GoToStoreWebsite.cpt,1.0,0.4727,MAPPED
+CustomerSignup.spec,Customer Sign-up,User Action,10,"Sign up a new customer with name ""Jann18"" email ""jann18.doe@example.com"" and ""password""",,Sign up a new customer with name <name> email <email> and <password>,(concept),CustomerSignup.cpt,1.0,0.2875,MAPPED
+CustomerSignup.spec,Customer Sign-up,System Response,11,"Check if the user ""Jann18"" is logged in",,Check if the user <name> is logged in,(concept),Authentication.cpt,1.0,0.3598,MAPPED
+CustomerSignup.spec,Customer Sign-up,User Action,12,See items available for purchase.,,See items available for purchase.,seeItemsAvailableForPurchase,signUp.py,1.0,0.4502,MAPPED
+CustomerSignup.spec,Customer Sign-up,User Action,13,Log out,,Log out,(concept),Authentication.cpt,1.0,0.2172,MAPPED
+LibraryCatalog.spec,Search the catalog by title,User Action,5,Provide the search term <term>,,,,,0.4106,0.0,ORPHANED
+LibraryCatalog.spec,Search the catalog by title,System Response,6,Results list contains <term>,,,,,0.4571,0.0,ORPHANED
+LibraryCatalog.spec,Filter results by category,User Action,15,Choose the category <category>,,,,,0.4117,0.0,ORPHANED
+LibraryCatalog.spec,Filter results by category,Not Identified,16,Every result has category <category>,,,,,0.3443,0.0,ORPHANED
+LibraryCatalog.spec,Reserve a book for pickup,User Action,25,Provide the branch name <branch>,,,,,0.3993,0.0,ORPHANED
+LibraryCatalog.spec,Reserve a book for pickup,User Action,26,Provide the pickup day <day>,,,,,0.4038,0.0,ORPHANED
+LibraryCatalog.spec,Reserve a book for pickup,Not Identified,27,Reservation status is Pending,,,,,0.4379,0.0,ORPHANED
+LibraryCatalog.spec,Return a borrowed book,User Action,35,Provide the drop-off branch <branch>,,,,,0.4687,0.0,ORPHANED
+LibraryCatalog.spec,Return a borrowed book,Not Identified,36,Transaction status is Complete,,,,,0.3753,0.0,ORPHANED
+LibraryCatalog.spec,Renew a borrowed book,User Action,39,Provide the renewal branch <branch>,,,,,0.4234,0.0,ORPHANED
+LibraryCatalog.spec,Renew a borrowed book,Not Identified,40,Renewal status is Extended,,,,,0.4973,0.0,ORPHANED
+PlaceOrder.spec,(context),User Action,4,Go to active admin store,,Go to active admin store,(concept),GoToStoreWebsite.cpt,1.0,0.4727,MAPPED
+PlaceOrder.spec,Buy a book,User Action,10,"Log in with customer name ""ScroogeMcduck"" and ""password""",,Log in with customer name <name> and <password>,(concept),Authentication.cpt,1.0,0.3976,MAPPED
+PlaceOrder.spec,Buy a book,System Response,11,"Place order for ""Beginning Ruby: From Novice to Professional"". The cart should now contain ""1"" items",,Place order for <item>. The cart should now contain <itemcount> items,(concept),PlaceOrder.cpt,1.0,0.3156,MAPPED
+PlaceOrder.spec,Buy a book,User Action,12,Log out,,Log out,(concept),Authentication.cpt,1.0,0.2172,MAPPED
+PlaceOrder.spec,Cart retains items until order is placed,User Action,18,"Log in with customer name ""ScroogeMcduck"" and ""password""",,Log in with customer name <name> and <password>,(concept),Authentication.cpt,1.0,0.3976,MAPPED
+PlaceOrder.spec,Cart retains items until order is placed,User Action,19,"Add ""Beginning Ruby: From Novice to Professional"" and the cart will now contain ""1"" item(s)",,Add <item> and the cart will now contain <itemCount> item(s),(concept),PlaceOrder.cpt,1.0,0.3156,MAPPED
+PlaceOrder.spec,Cart retains items until order is placed,User Action,20,Log out,,Log out,(concept),Authentication.cpt,1.0,0.2172,MAPPED
+PlaceOrder.spec,Cart retains items until order is placed,User Action,22,"Log in with customer name ""ScroogeMcduck"" and ""password""",,Log in with customer name <name> and <password>,(concept),Authentication.cpt,1.0,0.3976,MAPPED
+PlaceOrder.spec,Cart retains items until order is placed,User Action,23,"Add ""The Well-Grounded Rubyist"" and the cart will now contain ""2"" item(s)",,Add <item> and the cart will now contain <itemCount> item(s),(concept),PlaceOrder.cpt,1.0,0.3156,MAPPED
+PlaceOrder.spec,Cart retains items until order is placed,User Action,24,Log out,,Log out,(concept),Authentication.cpt,1.0,0.2172,MAPPED
+calculator.spec,Add two numbers,User Action,21,Add <a> and <b> to get <result>,,Add <a> and <b> to get <result>,add,calculator.py,1.0,0.3816,MAPPED
+calculator_subtract.spec,Subtract two numbers,Not Identified,16,Subtract <b> from <a> to get <result>,,Subtract <b> from <a> to get <result>,subtract,calculator.py,1.0,0.6378,MAPPED
+decentralization.spec,(context),System Response,4,Ensure the signing subsystem is reachable from the orchestration cluster,,,,,0.4342,0.0,ORPHANED
+decentralization.spec,Key Provisioning Across HSM Fleet,System Response,10,"Call the HSM fleet manager at ""https://hsm-mgr.example.local/api/v1"" and check that the cluster health endpoint returns 200 OK",,,,,0.4817,0.0,ORPHANED
+decentralization.spec,Key Provisioning Across HSM Fleet,System Response,11,"Verify the key fingerprint ""SHA256:ABCD1234EF..."" appears in the ledger and that the verification endpoint returns the same fingerprint, then schedule an immediate re-sign of any documents currently in 'pending-sign' state older than 72 hours.",,Sign up a new customer with name <name> email <email> and <password>,(concept),CustomerSignup.cpt,0.5065,0.0685,MAPPED
+decentralization.spec,Key Provisioning Across HSM Fleet,User Action,12,"If provisioning fails with HTTP 503 or HSM error code 0x2F, escalate to operator oncall via https://ops.example.local/alerts and attach /var/log/hsm/last-provision.log",,,,,0.4503,0.0,ORPHANED
+decentralization.spec,Batch Notarization (throughput),System Response,18,"For a given batch <batch> submit each row to /api/v2/notarize using API key ""AK_TEST_12345"" and expect an asynchronous signed token returned in the webhook payload",,,,,0.4777,0.0,ORPHANED
+decentralization.spec,Batch Notarization (throughput),System Response,25,The notarization pipeline should process 1000 documents/minute under test load; any queue latency above 2.5s per item must spawn a scaling action.,,,,,0.4685,0.0,ORPHANED
+decentralization.spec,Failure Recovery & Consensus Drift,System Response,31,Simulate a network partition that isolates 3/7 validator nodes for 15 minutes and then rejoin them; verify ledger divergence is detected and the auto-reconciliation job replays missing entries to the lagging nodes,,,,,0.4557,0.0,ORPHANED
+decentralization.spec,Failure Recovery & Consensus Drift,System Response,32,"Run the ledger-compare utility and assert the following: ledger_hash_local == ledger_hash_remote (this must be true for all nodes) — if mismatch, create a recovery job and mark affected documents as 'reconcile-required'",,,,,0.4781,0.0,ORPHANED
+decentralization.spec,Failure Recovery & Consensus Drift,System Response,33,"Export the last 24h of signing operations to /tmp/export/sign_ops.csv and ensure no private keys are present in the export (scan for PEM headers and any token-like strings ""sk_live_"" or ""AKIA"")",,,,,0.4837,0.0,ORPHANED
+example.spec,Summing up,Not Identified,4,"Summ of ""100"" and ""500"" is ""700""",,,,,0.3045,0.0,ORPHANED
+example.spec,If String contains,System Response,9,"If ""This is a book"" contains ""book""",,Cart now contains <itemCount> number of items,cartNowContains,placeOrder.py,0.534,0.1019,MAPPED
+example.spec,Test comparison of multiple values,Not Identified,15,Test multiple values,,,,,0.3449,0.0,ORPHANED
+example.spec,Sample Products,Not Identified,25,Sample products to test table,,,,,0.2963,0.0,ORPHANED
+example.spec,Test divide,Not Identified,35,"test if ""1"" divide by ""1"" works",,,,,0.2798,0.0,ORPHANED
+example.spec,Open a Browser,System Action,40,"Open ""file:///Users/junaidakram/Documents/Gauge_Test_Smells/TestGauge/reports/html-report/specs/example2.html"" this in browser",,,,,0.336,0.0,ORPHANED
+example.spec,Read Write in a File,Not Identified,44,"Write ""This is my book"" in this file ""extra.txt""",,,,,0.3166,0.0,ORPHANED
+example.spec,Read Write in a File,System Response,46,"Check if this file ""extra.txt"" contains ""my""",,,,,0.4693,0.0,ORPHANED
+ideal.spec,Checkout — Happy Path,System Action,11,Open store page,,,,,0.4865,0.0,ORPHANED
+ideal.spec,Checkout — Happy Path,User Action,12,Login with username <username> and password <password>,,Login as name <name> and <password>,loginAsNameWithPassword,logIn.py,0.6116,0.2701,MAPPED
+ideal.spec,Checkout — Happy Path,User Action,13,Add product to cart,,Add item <item> to the cart.,addItemToCart,placeOrder.py,0.6036,0.0841,MAPPED
+ideal.spec,Checkout — Happy Path,User Action,14,Proceed to checkout,,Checkout now,checkoutNow,placeOrder.py,0.6035,0.0295,MAPPED
+ideal.spec,Checkout — Happy Path,User Action,15,Submit order,,,,,0.4135,0.0,ORPHANED
+ideal.spec,Checkout — Happy Path,System Response,16,Verify order confirmation is displayed,,,,,0.4733,0.0,ORPHANED
+qa_clean.spec,Successful login,User Action,9,Open the store homepage,,Go to the store website,gotoStoreWebsite,appLauncher.py,0.5037,0.0621,MAPPED
+qa_clean.spec,Successful login,User Action,10,Log in with username <username> and password <password>,,Log in with customer name <name> and <password>,(concept),Authentication.cpt,0.584,0.0569,MAPPED
+qa_clean.spec,Successful login,System Response,11,Verify welcome message contains <username>,,Show a message <message> <linkText>,showAMessage,flashMessages.py,0.5791,0.3066,MAPPED
+qa_clean.spec,Successful login,User Action,12,Log out the customer,,Log out the customer,logOutTheCustomer,logOut.py,1.0,0.2172,MAPPED
+qa_large.spec,Batch scenario 1,User Action,9,Open the store homepage for batch 1,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 1,User Action,10,Log in with username <username> and password <password>,,Log in with customer name <name> and <password>,(concept),Authentication.cpt,0.584,0.0569,MAPPED
+qa_large.spec,Batch scenario 1,User Action,11,Add product <product> to the cart,,Add item <item> to the cart.,addItemToCart,placeOrder.py,0.6052,0.0816,MAPPED
+qa_large.spec,Batch scenario 1,System Response,12,Verify cart contains <product>,,Cart now contains <itemCount> number of items,cartNowContains,placeOrder.py,0.6363,0.041,MAPPED
+qa_large.spec,Batch scenario 1,User Action,13,Proceed to checkout,,Checkout now,checkoutNow,placeOrder.py,0.6035,0.0295,MAPPED
+qa_large.spec,Batch scenario 1,User Action,14,Submit the order,,Place order for <item>. The cart should now contain <itemcount> items,(concept),PlaceOrder.cpt,0.5026,0.1339,MAPPED
+qa_large.spec,Batch scenario 1,System Response,15,Verify order confirmation is displayed,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 1,User Action,16,Log out the customer,,Log out the customer,logOutTheCustomer,logOut.py,1.0,0.2172,MAPPED
+qa_large.spec,Batch scenario 2,User Action,21,Open the store homepage for batch 2,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 2,User Action,22,Log in with username <username> and password <password>,,Log in with customer name <name> and <password>,(concept),Authentication.cpt,0.584,0.0569,MAPPED
+qa_large.spec,Batch scenario 2,User Action,23,Add product <product> to the cart,,Add item <item> to the cart.,addItemToCart,placeOrder.py,0.6052,0.0816,MAPPED
+qa_large.spec,Batch scenario 2,System Response,24,Verify cart contains <product>,,Cart now contains <itemCount> number of items,cartNowContains,placeOrder.py,0.6363,0.041,MAPPED
+qa_large.spec,Batch scenario 2,User Action,25,Proceed to checkout,,Checkout now,checkoutNow,placeOrder.py,0.6035,0.0295,MAPPED
+qa_large.spec,Batch scenario 2,User Action,26,Submit the order,,Place order for <item>. The cart should now contain <itemcount> items,(concept),PlaceOrder.cpt,0.5026,0.1339,MAPPED
+qa_large.spec,Batch scenario 2,System Response,27,Verify order confirmation is displayed,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 2,User Action,28,Log out the customer,,Log out the customer,logOutTheCustomer,logOut.py,1.0,0.2172,MAPPED
+qa_large.spec,Batch scenario 3,User Action,33,Open the store homepage for batch 3,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 3,User Action,34,Log in with username <username> and password <password>,,Log in with customer name <name> and <password>,(concept),Authentication.cpt,0.584,0.0569,MAPPED
+qa_large.spec,Batch scenario 3,User Action,35,Add product <product> to the cart,,Add item <item> to the cart.,addItemToCart,placeOrder.py,0.6052,0.0816,MAPPED
+qa_large.spec,Batch scenario 3,System Response,36,Verify cart contains <product>,,Cart now contains <itemCount> number of items,cartNowContains,placeOrder.py,0.6363,0.041,MAPPED
+qa_large.spec,Batch scenario 3,User Action,37,Proceed to checkout,,Checkout now,checkoutNow,placeOrder.py,0.6035,0.0295,MAPPED
+qa_large.spec,Batch scenario 3,User Action,38,Submit the order,,Place order for <item>. The cart should now contain <itemcount> items,(concept),PlaceOrder.cpt,0.5026,0.1339,MAPPED
+qa_large.spec,Batch scenario 3,System Response,39,Verify order confirmation is displayed,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 3,User Action,40,Log out the customer,,Log out the customer,logOutTheCustomer,logOut.py,1.0,0.2172,MAPPED
+qa_large.spec,Batch scenario 4,User Action,45,Open the store homepage for batch 4,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 4,User Action,46,Log in with username <username> and password <password>,,Log in with customer name <name> and <password>,(concept),Authentication.cpt,0.584,0.0569,MAPPED
+qa_large.spec,Batch scenario 4,User Action,47,Add product <product> to the cart,,Add item <item> to the cart.,addItemToCart,placeOrder.py,0.6052,0.0816,MAPPED
+qa_large.spec,Batch scenario 4,System Response,48,Verify cart contains <product>,,Cart now contains <itemCount> number of items,cartNowContains,placeOrder.py,0.6363,0.041,MAPPED
+qa_large.spec,Batch scenario 4,User Action,49,Proceed to checkout,,Checkout now,checkoutNow,placeOrder.py,0.6035,0.0295,MAPPED
+qa_large.spec,Batch scenario 4,User Action,50,Submit the order,,Place order for <item>. The cart should now contain <itemcount> items,(concept),PlaceOrder.cpt,0.5026,0.1339,MAPPED
+qa_large.spec,Batch scenario 4,System Response,51,Verify order confirmation is displayed,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 4,User Action,52,Log out the customer,,Log out the customer,logOutTheCustomer,logOut.py,1.0,0.2172,MAPPED
+qa_large.spec,Batch scenario 5,User Action,57,Open the store homepage for batch 5,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 5,User Action,58,Log in with username <username> and password <password>,,Log in with customer name <name> and <password>,(concept),Authentication.cpt,0.584,0.0569,MAPPED
+qa_large.spec,Batch scenario 5,User Action,59,Add product <product> to the cart,,Add item <item> to the cart.,addItemToCart,placeOrder.py,0.6052,0.0816,MAPPED
+qa_large.spec,Batch scenario 5,System Response,60,Verify cart contains <product>,,Cart now contains <itemCount> number of items,cartNowContains,placeOrder.py,0.6363,0.041,MAPPED
+qa_large.spec,Batch scenario 5,User Action,61,Proceed to checkout,,Checkout now,checkoutNow,placeOrder.py,0.6035,0.0295,MAPPED
+qa_large.spec,Batch scenario 5,User Action,62,Submit the order,,Place order for <item>. The cart should now contain <itemcount> items,(concept),PlaceOrder.cpt,0.5026,0.1339,MAPPED
+qa_large.spec,Batch scenario 5,System Response,63,Verify order confirmation is displayed,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 5,User Action,64,Log out the customer,,Log out the customer,logOutTheCustomer,logOut.py,1.0,0.2172,MAPPED
+qa_large.spec,Batch scenario 6,User Action,69,Open the store homepage for batch 6,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 6,User Action,70,Log in with username <username> and password <password>,,Log in with customer name <name> and <password>,(concept),Authentication.cpt,0.584,0.0569,MAPPED
+qa_large.spec,Batch scenario 6,User Action,71,Add product <product> to the cart,,Add item <item> to the cart.,addItemToCart,placeOrder.py,0.6052,0.0816,MAPPED
+qa_large.spec,Batch scenario 6,System Response,72,Verify cart contains <product>,,Cart now contains <itemCount> number of items,cartNowContains,placeOrder.py,0.6363,0.041,MAPPED
+qa_large.spec,Batch scenario 6,User Action,73,Proceed to checkout,,Checkout now,checkoutNow,placeOrder.py,0.6035,0.0295,MAPPED
+qa_large.spec,Batch scenario 6,User Action,74,Submit the order,,Place order for <item>. The cart should now contain <itemcount> items,(concept),PlaceOrder.cpt,0.5026,0.1339,MAPPED
+qa_large.spec,Batch scenario 6,System Response,75,Verify order confirmation is displayed,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 6,User Action,76,Log out the customer,,Log out the customer,logOutTheCustomer,logOut.py,1.0,0.2172,MAPPED
+qa_large.spec,Batch scenario 7,User Action,81,Open the store homepage for batch 7,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 7,User Action,82,Log in with username <username> and password <password>,,Log in with customer name <name> and <password>,(concept),Authentication.cpt,0.584,0.0569,MAPPED
+qa_large.spec,Batch scenario 7,User Action,83,Add product <product> to the cart,,Add item <item> to the cart.,addItemToCart,placeOrder.py,0.6052,0.0816,MAPPED
+qa_large.spec,Batch scenario 7,System Response,84,Verify cart contains <product>,,Cart now contains <itemCount> number of items,cartNowContains,placeOrder.py,0.6363,0.041,MAPPED
+qa_large.spec,Batch scenario 7,User Action,85,Proceed to checkout,,Checkout now,checkoutNow,placeOrder.py,0.6035,0.0295,MAPPED
+qa_large.spec,Batch scenario 7,User Action,86,Submit the order,,Place order for <item>. The cart should now contain <itemcount> items,(concept),PlaceOrder.cpt,0.5026,0.1339,MAPPED
+qa_large.spec,Batch scenario 7,System Response,87,Verify order confirmation is displayed,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 7,User Action,88,Log out the customer,,Log out the customer,logOutTheCustomer,logOut.py,1.0,0.2172,MAPPED
+qa_large.spec,Batch scenario 8,User Action,93,Open the store homepage for batch 8,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 8,User Action,94,Log in with username <username> and password <password>,,Log in with customer name <name> and <password>,(concept),Authentication.cpt,0.584,0.0569,MAPPED
+qa_large.spec,Batch scenario 8,User Action,95,Add product <product> to the cart,,Add item <item> to the cart.,addItemToCart,placeOrder.py,0.6052,0.0816,MAPPED
+qa_large.spec,Batch scenario 8,System Response,96,Verify cart contains <product>,,Cart now contains <itemCount> number of items,cartNowContains,placeOrder.py,0.6363,0.041,MAPPED
+qa_large.spec,Batch scenario 8,User Action,97,Proceed to checkout,,Checkout now,checkoutNow,placeOrder.py,0.6035,0.0295,MAPPED
+qa_large.spec,Batch scenario 8,User Action,98,Submit the order,,Place order for <item>. The cart should now contain <itemcount> items,(concept),PlaceOrder.cpt,0.5026,0.1339,MAPPED
+qa_large.spec,Batch scenario 8,System Response,99,Verify order confirmation is displayed,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 8,User Action,100,Log out the customer,,Log out the customer,logOutTheCustomer,logOut.py,1.0,0.2172,MAPPED
+qa_large.spec,Batch scenario 9,User Action,105,Open the store homepage for batch 9,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 9,User Action,106,Log in with username <username> and password <password>,,Log in with customer name <name> and <password>,(concept),Authentication.cpt,0.584,0.0569,MAPPED
+qa_large.spec,Batch scenario 9,User Action,107,Add product <product> to the cart,,Add item <item> to the cart.,addItemToCart,placeOrder.py,0.6052,0.0816,MAPPED
+qa_large.spec,Batch scenario 9,System Response,108,Verify cart contains <product>,,Cart now contains <itemCount> number of items,cartNowContains,placeOrder.py,0.6363,0.041,MAPPED
+qa_large.spec,Batch scenario 9,User Action,109,Proceed to checkout,,Checkout now,checkoutNow,placeOrder.py,0.6035,0.0295,MAPPED
+qa_large.spec,Batch scenario 9,User Action,110,Submit the order,,Place order for <item>. The cart should now contain <itemcount> items,(concept),PlaceOrder.cpt,0.5026,0.1339,MAPPED
+qa_large.spec,Batch scenario 9,System Response,111,Verify order confirmation is displayed,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 9,User Action,112,Log out the customer,,Log out the customer,logOutTheCustomer,logOut.py,1.0,0.2172,MAPPED
+qa_large.spec,Batch scenario 10,User Action,117,Open the store homepage for batch 10,,,,,0.4606,0.0,ORPHANED
+qa_large.spec,Batch scenario 10,User Action,118,Log in with username <username> and password <password>,,Log in with customer name <name> and <password>,(concept),Authentication.cpt,0.584,0.0569,MAPPED
+qa_large.spec,Batch scenario 10,User Action,119,Add product <product> to the cart,,Add item <item> to the cart.,addItemToCart,placeOrder.py,0.6052,0.0816,MAPPED
+qa_large.spec,Batch scenario 10,System Response,120,Verify cart contains <product>,,Cart now contains <itemCount> number of items,cartNowContains,placeOrder.py,0.6363,0.041,MAPPED
+qa_large.spec,Batch scenario 10,User Action,121,Proceed to checkout,,Checkout now,checkoutNow,placeOrder.py,0.6035,0.0295,MAPPED
+qa_large.spec,Batch scenario 10,User Action,122,Submit the order,,Place order for <item>. The cart should now contain <itemcount> items,(concept),PlaceOrder.cpt,0.5026,0.1339,MAPPED
+qa_large.spec,Batch scenario 10,System Response,123,Verify order confirmation is displayed,,,,,0.4733,0.0,ORPHANED
+qa_large.spec,Batch scenario 10,User Action,124,Log out the customer,,Log out the customer,logOutTheCustomer,logOut.py,1.0,0.2172,MAPPED
+qa_large.spec,Intentionally smelly section,Not Identified,129,"Maybe open ""https://bulk.example.com/api"" and then typically upload /tmp/bulk/orders.csv depending on load",,,,,0.4786,0.0,ORPHANED
+qa_large.spec,Intentionally smelly section,System Response,130,Check that approximately some jobs finished etc,,,,,0.4696,0.0,ORPHANED
+qa_malformed.spec,(context),Not Identified,5,This step is fine but next is weird,,,,,0.3539,0.0,ORPHANED
+qa_malformed.spec,(context),User Action,7,"Open file at C:\totally\broken\path\with spaces and ""password""",,,,,0.3789,0.0,ORPHANED
+qa_malformed.spec,(context),System Response,8,Check results,,Check if the user <name> is logged in,(concept),Authentication.cpt,0.508,0.2063,MAPPED
+qa_multi_smell.spec,Checkout with smells,User Action,9,"Open ""https://shop.example.com/checkout"" and then enter card ""4111-1111-1111-1111"" and also click pay",,Sign up as <name> with email <email> and <password>,signupAs,signUp.py,0.5215,0.0173,MAPPED
+qa_multi_smell.spec,Checkout with smells,System Response,10,Check that payment worked,,Check if the user <name> is logged in,(concept),Authentication.cpt,0.5007,0.1057,MAPPED
+qa_multi_smell.spec,Checkout with smells,Not Identified,11,"If provisioning fails depending on network, escalate via https://ops.example.local/alerts and attach /var/log/payments/last.log",,,,,0.4954,0.0,ORPHANED
+qa_multi_smell.spec,Checkout with smells,System Response,12,The system should typically process approximately some orders and often redirect etc,,,,,0.4914,0.0,ORPHANED
+qa_new_smells.spec,Duplicate title A,System Action,7,Open the page,,,,,0.3928,0.0,ORPHANED
+qa_new_smells.spec,Duplicate title A,User Action,8,Click submit,,,,,0.3398,0.0,ORPHANED
+qa_new_smells.spec,Duplicate title A,System Action,9,Open the page,,,,,0.3928,0.0,ORPHANED
+qa_new_smells.spec,Duplicate title A,System Response,10,Verify the page contains welcome,,,,,0.4055,0.0,ORPHANED
+qa_new_smells.spec,Duplicate title A,Not Identified,14,Do something,,,,,0.335,0.0,ORPHANED
+qa_new_smells.spec,test,User Action,18,Enter data,,,,,0.3565,0.0,ORPHANED
+qa_new_smells.spec,test,User Action,19,Click button,,,,,0.3485,0.0,ORPHANED
+qa_new_smells.spec,test,Not Identified,20,Continue,,,,,0.3394,0.0,ORPHANED
+qa_new_smells.spec,test,Not Identified,21,Proceed,,,,,0.4315,0.0,ORPHANED
+qa_new_smells.spec,test,Not Identified,22,Execute with <a> <b> <c> <d> <e>,,,,,0.3149,0.0,ORPHANED
+qa_new_smells.spec,test,System Response,23,Check result is 100 and email is user@example.com,,,,,0.4264,0.0,ORPHANED
+qa_new_smells.spec,Many checks,System Response,28,Verify a is shown,,,,,0.3635,0.0,ORPHANED
+qa_new_smells.spec,Many checks,System Response,29,Verify b is shown,,,,,0.3711,0.0,ORPHANED
+qa_new_smells.spec,Many checks,System Response,30,Verify c is shown,,,,,0.3711,0.0,ORPHANED
+qa_new_smells.spec,Many checks,System Response,31,Verify d is shown,,,,,0.3463,0.0,ORPHANED
+qa_new_smells.spec,Many checks,System Response,32,Verify e equals 1,,,,,0.4164,0.0,ORPHANED
+qa_new_smells.spec,Action only flow,User Action,35,Open the store homepage,,Go to the store website,gotoStoreWebsite,appLauncher.py,0.5037,0.0621,MAPPED
+qa_new_smells.spec,Action only flow,User Action,36,Add product to cart,,Add item <item> to the cart.,addItemToCart,placeOrder.py,0.6036,0.0841,MAPPED
+qa_new_smells.spec,Action only flow,User Action,37,Proceed to checkout,,Checkout now,checkoutNow,placeOrder.py,0.6035,0.0295,MAPPED
+qa_new_smells.spec,Action only flow,User Action,38,Submit the order,,Place order for <item>. The cart should now contain <itemcount> items,(concept),PlaceOrder.cpt,0.5026,0.1339,MAPPED
+qa_new_smells.spec,Huge table,Not Identified,41,Use rows,,,,,0.443,0.0,ORPHANED
+qa_single_smell.spec,Search products,System Action,9,Open the catalog page,,Go to the store website,gotoStoreWebsite,appLauncher.py,0.5184,0.1276,MAPPED
+qa_single_smell.spec,Search products,Not Identified,10,Maybe click the first product in the list,,,,,0.454,0.0,ORPHANED
+qa_single_smell.spec,Search products,System Response,11,Verify product title is displayed,,,,,0.4148,0.0,ORPHANED
+qa_table_broken.spec,Broken table block,Not Identified,5,Use values from table,,,,,0.46,0.0,ORPHANED
+qa_table_invalid.spec,Numeric sum with bad text value,Not Identified,7,Sum of <a> and <b> is <c>,,,,,0.4067,0.0,ORPHANED
+qa_table_invalid.spec,Empty cells,Not Identified,13,Sum of <a> and <b> is <c>,,,,,0.4067,0.0,ORPHANED
+qa_table_invalid.spec,Wrong column count,Not Identified,19,Sum of <a> and <b> is <c>,,,,,0.4067,0.0,ORPHANED
+shopping.spec,Product Search and Filtering,User Action,7,"Open the homepage at ""https://shop.example.com"" and click the search textbox then enter product name ""iPhone 15"" and click the search button",,,,,0.485,0.0,ORPHANED
+shopping.spec,Product Search and Filtering,System Response,8,Check that search results are displayed and verify that approximately 25 products are shown on the first page,,,,,0.4831,0.0,ORPHANED
+shopping.spec,Product Search and Filtering,Not Identified,9,Maybe click on some filters like price range or brand and perhaps sort by price or rating depending on what the user prefers,,Sign up a new customer with name <name> email <email> and <password>,(concept),CustomerSignup.cpt,0.5137,0.0339,MAPPED
+shopping.spec,Shopping Cart Management,System Action,14,"Add product with ID ""PROD_12345"" to cart and enter quantity 3 then navigate to cart page",,Add <item> and the cart will now contain <itemCount> item(s),(concept),PlaceOrder.cpt,0.5593,0.0828,MAPPED
+shopping.spec,Shopping Cart Management,System Response,15,Verify cart total equals 299.99 and check that shipping cost is calculated correctly,,Cart now contains <itemCount> number of items,cartNowContains,placeOrder.py,0.5204,0.0067,MAPPED
+shopping.spec,Shopping Cart Management,System Response,16,Update quantity to 5 items and ensure the total price updates and confirm the cart contents are saved,,Add <item> and the cart will now contain <itemCount> item(s),(concept),PlaceOrder.cpt,0.5313,0.0011,MAPPED
+shopping.spec,Checkout Process,User Action,28,Assume the user has a valid payment method,assume,Show the log in status for user <name>,showTheLogInStatusForUser,logIn.py,0.5097,0.0587,MAPPED
+shopping.spec,Checkout Process,User Action,29,Precondition: The user is logged into their account,precondition,Check if the user <name> is logged in,(concept),Authentication.cpt,0.6412,0.127,MAPPED
+shopping.spec,Checkout Process,System Action,30,"Navigate to checkout page and fill billing address with ""123 Main St, City, State 12345"" then select payment method ""Credit Card"" and enter card number ""4111-1111-1111-1111"" with expiry ""12/25"" and CVV ""123""",,Sign up a new customer with name <name> email <email> and <password>,(concept),CustomerSignup.cpt,0.5193,0.0411,MAPPED
+shopping.spec,Checkout Process,System Response,31,"Click place order button and verify order confirmation page loads and check that order number is generated and email confirmation is sent to ""customer@email.com""",,Place order for <item>. The cart should now contain <itemcount> items,(concept),PlaceOrder.cpt,0.5301,0.0246,MAPPED
+shopping.spec,Checkout Process,System Response,32,The system should generally process the payment within 5000 milliseconds and typically redirect to success page,,,,,0.4751,0.0,ORPHANED
+shopping.spec,Inventory Management,User Action,38,"Login to admin panel at ""/admin/inventory"" using credentials ""admin"" / ""secret123""",,,,,0.4065,0.0,ORPHANED
+shopping.spec,Inventory Management,User Action,39,"Click ""Add Product"" button and fill product details form then upload product image from ""C:\uploads\product_images\sample.jpg"" and set stock quantity to 100 units",,,,,0.4931,0.0,ORPHANED
+shopping.spec,Inventory Management,System Response,40,Verify product appears in inventory list and ensure stock levels are updated correctly,,,,,0.4996,0.0,ORPHANED
+shopping.spec,Inventory Management,System Response,41,Check that low stock alerts are triggered when inventory falls below 10 items and confirm notification emails are sent,,Sign up a new customer with name <name> email <email> and <password>,(concept),CustomerSignup.cpt,0.5349,0.0618,MAPPED
+shopping.spec,Order Processing Workflow,User Action,46,"Process order #ORD_789456 and update status to ""Processing"" then assign to fulfillment team and generate shipping label",,Sign up a new customer with name <name> email <email> and <password>,(concept),CustomerSignup.cpt,0.5191,0.0396,MAPPED
+shopping.spec,Order Processing Workflow,System Response,47,Verify order status is updated in the system and check that customer receives status update email and ensure tracking information is available,,Sign up a new customer with name <name> email <email> and <password>,(concept),CustomerSignup.cpt,0.5506,0.072,MAPPED
+shopping.spec,Order Processing Workflow,System Response,48,Update inventory levels for ordered items and confirm stock quantities are reduced and validate that backorder logic works correctly for out-of-stock items,,Place order for <item>. The cart should now contain <itemcount> items,(concept),PlaceOrder.cpt,0.5172,0.007,MAPPED
+shopping.spec,Order Processing Workflow,System Response,49,The fulfillment process should typically complete within 2400 seconds and often requires manual verification for orders exceeding 500.00 in value,,,,,0.4939,0.0,ORPHANED
+shopping.spec,Customer Support Integration,User Action,54,"Navigate to customer support portal and create new ticket with subject ""Defective Product"" then attach image file located at ""/home/user/downloads/defect_photo.png""",,Sign up a new customer with name <name> email <email> and <password>,(concept),CustomerSignup.cpt,0.5169,0.0687,MAPPED
+shopping.spec,Customer Support Integration,System Response,55,"Verify ticket is created with ID ""TKT_98765"" and check that auto-response is sent to customer",,Sign up a new customer with name <name> email <email> and <password>,(concept),CustomerSignup.cpt,0.5077,0.0203,MAPPED
+shopping.spec,Customer Support Integration,Not Identified,56,Maybe the support agent will respond within 24 hours or perhaps escalate to supervisor depending on the issue severity,,,,,0.4498,0.0,ORPHANED
+smell-free.spec,Summing up,Not Identified,7,Sum of <a> and <b> is <c>,,,,,0.4067,0.0,ORPHANED
+smell-free.spec,If String contains,System Response,13,"If ""<haystack>"" contains ""<needle>""",,Cart now contains <itemCount> number of items,cartNowContains,placeOrder.py,0.534,0.1019,MAPPED
+smell-free.spec,Test comparison of multiple values,Not Identified,19,Test multiple values,,,,,0.3449,0.0,ORPHANED
+smell-free.spec,Sample Products,Not Identified,28,Sample products to test table,,,,,0.2963,0.0,ORPHANED
+smell-free.spec,Test divide,Not Identified,37,"Test if ""<x>"" divide by ""<y>"" works",,,,,0.2798,0.0,ORPHANED
+smell-free.spec,Open a Browser,System Action,43,"Open ""<url>"" this in browser",,,,,0.336,0.0,ORPHANED
+smell-free.spec,Read Write in a File,Not Identified,49,"Write ""<text>"" in this file ""<filename>""",,,,,0.3166,0.0,ORPHANED
+smell-free.spec,Read Write in a File,System Response,54,"Check if this file ""<filename>"" contains ""<substring>""",,,,,0.4693,0.0,ORPHANED
+vowels.spec,Count vowels in a single word,Not Identified,19,The word <word> has <count> vowels,,The word <word> has <count> vowels,word_has_vowels,vowel_counter.py,1.0,0.4868,MAPPED
+vowels.spec,Vowels in the English language,Not Identified,23,The vowels in English are <vowels>,,The vowels in English are <vowels>,vowels_are,vowel_counter.py,1.0,0.4868,MAPPED

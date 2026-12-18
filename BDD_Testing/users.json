@@ -1,0 +1,55 @@
+{
+  "users": [
+    {
+      "id": "admin1",
+      "username": "admin",
+      "password": "scrypt:32768:8:1$tUQqyRCHqYVWKldD$53714ae1288748cd64ad112504d635fdfe610d04defe2a7e8ea91943b5e5077ffcaa4a6f9e68c1a261fec84959e397892f753c72cb0c96e711764e9a06180ca3",
+      "email": "admin@bdd-testing.com",
+      "role": "admin",
+      "created_at": "2026-05-07T00:00:00",
+      "last_login": "2026-11-29T20:12:07.261551",
+      "active": true
+    },
+    {
+      "id": "user1",
+      "username": "user",
+      "password": "scrypt:32768:8:1$OkE9AQEE0yAmdtX0$45864138bc16343d23bbad8341b2c6e0db3d4d3801c6e01c74a8d6e0bd647c1f9eaceb57c29ce07694a17b6c300bfb4ad977840f656c9b95f4b8cbcfde17573a",
+      "email": "user@bdd-testing.com",
+      "role": "user",
+      "created_at": "2026-05-07T00:00:00",
+      "last_login": "2026-11-29T21:36:04.571916",
+      "active": true
+    },
+    {
+      "id": "51b119ee-f2ba-451c-b4db-0776d890f123",
+      "username": "ui_1794698621",
+      "password": "scrypt:32768:8:1$idVr96TpGKPMsW7e$e57cb395b2d3f5cc708de9e7a3351207229b132949975fcfb34a9746987b87a7436034e02fadf9576f90de9e19cc33de7c660d495bf33c19a503ab159cda3022",
+      "email": "u@x.io",
+      "role": "user",
+      "created_at": "2026-11-15T04:23:41.602125",
+      "last_login": null,
+      "active": true
+    },
+    {
+      "id": "cfc1bf0c-ec52-476f-a180-a217da913f5d",
+      "username": "ui_1794942170",
+      "password": "scrypt:32768:8:1$lJalgX0cdVZRpYJf$a8bc00e7f12640abd26ea3b1c6ce3932e8511af664334276baad8bea8b0bcc27ab29350955aed72f79080d4c7b41f5e4208b5541e0d945a780ec4ee982e46b17",
+      "email": "u@x.io",
+      "role": "user",
+      "created_at": "2026-11-18T00:02:50.465094",
+      "last_login": null,
+      "active": true
+    },
+    {
+      "id": "4685e82f-c9d7-44d6-b919-cd3c1d69e1ae",
+      "username": "ui_1794942248",
+      "password": "scrypt:32768:8:1$izG8QM9hjvDfizsw$3bd28f175cf759076b7e22c9c32b2db0e62d5aa344005227ae447529c3e55281f4897ec03d8963a105b40d7cf2caa5ada54629706ab86aeadaf64f6fc6adf0bd",
+      "email": "u@x.io",
+      "role": "user",
+      "created_at": "2026-11-18T00:04:08.832809",
+      "last_login": null,
+      "active": true
+    }
+  ],
+  "sessions": []
+}

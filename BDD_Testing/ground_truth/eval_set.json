@@ -1,0 +1,17 @@
+{
+  "description": "Hand-labeled ground truth for evaluating mapping accuracy (NFR-001) and smell detection F1 (NFR-002). Mapping is annotated by (spec_file, step_text) on the unambiguous self-contained example specs. Smells are annotated per line on ground_truth/eval_smells.spec (bounded evaluation: precision/recall computed only over annotated lines).",
+  "mapping": [
+    {"spec_file": "calculator.spec", "step_text": "Add <a> and <b> to get <result>", "expected_impl": "add"},
+    {"spec_file": "calculator_subtract.spec", "step_text": "Subtract <b> from <a> to get <result>", "expected_impl": "subtract"},
+    {"spec_file": "vowels.spec", "step_text": "The word <word> has <count> vowels", "expected_impl": "word_has_vowels"},
+    {"spec_file": "vowels.spec", "step_text": "The vowels in English are <vowels>", "expected_impl": "vowels_are"}
+  ],
+  "smells": {
+    "spec_file": "eval_smells.spec",
+    "annotations": [
+      {"line": 4, "types": ["Hard-Coded Data"]},
+      {"line": 7, "types": ["Unclear Assertions"]},
+      {"line": 10, "types": []}
+    ]
+  }
+}

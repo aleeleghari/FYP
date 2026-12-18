@@ -1,0 +1,18 @@
+file,scenario,line,step_text,smell,matched_text,exact_fix
+PlaceOrder.spec,Buy a book,10,"Place order for ""Beginning Ruby: From Novice to Professional"". The cart should now contain ""1"" items",Multiple Actions per Step,and,"Split this step so each action is its own step.
+Before: * Place order for ""Beginning Ruby: From Novice to Professional"". The cart should now contain ""1"" items
+After:
+  * [first action]
+  * [second action]"
+PlaceOrder.spec,Cart retains items until order is placed,18,"Add ""Beginning Ruby: From Novice to Professional"" and the cart will now contain ""1"" item(s)",Multiple Actions per Step,and,"Split this step so each action is its own step.
+Before: * Add ""Beginning Ruby: From Novice to Professional"" and the cart will now contain ""1"" item(s)
+After:
+  * [first action]
+  * [second action]"
+PlaceOrder.spec,Cart retains items until order is placed,22,"Add ""The Well-Grounded Rubyist"" and the cart will now contain ""2"" item(s)",Multiple Actions per Step,and,"Split this step so each action is its own step.
+Before: * Add ""The Well-Grounded Rubyist"" and the cart will now contain ""2"" item(s)
+After:
+  * [first action]
+  * [second action]"
+PlaceOrder.spec,Cart retains items until order is placed,21,"Log in with customer name ""ScroogeMcduck"" and ""password""",Duplicate Step (Within Scenario),Repeats the step first seen on line 17,Remove the repeated step or replace it with a data-table-driven step.
+PlaceOrder.spec,Cart retains items until order is placed,23,Log out,Duplicate Step (Within Scenario),Repeats the step first seen on line 19,Remove the repeated step or replace it with a data-table-driven step.

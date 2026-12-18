@@ -1,0 +1,425 @@
+% =====================================================================
+% Sections 5.1 (Case Study) and 5.2 (Results) for
+% "NLP based Mapping of BDD Specification to its Implementation for
+%  Detection of Test Smells".
+%
+% Paste this in place of the current 5.1 / 5.2 text (after
+% \section{Experimental Setup}). Uses only standard LaTeX plus graphicx.
+% Figures: fig_prevalence.pdf and fig_rewording.pdf (same folder).
+%
+% CITATION KEYS -- rename to the keys in your .bib if they differ:
+%   gauge               = existing reference [24] (Gauge)
+%   peruma2020tsdetect  = existing reference [6]  (tsDetect)
+%   wang2021pynose      = existing reference [7]  (PyNose)
+%   santana2025llm, pan2025hamster, cohen1960kappa,
+%   reimers2019sbert, mcnemar1947  = NEW, see new_references.bib
+% =====================================================================
+
+\subsection{Case Study}
+\label{sec:casestudy}
+
+We implemented the approach of Section~4 as a tool for the Gauge
+framework~\cite{gauge}, the \emph{BDD Smell Detector}. It parses Gauge
+Markdown specifications, concepts and step implementations, checks every
+step, scenario and specification against 58 rule-based smell types in
+eight categories, and maps every step to the Python \texttt{@step}
+function, Java \texttt{@Step} method or Gauge concept that implements it.
+Three mapping modes are offered: \emph{Fast} (TF-IDF, threshold 0.50),
+\emph{Semantic} (TF-IDF combined with spaCy word vectors and POS and
+domain features, threshold 0.50) and \emph{Deep} (Sentence-BERT
+all-MiniLM-L6-v2~\cite{reimers2019sbert}, threshold 0.40). Steps without a
+sufficiently similar implementation are reported as \emph{orphaned}, steps
+within 0.15 of the threshold as \emph{weak mappings}, and implementations
+that no step uses as \emph{unused}.
+
+\paragraph{Subject systems}
+We evaluated the tool on four unmodified open-source Gauge projects from
+GitHub (Table~\ref{tab:subjects}). \emph{gauge-tests} is Gauge's own
+functional test suite and uses the framework's advanced constructs
+(concepts, data tables, teardown steps, tags and table parameters);
+\emph{taiko} is a widely used browser-automation library; the two
+Selenium projects are the official Gauge examples with Python and Java
+step code. Smell detection was run on all four projects; mapping on the
+three whose step code is written in Python or Java.
+
+\begin{table}[t]
+\centering
+\caption{Subject systems.}
+\label{tab:subjects}
+\small
+\begin{tabular}{lcrrr}
+\hline
+Project & Step code & Specs & Scenarios & Steps \\
+\hline
+gauge-tests & Java & 52 & 126 & 984 \\
+taiko & JavaScript & 15 & 80 & 301 \\
+python-selenium & Python & 3 & 4 & 18 \\
+java-maven-selenium & Java & 3 & 4 & 17 \\
+\hline
+Total & & 73 & 214 & 1,320 \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Oracles}
+No labelled dataset of BDD specification smells exists, so we built three
+oracles, following the evaluation designs of PyNose~\cite{wang2021pynose}
+and of Santana et al.~\cite{santana2025llm}:
+\begin{enumerate}
+\item \emph{Held-out step sample.} 400 steps sampled at random from
+gauge-tests (158), taiko (157) and the tool's own example specifications
+(85), disjoint from a 400-step development sample that was used to refine
+the rules. No human annotators were available; the steps were labelled
+independently by two LLM annotators (Claude Opus and Claude Sonnet) that
+saw only the step text and the smell definitions, never the tool or each
+other's labels, and a third, equally blind LLM agent resolved all 230
+disagreements. The annotators agreed with Cohen's
+$\kappa=0.555$~\cite{cohen1960kappa} (moderate). The labels are therefore
+AI-produced, not human judgements. They cover the 34 smell types that can
+be judged from a single step.
+\item \emph{Seeded-smell benchmark.} 244 one-step cases written by a blind
+LLM author from the smell definitions alone: for each of the 34 types four
+positives and two near-misses (steps that resemble the smell but are not
+smelly), plus 40 clean steps. Its SHA-256 hash was recorded before scoring.
+As for the step sample, a development benchmark was used for rule fixes
+and a second, held-out benchmark by a new author was scored once.
+\item \emph{Re-worded steps.} Each of the 26 implementations of the
+tool's own Gauge example project (18 \texttt{@step} functions and 8
+concepts) was re-worded
+at three levels (light, moderate, heavy), and 20 steps without an
+implementation were added (124 cases). The re-wordings were drafted and
+checked by an AI assistant and have not yet been reviewed by a person.
+\end{enumerate}
+For mapping on the real projects the oracle is Gauge itself: the correct
+implementation of a step is the one Gauge's exact step-matching rule
+binds, so mapping accuracy can be checked without human judgement.
+
+\paragraph{Measures and statistics}
+We report precision, recall and F1 per smell type with an
+instance-weighted average, as PyNose~\cite{wang2021pynose} does, and
+accuracy as Santana et al.~\cite{santana2025llm} do; 95\% confidence
+intervals come from 2,000 bootstrap resamples. Prevalence is reported as
+the share of projects and of specifications (the Gauge counterpart of a
+test suite) that contain a smell, and co-occurrence as the share of
+specifications with smell $X$ that also contain smell $Y$, with the phi
+coefficient and Fisher's exact test. Methods scored on the same cases are
+compared with Cochran's $Q$ and exact McNemar tests~\cite{mcnemar1947}
+with Holm's correction. All results use the final version of the rules
+unless stated otherwise.
+
+% ---------------------------------------------------------------------
+\subsection{Results}
+\label{sec:results}
+
+\subsubsection{RQ1: How effectively can NLP techniques map BDD specifications to their implementations?}
+
+\paragraph{Steps that reuse the words of their code}
+On the real projects, steps use the same words as their implementations
+once argument values are removed, and mapping is close to perfect
+(Table~\ref{tab:mapreal}). All 18 python-selenium steps (candidate
+implementations: 13 \texttt{@step} functions and 8 concepts) and all 17
+java-maven-selenium steps were linked to the implementation Gauge would
+run. On gauge-tests, for 976 of the 981 steps that Gauge itself resolves
+the link agrees with Gauge (99.5\%). Most python-selenium steps reach their code through a
+concept, so concept resolution is essential.
+
+\begin{table}[t]
+\centering
+\caption{Mapping on the real projects (oracle: Gauge's own step binding).}
+\label{tab:mapreal}
+\small
+\begin{tabular}{lrl}
+\hline
+Project & Steps & Same link as Gauge \\
+\hline
+python-selenium & 18 & 18/18 (100\%) \\
+java-maven-selenium & 17 & 17/17 (100\%) \\
+gauge-tests & 984 & 976/981 (99.5\%) \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Re-worded steps}
+BDD intends specifications to be written before, and independently of,
+the code, so their wording often differs. Table~\ref{tab:reword} and
+Fig.~\ref{fig:reword} show top-1 accuracy (the best-scoring implementation
+is the correct one) on the re-worded steps. Exact string matching, which
+is what Gauge does, finds only 1.3\% of them. TF-IDF and word vectors cope
+with light and moderate re-wording but collapse on heavy re-wording
+(7.7--26.9\%); Sentence-BERT keeps 100\% up to moderate and 65.4\% on heavy
+re-wording, 88.5\% overall. Its similarity scores also separate steps that
+have an implementation from steps that have none best (AUC 0.921), and with
+a threshold chosen by two-fold cross-validation it maps 79.6\% of the
+re-worded and orphan cases correctly, against 59.2\% for TF-IDF and 60.2\%
+for the Semantic mode. The differences are significant: Cochran's
+$Q=182.4$ (df $=5$, $p<0.001$), and exact McNemar tests between
+Sentence-BERT and each other method give $p<0.001$ after Holm's
+correction (Sentence-BERT alone was correct on 18--68 cases, the other
+method alone on 0--2).
+
+\begin{table*}[t]
+\centering
+\caption{Top-1 mapping accuracy on re-worded steps (26 implementations, 78 re-worded steps; every method maps the original wording correctly). AUC: separation of steps with and without an implementation.}
+\label{tab:reword}
+\small
+\begin{tabular}{lrrrlrr}
+\hline
+Method & Light & Moderate & Heavy & All re-worded (95\% CI) & MRR & AUC \\
+\hline
+Exact step match (Gauge) & 3.8\% & 0.0\% & 0.0\% & 1.3\% (0.0--3.8) & 0.052 & 0.506 \\
+Edit distance & 100\% & 76.9\% & 23.1\% & 66.7\% (56.4--76.9) & 0.725 & 0.750 \\
+TF-IDF (Fast mode) & 88.5\% & 73.1\% & 7.7\% & 56.4\% (46.2--67.9) & 0.621 & 0.831 \\
+Word embeddings only & 80.8\% & 73.1\% & 26.9\% & 60.3\% (50.0--70.5) & 0.671 & 0.798 \\
+Combined (Semantic mode) & 80.8\% & 69.2\% & 26.9\% & 59.0\% (48.7--69.2) & 0.678 & 0.874 \\
+Sentence-BERT (Deep mode) & 100\% & 100\% & 65.4\% & \textbf{88.5\%} (80.8--94.9) & \textbf{0.928} & \textbf{0.921} \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.75\textwidth]{fig_rewording.pdf}
+\caption{Top-1 mapping accuracy by degree of re-wording.}
+\label{fig:reword}
+\end{figure*}
+
+On the 85 held-out real steps whose correct implementation the
+annotators chose, the Fast, Deep and Semantic modes agreed with them for
+77.6\%, 72.9\% and 67.1\% of the steps; none of these differences is
+significant (McNemar $p=0.12$, $0.56$ and $0.33$).
+
+\begin{quote}
+\textbf{Answer to RQ1.} When steps reuse the words of their code, NLP
+mapping links them almost perfectly (100\% on the Python and Java
+examples, 99.5\% on Gauge's own suite). When the wording differs, plain
+string matching fails (1.3\%) and sentence-level embeddings are
+significantly better than lexical similarity (88.5\% against 56--67\%).
+\end{quote}
+
+\subsubsection{RQ2: How accurately does the approach detect test smells?}
+
+Table~\ref{tab:accuracy} gives the accuracy on both held-out oracles for
+the rules frozen before the held-out data were produced and for the final
+rules. One smell was redefined in between: the annotators' definition of
+\emph{Hard-Coded Data} was any quoted literal in a step, whereas the final
+rules no longer report quoted arguments, because they are Gauge's own
+mechanism for passing data. We therefore also report the scores without
+that type. Without it, the frozen and final rules perform the same (F1
+0.632 and 0.635); every other type gives identical counts except two
+false-alarm reductions. Against the labels as given, F1 falls from 0.704
+to 0.552 only because 47 of the 48 labelled quoted literals are no longer
+reported.
+
+\begin{table*}[t]
+\centering
+\caption{Detection accuracy on the held-out oracles (P / R / F1). HCD: Hard-Coded Data, labelled with an earlier definition.}
+\label{tab:accuracy}
+\small
+\begin{tabular}{lllc}
+\hline
+Oracle & Frozen rules & Final rules & Final F1 95\% CI \\
+\hline
+400 steps, all types (labels as given) & 0.755 / 0.659 / 0.704 & 0.701 / 0.455 / 0.552 & 0.47--0.62 \\
+400 steps, without HCD & 0.681 / 0.589 / 0.632 & 0.699 / 0.583 / \textbf{0.635} & 0.56--0.70 \\
+315 real-project steps, without HCD & 0.565 / 0.558 / 0.561 & 0.585 / 0.558 / 0.571 & 0.47--0.66 \\
+223 steps with unseen wording, without HCD & 0.675 / 0.681 / 0.678 & 0.694 / 0.681 / 0.688 & 0.61--0.76 \\
+Seeded benchmark, 244 cases & 0.725 / 0.883 / 0.796 & 0.721 / 0.869 / \textbf{0.788} & 0.74--0.84 \\
+Seeded benchmark, without HCD & -- & 0.721 / 0.895 / 0.799 & 0.75--0.85 \\
+\hline
+\end{tabular}
+\end{table*}
+
+The tool's agreement with the adjudicated reference ($\kappa=0.546$) is
+about as high as the agreement between the two annotators
+($\kappa=0.555$). Measured as the share of all step-and-smell decisions,
+as Santana et al.~\cite{santana2025llm} report accuracy, the tool agrees
+with the reference on 98.9\%; because most steps are clean, the stricter
+measures are more informative: the tool's set of smells equals the
+reference set for 67.0\% of the steps (76.5\% without Hard-Coded Data), and
+it raises no finding on 219 of the 240 clean steps (91.2\%). On the seeded
+benchmark it finds the planted smell in 119 of 136 positives (87.5\%) and
+wrongly flags 9 of 68 near-misses and 3 of 40 clean steps; 12 of the 34
+types reach F1 1.00.
+
+\begin{table}[t]
+\centering
+\caption{Accuracy per smell type, final rules (400 held-out steps; Inst.: steps whose reference contains the smell).}
+\label{tab:pertype}
+\small
+\begin{tabular}{lrrrr}
+\hline
+Smell type & Inst. & P & R & F1 \\
+\hline
+Hard-Coded Data$^{a}$ & 48 & 1.00 & 0.02 & 0.04 \\
+Unclear Assertions & 44 & 0.90 & 0.20 & 0.33 \\
+UI Element Dependency & 35 & 0.58 & 0.91 & 0.71 \\
+Multiple Actions per Step & 14 & 0.86 & 0.86 & 0.86 \\
+Non-descriptive Step Names & 13 & 0.60 & 0.23 & 0.33 \\
+Unmaintainable Steps & 11 & 0.65 & 1.00 & 0.79 \\
+Hard-Coded Data (Numeric) & 8 & 0.75 & 0.38 & 0.50 \\
+Hard-to-Understand Steps & 8 & 1.00 & 0.88 & 0.93 \\
+Long Step Name & 7 & 0.86 & 0.86 & 0.86 \\
+Ambiguous Step & 6 & 1.00 & 1.00 & 1.00 \\
+Conditional Steps & 4 & 1.00 & 1.00 & 1.00 \\
+9 other types$^{b}$ & 13 & 0.29 & 0.15 & -- \\
+\hline
+Weighted average & 211 & 0.79 & 0.45 & 0.45 \\
+Weighted average, without HCD & 163 & 0.73 & 0.58 & 0.58 \\
+\hline
+\multicolumn{5}{l}{\footnotesize $^{a}$Labelled with the earlier definition (any quoted literal).}\\
+\multicolumn{5}{l}{\footnotesize $^{b}$Pooled: 2 TP, 5 FP, 11 FN (two of the nine only raised false alarms).}\\
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:pertype} shows that six types reach F1 $\geq 0.86$ and
+that the errors concentrate in three rules. \emph{Unclear Assertions}
+(recall 0.20): 28 of its 35 misses are two gauge-tests steps whose
+expected values are in the data table that follows the step, which the
+annotators did not see. \emph{UI Element Dependency} (precision 0.58): its
+23 false alarms are taiko steps of the form \texttt{Click "<label>"}, which
+the annotators of the development round did count as a UI dependency and
+those of the held-out round did not. \emph{Non-descriptive Step Names}
+(recall 0.23): the rule relies on a fixed list of generic verbs.
+
+\begin{table*}[t]
+\centering
+\caption{Detection accuracy reported by related studies and measured here. Results are not directly comparable: the tools target different artefacts and smells and use different oracles.}
+\label{tab:compare}
+\small
+\begin{tabular}{lllllll}
+\hline
+Tool & Artefact & Oracle & Validation data & P & R & F1 \\
+\hline
+tsDetect~\cite{peruma2020tsdetect} (as reported in~\cite{wang2021pynose}) & Java unit tests & labelled files & -- & 96.0\% & 97.1\% & 96.5\% \\
+PyNose~\cite{wang2021pynose} & Python unittest & 3 authors, consensus & 37 files, 8 projects & 94.0\% & 95.8\% & 94.9\% \\
+Best LLM (Gemini 1.5 Pro)~\cite{santana2025llm} & Python / Java tests & PyNose / tsDetect output & $>$1,400 tasks & \multicolumn{3}{l}{accuracy 74.35\% (Python), 80.32\% (Java)} \\
+This work & Gauge steps & 2 LLM annotators + adjudicator & 400 held-out steps & 69.9\% & 58.3\% & 63.5\%$^{*}$ \\
+This work & Gauge steps & planted by construction & 244 held-out cases & 72.1\% & 86.9\% & 78.8\% \\
+\hline
+\multicolumn{7}{l}{\footnotesize $^{*}$Without Hard-Coded Data; 70.1\% / 45.5\% / 55.2\% against the labels as given.}\\
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:compare} places these figures next to those of code-level
+detectors. The BDD Smell Detector scores lower. Code-level smells are
+largely syntactic (a call to \texttt{sleep()}, an assertion without a
+message), whereas specification smells are judgements about natural
+language, on which even two independent annotators agree only moderately
+($\kappa=0.555$); this bounds any detector scored against them. Where the
+truth is known by construction, the tool reaches F1 0.788 with recall
+0.869.
+
+\begin{quote}
+\textbf{Answer to RQ2.} On a held-out sample of real steps the final rules
+reach precision 0.70, recall 0.58 and F1 0.635 (0.552 including a smell
+whose definition changed after labelling), about the level at which two
+independent annotators agree with each other. On a blind benchmark of
+planted smells they reach F1 0.788 and find 87.5\% of the planted smells.
+\end{quote}
+
+\subsubsection{RQ3: What do the detected smells reveal about the quality and maintainability of BDD test code?}
+
+We did not refactor the subject systems, so the effect of refactoring on
+maintainability was not measured; we answer RQ3 by how common the smells
+are and how they combine, following PyNose~\cite{wang2021pynose}.
+
+\paragraph{Prevalence}
+The final rules report 603 findings (0.46 per step) of 26 types; the other
+32 types never fire on these projects. All four projects and 69 of the 73
+specifications (94.5\%) contain at least one smell; PyNose found smells in
+98\% of Python projects and 84\% of test suites. A typical specification
+has two scenarios, 14 steps and six findings. Fig.~\ref{fig:prev} shows
+the most common types. Duplication dominates: a cross-file near-copy of a
+step or a copied block of three or more steps occurs in 86.3\% of the
+specifications, and repeated steps within a scenario in 23.3\%. These are
+exactly the situations Gauge concepts are designed to remove. Assertion
+Roulette, a scenario with many unexplained checks, occurs in 56.2\%. By
+severity, 87.1\% of the findings are Medium, 7.8\% High and 5.1\% Low.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_prevalence.pdf}
+\caption{Prevalence of the ten most common smell types (\% of specifications), overall and in the two large projects.}
+\label{fig:prev}
+\end{figure*}
+
+\paragraph{Project style}
+The smell profile depends strongly on the kind of project. UI Element
+Dependency, Unmaintainable Steps (locators in step text) and the missing-
+and unclear-assertion smells occur only or mainly in taiko, whose
+browser-automation steps name widgets; the data-table smells occur only in
+gauge-tests. Smell density differs accordingly: the median taiko
+specification has 0.92 findings per step, the median gauge-tests
+specification 0.31 (Mann--Whitney $U=696.5$, $p<0.001$). Larger
+specifications contain more findings (Spearman $\rho=0.75$, $p<0.001$).
+
+\paragraph{Co-occurrence}
+Specifications contain 2.96 different smell types on average (median 2);
+only 5.5\% are smell-free and 39.7\% have exactly two types. Smells
+cluster. Every specification with Assertion Roulette also has a cross-file
+duplicate (41/41, $\phi=0.45$, $p<0.001$) and every one with a Long Scenario
+also has Assertion Roulette (10/10, $\phi=0.35$, $p=0.002$), so one long
+scenario typically yields several findings for one design problem. In
+browser-automation specifications, Unmaintainable Steps, Steps with
+Missing Assertions, Unclear Assertions and UI Element Dependency appear
+together ($\phi$ between 0.58 and 0.83, all $p<0.001$). Because only two
+projects are large, these clusters also reflect the two projects' styles.
+
+\begin{quote}
+\textbf{Answer to RQ3.} Specification-level smells are the norm: they
+occur in every project and in 94.5\% of the specifications, mostly as
+duplicated steps and overloaded scenarios that Gauge concepts and smaller
+scenarios would remove. Smells cluster by project style, so a few design
+changes would remove many findings at once. The measured effect of such
+refactoring is left to future work.
+\end{quote}
+
+\subsubsection{RQ4: What are the limitations of the current approach?}
+
+\begin{itemize}
+\item \emph{Natural-language smells are subjective.} Annotator agreement
+is only moderate ($\kappa=0.555$; 230 of the 400 steps needed
+adjudication), which bounds measurable accuracy and makes some definitions themselves a research question.
+\item \emph{Keyword rules miss context.} The three weakest rules either
+miss information outside the step (expected values in a following data
+table) or depend on fixed word lists. Rules written without knowledge of
+the framework also over-report: treating every reuse of a Gauge step as
+duplication and every quoted argument as hard-coded data raised the
+findings on the four projects to 2,541 before the rules were made
+Gauge-aware (603 after).
+\item \emph{Lexical mapping is fragile.} TF-IDF and word vectors fail on
+heavily re-worded steps (7.7--26.9\%), and word vectors rate related
+actions such as ``Log in'' and ``Log out'' as similar. Sentence embeddings
+solve most but not all cases (65.4\% on heavy re-wording).
+\item \emph{Coverage.} Mapping supports Python and Java step code only, and
+the tool supports Gauge only (no Cucumber/Gherkin), English only.
+\item \emph{Evaluation.} The reference labels and the benchmarks were
+produced by LLMs, not people; the evidence comes from four projects, two
+of them small.
+\end{itemize}
+
+These limitations suggest the next steps: judging a step together with
+its data table, a human labelling study, fine-tuning sentence embeddings on
+step--implementation pairs, and support for further languages and
+frameworks.
+
+\subsubsection{RQ5: How can tool support be integrated into BDD workflows?}
+
+The tool runs on any Gauge project without changes to it: a single command
+analyses a project and writes the smell report and the traceability
+matrix, and a web dashboard shows findings per specification with their
+location, severity and a suggested fix, the step-to-code traceability, and
+the history of analyses. Reports can be exported as PDF, Excel, CSV,
+Markdown, HTML and a traceability CSV. The analysis is fast enough for
+routine use: a full analysis of the largest project, gauge-tests (984
+steps), including mapping, completes within the 60~s performance target
+set for the tool. The tool is
+covered by 352 automated tests and an automated click-through test of the
+dashboard. It is not yet integrated into continuous integration or an IDE.
+
+\begin{quote}
+\textbf{Answer to RQ5.} A batch analyser with a web dashboard and standard
+report formats fits into existing Gauge projects without modification and
+analyses a 1,000-step suite within a minute; packaging it as a CI step that
+comments on pull requests is the natural next step.
+\end{quote}

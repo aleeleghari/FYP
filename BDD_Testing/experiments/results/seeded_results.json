@@ -1,0 +1,1243 @@
+{
+  "generated": "2026-11-15 03:21",
+  "sha256": "887bdf1585fc63863956190d801964860f4a5b38d44bf5bd6288c9ba6b1d59d5",
+  "n_cases": 244,
+  "score": {
+    "micro": {
+      "tp": 106,
+      "fp": 80,
+      "fn": 31,
+      "precision": 0.5699,
+      "recall": 0.7737,
+      "f1": 0.6563
+    },
+    "macro_f1": 0.7257,
+    "per_type": {
+      "Hard-Coded Data": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1": 0.5714
+      },
+      "Hard-Coded Data (Numeric)": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75
+      },
+      "Hard-Coded Named Entity": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Steps with SQL Queries": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Ambiguous Step": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889
+      },
+      "Steps with Ambiguous Keywords": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75
+      },
+      "Conditional Steps": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Multiple Actions per Step": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75
+      },
+      "Hard-to-Understand Steps": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571
+      },
+      "Unnecessary Negations": {
+        "tp": 4,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "Misleading Step Definitions": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Non-descriptive Step Names": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Steps with Mixed Languages": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Steps with Formatting Issues": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "Verbose Step Definitions": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571
+      },
+      "Long Step Name": {
+        "tp": 4,
+        "fp": 17,
+        "fn": 0,
+        "precision": 0.1905,
+        "recall": 1.0,
+        "f1": 0.32
+      },
+      "Unclear Setup Steps": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "Untestable Steps": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75
+      },
+      "Deprecated Steps": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889
+      },
+      "Unclear Assertions": {
+        "tp": 3,
+        "fp": 41,
+        "fn": 1,
+        "precision": 0.0682,
+        "recall": 0.75,
+        "f1": 0.125
+      },
+      "Incorrect Assertions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Steps with UI Assertions": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.6667,
+        "recall": 0.5,
+        "f1": 0.5714
+      },
+      "UI Element Dependency": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889
+      },
+      "Insufficient Waits": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "Unmaintainable Steps": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Steps with External Data Sources": {
+        "tp": 4,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.5714,
+        "recall": 1.0,
+        "f1": 0.7273
+      },
+      "Steps with External Dependencies": {
+        "tp": 4,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "Steps with Side Effects": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.6667,
+        "recall": 0.5,
+        "f1": 0.5714
+      },
+      "Complicated Step Definitions": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889
+      },
+      "Steps with Overly Complex Logic": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571
+      },
+      "Steps with Complex Loops": {
+        "tp": 4,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.5714,
+        "recall": 1.0,
+        "f1": 0.7273
+      },
+      "Excessive Parameters": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Invalid Placeholder": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Invalid Gauge Syntax": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "planted_recall": {
+      "hit": 106,
+      "n": 136,
+      "rate": 0.7794
+    },
+    "near_miss_false_alarms": {
+      "n_flagged": 12,
+      "n": 68
+    },
+    "clean_steps_flagged": {
+      "n_flagged": 4,
+      "n": 40
+    },
+    "misses": [
+      {
+        "id": "C003",
+        "planted": "S01",
+        "text": "Upload the claim document \"C:/data/claims/claim_form.pdf\"",
+        "got": []
+      },
+      {
+        "id": "C004",
+        "planted": "S01",
+        "text": "Verify the error message \"Card declined\" is shown to the customer",
+        "got": []
+      },
+      {
+        "id": "C009",
+        "planted": "S02",
+        "text": "Set the login retry limit for <username> to 3",
+        "got": []
+      },
+      {
+        "id": "C034",
+        "planted": "S06",
+        "text": "Upload numerous supporting documents to the claim <claimId>",
+        "got": []
+      },
+      {
+        "id": "C045",
+        "planted": "S08",
+        "text": "Search for hotels in <city>, then reserve the cheapest room",
+        "got": []
+      },
+      {
+        "id": "C050",
+        "planted": "S09",
+        "text": "Verify the policy holder whose renewal was postponed after the underwriter that reviewed the file requested a medical report is assigned to the agent who covers the region where the holder lives",
+        "got": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C080",
+        "planted": "S14",
+        "text": "Log in as <username>\twith password <password>",
+        "got": []
+      },
+      {
+        "id": "C081",
+        "planted": "S14",
+        "text": "Verify the order<orderId> has status <status>",
+        "got": []
+      },
+      {
+        "id": "C088",
+        "planted": "S15",
+        "text": "Set the discharge status of <patientId> to <status> with the purpose of making sure that the billing team is able to close the case",
+        "got": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C097",
+        "planted": "S17",
+        "text": "Given the system is ready",
+        "got": []
+      },
+      {
+        "id": "C099",
+        "planted": "S17",
+        "text": "Given the environment is set up properly",
+        "got": []
+      },
+      {
+        "id": "C100",
+        "planted": "S17",
+        "text": "Given the test data is in place",
+        "got": []
+      },
+      {
+        "id": "C105",
+        "planted": "S18",
+        "text": "Verify the courier often delivers parcels for <postcode> before noon",
+        "got": [
+          "S05",
+          "S20"
+        ]
+      },
+      {
+        "id": "C118",
+        "planted": "S20",
+        "text": "Validate the hotel search results for <city>",
+        "got": []
+      },
+      {
+        "id": "C121",
+        "planted": "S21",
+        "text": "Verify the transfer to <targetAccount> does not fail",
+        "got": [
+          "S10",
+          "S20"
+        ]
+      },
+      {
+        "id": "C122",
+        "planted": "S21",
+        "text": "Verify uploading <documentPath> raises no error",
+        "got": [
+          "S10",
+          "S20"
+        ]
+      },
+      {
+        "id": "C123",
+        "planted": "S21",
+        "text": "The app should not crash after login",
+        "got": [
+          "S10"
+        ]
+      },
+      {
+        "id": "C124",
+        "planted": "S21",
+        "text": "Verify the import of <fileName> completes without exceptions",
+        "got": [
+          "S10",
+          "S20"
+        ]
+      },
+      {
+        "id": "C127",
+        "planted": "S22",
+        "text": "Verify the overdue amount is shown in red",
+        "got": []
+      },
+      {
+        "id": "C129",
+        "planted": "S22",
+        "text": "Verify the clinic logo is <logoWidth> pixels wide",
+        "got": []
+      },
+      {
+        "id": "C140",
+        "planted": "S24",
+        "text": "Sleep for <delaySeconds> seconds",
+        "got": []
+      },
+      {
+        "id": "C141",
+        "planted": "S24",
+        "text": "Pause briefly after submitting the transfer",
+        "got": []
+      },
+      {
+        "id": "C142",
+        "planted": "S24",
+        "text": "Wait ten seconds before refreshing the dashboard",
+        "got": []
+      },
+      {
+        "id": "C165",
+        "planted": "S28",
+        "text": "Charge <amount> to the stored card of <customerId>",
+        "got": []
+      },
+      {
+        "id": "C166",
+        "planted": "S28",
+        "text": "Purge the shared order queue",
+        "got": []
+      },
+      {
+        "id": "C177",
+        "planted": "S30",
+        "text": "Evaluate the multi-stage eligibility logic for <applicantId> across income bands, household size, residency status and prior benefit history",
+        "got": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C199",
+        "planted": "S34",
+        "text": "* Verify the account balance is <balance>",
+        "got": []
+      },
+      {
+        "id": "C200",
+        "planted": "S34",
+        "text": "# Checkout scenario",
+        "got": []
+      },
+      {
+        "id": "C201",
+        "planted": "S34",
+        "text": "Verify the delivery date of <orderId> is <>",
+        "got": []
+      },
+      {
+        "id": "C202",
+        "planted": "S34",
+        "text": "Verify the order <orderId> is shipped\"",
+        "got": []
+      }
+    ],
+    "false_alarms": [
+      {
+        "id": "C010",
+        "kind": "positive",
+        "text": "Verify the heart rate of <patientId> stays below 120",
+        "expected": [
+          "S02"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C011",
+        "kind": "near_miss",
+        "text": "Verify the patient <patientId> is enrolled in the COVID-19 vaccination programme",
+        "expected": [],
+        "extra": [
+          "S02"
+        ]
+      },
+      {
+        "id": "C020",
+        "kind": "positive",
+        "text": "Verify the query SELECT status FROM payments WHERE id = <paymentId> returns <status>",
+        "expected": [
+          "S04"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C021",
+        "kind": "positive",
+        "text": "Verify SELECT COUNT(*) FROM appointments WHERE doctor_id = <doctorId> returns <expectedCount>",
+        "expected": [
+          "S04"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C022",
+        "kind": "positive",
+        "text": "Verify SELECT p.name FROM patients p JOIN wards w ON p.ward_id = w.id WHERE w.code = <wardCode> lists <patientName>",
+        "expected": [
+          "S04"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C027",
+        "kind": "positive",
+        "text": "Verify the insurance claim <claimId> is typically approved within the review window",
+        "expected": [
+          "S05"
+        ],
+        "extra": [
+          "S18"
+        ]
+      },
+      {
+        "id": "C033",
+        "kind": "positive",
+        "text": "Verify the search API returns a few records for <query>",
+        "expected": [
+          "S06"
+        ],
+        "extra": [
+          "S20",
+          "S26"
+        ]
+      },
+      {
+        "id": "C035",
+        "kind": "near_miss",
+        "text": "Verify the guest summary shows how many guests confirmed for <eventId>",
+        "expected": [],
+        "extra": [
+          "S06",
+          "S20"
+        ]
+      },
+      {
+        "id": "C042",
+        "kind": "near_miss",
+        "text": "Verify the customer can modify the delivery date of <orderId>",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C047",
+        "kind": "near_miss",
+        "text": "Verify the profile shows the name and address of <customerId>",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C049",
+        "kind": "positive",
+        "text": "Verify that the refund which the customer requested after the order that was partially shipped had been cancelled is credited to the card that was originally used",
+        "expected": [
+          "S09"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C050",
+        "kind": "positive",
+        "text": "Verify the policy holder whose renewal was postponed after the underwriter that reviewed the file requested a medical report is assigned to the agent who covers the region where the holder lives",
+        "expected": [
+          "S09"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C051",
+        "kind": "positive",
+        "text": "Verify the parcel that the courier collected from the returns warehouse but that the dispatcher later rerouted is listed under the depot that finally received it",
+        "expected": [
+          "S09"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C052",
+        "kind": "positive",
+        "text": "Confirm that the appointment which the nurse booked for the patient whose referral came from the clinic that closed is moved to the doctor who took over that clinic's caseload",
+        "expected": [
+          "S09"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C057",
+        "kind": "positive",
+        "text": "Ensure the registered user <username> is not unable to reset the password",
+        "expected": [
+          "S10"
+        ],
+        "extra": [
+          "S28"
+        ]
+      },
+      {
+        "id": "C077",
+        "kind": "near_miss",
+        "text": "Verify the cafe opening hours for branch <branchId>",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C086",
+        "kind": "positive",
+        "text": "Verify the transfer <transferId> is recorded in the ledger so that the auditors are able to reconcile the monthly statements later on",
+        "expected": [
+          "S15"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C087",
+        "kind": "positive",
+        "text": "Lock the account of <username> after <maxAttempts> failed logins because repeated attempts could indicate a brute force attack on the account",
+        "expected": [
+          "S15"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C088",
+        "kind": "positive",
+        "text": "Set the discharge status of <patientId> to <status> with the purpose of making sure that the billing team is able to close the case",
+        "expected": [
+          "S15"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C091",
+        "kind": "positive",
+        "text": "Verify the monthly statement generated for the premium current account of <customerId> lists every card transaction from the previous billing period grouped by merchant category with a subtotal shown beneath each category heading",
+        "expected": [
+          "S16"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C093",
+        "kind": "positive",
+        "text": "Verify the boarding pass issued to <passenger> for the connecting flight shows the departure gate, boarding group, seat number, frequent flyer tier, checked baggage allowance, meal preference and the final destination airport code",
+        "expected": [
+          "S16"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C094",
+        "kind": "positive",
+        "text": "Verify the audit log entry written for the role change performed by <adminId> on the account of <employeeId> records the previous role, the new role, the exact timestamp of the change and the justification supplied by the administrator",
+        "expected": [
+          "S16"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C095",
+        "kind": "near_miss",
+        "text": "Verify the long-term savings account <accountId> accrues interest",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C096",
+        "kind": "near_miss",
+        "text": "Verify the product description of <sku> accepts up to <maxLength> characters",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C103",
+        "kind": "positive",
+        "text": "Verify the dashboard usually loads the latest transactions",
+        "expected": [
+          "S18"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C104",
+        "kind": "positive",
+        "text": "Verify the photo sync job sometimes retries failed uploads",
+        "expected": [
+          "S18"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C105",
+        "kind": "positive",
+        "text": "Verify the courier often delivers parcels for <postcode> before noon",
+        "expected": [
+          "S18"
+        ],
+        "extra": [
+          "S05",
+          "S20"
+        ]
+      },
+      {
+        "id": "C106",
+        "kind": "positive",
+        "text": "Verify the mobile app occasionally prompts <username> to rate it",
+        "expected": [
+          "S18"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C108",
+        "kind": "near_miss",
+        "text": "Verify the Frequently Asked Questions page lists <question>",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C110",
+        "kind": "positive",
+        "text": "Verify the quarterly report for <fiscalQuarter> uses the deprecated tax rules",
+        "expected": [
+          "S19"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C113",
+        "kind": "near_miss",
+        "text": "Verify the legacy gift of <donationAmount> from donor <donorId> is recorded in the estate plan",
+        "expected": [],
+        "extra": [
+          "S19"
+        ]
+      },
+      {
+        "id": "C120",
+        "kind": "near_miss",
+        "text": "Check the flight <flightNumber> departs from gate <gate>",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C121",
+        "kind": "positive",
+        "text": "Verify the transfer to <targetAccount> does not fail",
+        "expected": [
+          "S21"
+        ],
+        "extra": [
+          "S10",
+          "S20"
+        ]
+      },
+      {
+        "id": "C122",
+        "kind": "positive",
+        "text": "Verify uploading <documentPath> raises no error",
+        "expected": [
+          "S21"
+        ],
+        "extra": [
+          "S10",
+          "S20"
+        ]
+      },
+      {
+        "id": "C123",
+        "kind": "positive",
+        "text": "The app should not crash after login",
+        "expected": [
+          "S21"
+        ],
+        "extra": [
+          "S10"
+        ]
+      },
+      {
+        "id": "C124",
+        "kind": "positive",
+        "text": "Verify the import of <fileName> completes without exceptions",
+        "expected": [
+          "S21"
+        ],
+        "extra": [
+          "S10",
+          "S20"
+        ]
+      },
+      {
+        "id": "C128",
+        "kind": "positive",
+        "text": "Verify the order summary heading uses a bold font",
+        "expected": [
+          "S22"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C130",
+        "kind": "positive",
+        "text": "Verify the low balance warning has a yellow background",
+        "expected": [
+          "S22"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C131",
+        "kind": "near_miss",
+        "text": "Verify the product <sku> is available in the colour <colour>",
+        "expected": [],
+        "extra": [
+          "S22"
+        ]
+      },
+      {
+        "id": "C137",
+        "kind": "near_miss",
+        "text": "Verify the referral link of <username> contains <referralCode>",
+        "expected": [],
+        "extra": [
+          "S23"
+        ]
+      },
+      {
+        "id": "C138",
+        "kind": "near_miss",
+        "text": "Verify the shirt <sku> has <buttonCount> buttons",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C139",
+        "kind": "positive",
+        "text": "Wait for a while",
+        "expected": [
+          "S24"
+        ],
+        "extra": [
+          "S31"
+        ]
+      },
+      {
+        "id": "C146",
+        "kind": "positive",
+        "text": "Verify By.id(order-total) shows <expectedTotal>",
+        "expected": [
+          "S25"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C155",
+        "kind": "near_miss",
+        "text": "Verify <username> can download the statement for <month> as a CSV",
+        "expected": [],
+        "extra": [
+          "S20",
+          "S26"
+        ]
+      },
+      {
+        "id": "C156",
+        "kind": "near_miss",
+        "text": "Verify the service fee of <orderId> is <fee>",
+        "expected": [],
+        "extra": [
+          "S26"
+        ]
+      },
+      {
+        "id": "C157",
+        "kind": "positive",
+        "text": "Verify the third-party identity provider authenticates <username>",
+        "expected": [
+          "S27"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C158",
+        "kind": "positive",
+        "text": "Confirm the reservation <bookingId> with the remote airline booking system",
+        "expected": [
+          "S27"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C159",
+        "kind": "positive",
+        "text": "Wait for the upstream inventory system to confirm stock for <sku>",
+        "expected": [
+          "S27"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C160",
+        "kind": "positive",
+        "text": "Verify the external courier partner accepts the shipment <shipmentId>",
+        "expected": [
+          "S27"
+        ],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C161",
+        "kind": "near_miss",
+        "text": "Verify the remote work allowance of <employeeId> is <allowance>",
+        "expected": [],
+        "extra": [
+          "S27"
+        ]
+      },
+      {
+        "id": "C162",
+        "kind": "near_miss",
+        "text": "Verify third-party liability cover is included in policy <policyId>",
+        "expected": [],
+        "extra": [
+          "S27"
+        ]
+      },
+      {
+        "id": "C169",
+        "kind": "positive",
+        "text": "Calculate the compound interest for <accountId> from the annual rate, the compounding period and the number of days since the last statement",
+        "expected": [
+          "S29"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C170",
+        "kind": "positive",
+        "text": "Transform the raw sensor readings from <deviceId> into hourly averages adjusted by the calibration offset of the device",
+        "expected": [
+          "S29"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C171",
+        "kind": "positive",
+        "text": "Compute the adjusted medication dose for <patientId> from body weight, kidney function score and the age-based reduction factor",
+        "expected": [
+          "S29"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C175",
+        "kind": "positive",
+        "text": "Apply the advanced fraud scoring rules to <transactionId> combining velocity checks, device fingerprinting and geolocation mismatch weighting",
+        "expected": [
+          "S30"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C176",
+        "kind": "positive",
+        "text": "Apply the complex pricing logic that blends seasonal demand, competitor fares and loyalty tier into a single dynamic fare for <route>",
+        "expected": [
+          "S30"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C177",
+        "kind": "positive",
+        "text": "Evaluate the multi-stage eligibility logic for <applicantId> across income bands, household size, residency status and prior benefit history",
+        "expected": [
+          "S30"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C178",
+        "kind": "positive",
+        "text": "Verify the advanced routing algorithm assigns <ticketId> to the agent with the best weighted match of skills, current workload and spoken language",
+        "expected": [
+          "S30"
+        ],
+        "extra": [
+          "S08",
+          "S16",
+          "S29"
+        ]
+      },
+      {
+        "id": "C179",
+        "kind": "near_miss",
+        "text": "Verify <username> can enable advanced search",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C180",
+        "kind": "near_miss",
+        "text": "Verify the apartment complex <complexName> lists <unitCount> units",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C185",
+        "kind": "near_miss",
+        "text": "Verify the repeat prescription for <patientId> is issued",
+        "expected": [],
+        "extra": [
+          "S31"
+        ]
+      },
+      {
+        "id": "C186",
+        "kind": "near_miss",
+        "text": "Verify the account <accountId> is locked until <unlockDate>",
+        "expected": [],
+        "extra": [
+          "S31"
+        ]
+      },
+      {
+        "id": "C188",
+        "kind": "positive",
+        "text": "Book a flight from <origin> to <destination> on <departureDate> for <adults> adults and <children> children in <cabinClass>",
+        "expected": [
+          "S32"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C189",
+        "kind": "positive",
+        "text": "Create a transfer of <amount> <currency> from <sourceAccount> to <targetAccount> with reference <reference> on <transferDate>",
+        "expected": [
+          "S32"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C190",
+        "kind": "positive",
+        "text": "Schedule an appointment for <patientId> with <doctorId> at <clinicId> on <date> at <time> for <reason> lasting <duration>",
+        "expected": [
+          "S32"
+        ],
+        "extra": [
+          "S16"
+        ]
+      },
+      {
+        "id": "C192",
+        "kind": "near_miss",
+        "text": "Verify the contact card shows <firstName>, <lastName>, <email>, <phone> and <city>",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C203",
+        "kind": "near_miss",
+        "text": "Verify the post tagged with <hashtag> appears in the search results",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C208",
+        "kind": "clean",
+        "text": "Verify the order <orderId> has status <expectedStatus>",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C217",
+        "kind": "clean",
+        "text": "Verify the user <username> has the role <role>",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C224",
+        "kind": "clean",
+        "text": "Verify the statement for <month> lists <transactionCount> transactions",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      },
+      {
+        "id": "C234",
+        "kind": "clean",
+        "text": "Verify the dashboard greets <username> by first name",
+        "expected": [],
+        "extra": [
+          "S20"
+        ]
+      }
+    ]
+  }
+}

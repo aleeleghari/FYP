@@ -1,0 +1,236 @@
+id,final_codes,final_impl,reason
+T0001,none,,fixture names are idiomatic Gauge params; step is clear
+T0004,S23,,Hindi text is quoted data not wording; names combo box
+T0005,S01;S08,,product title hard-coded; order action plus cart assertion
+T0007,none,,stream count is explained; action with expected result
+T0009,none,,tag names are fixture data
+T0012,none,,fixture name is idiomatic param
+T0013,none,,quoted expected value of assertion
+T0017,S23,,short input value is fine; names TextBox
+T0023,none,,relative fixture folder; action with expected result
+T0024,none,,expected console text
+T0025,none,,expected values supplied by table
+T0026,S23,,link label used as locator; names link
+T0027,none,,fixture names; clear
+T0028,S12;S23,,no verb at all; names radio button
+T0029,none,,expected values supplied by table
+T0030,none,,tag expression is the tested input
+T0031,none,,expected value of assertion
+T0032,none,,expected values supplied by table
+T0033,none,,fixture step with table
+T0034,none,,expected console text
+T0036,S23,,short input value fine; names text box
+T0037,none,Log in with customer name <name> and <password>,wording matches Log in with
+T0038,none,,a check not a branch
+T0040,none,,quoted expected value of assertion
+T0041,none,,expected console text
+T0043,none,Checkout now,submitting the order is checkout
+T0044,none,Checkout now,submitting the order is checkout
+T0046,none,,expected outcome stated
+T0047,S01,,hard-coded URL; timeout has explicit unit
+T0050,none,,fixture project name
+T0053,none,,expected count is the assertion value
+T0055,none,,expected count is the assertion value
+T0056,none,,expected values supplied by table
+T0057,S12,,generic verb with no detail
+T0058,none,,expected console text
+T0059,S23,,short input value fine; names textArea
+T0060,none,Checkout now,submitting the order is checkout
+T0061,none,,expected value of assertion
+T0064,none,Checkout now,submitting the order is checkout
+T0065,none,,fixture names; clear
+T0066,none,,row range is tested input; action with expected result
+T0067,none,,fixture project name
+T0068,S01;S20,,hard-coded URL; does not say what is asserted about the cookie
+T0071,none,,fixture names; clear
+T0073,S20,,the word works gives no expected value
+T0074,S01;S27,,hard-coded third-party site
+T0075,none,,operands are example data mapped to params
+T0076,none,,fixture builder step is readable
+T0078,none,,fixture names; clear
+T0079,S23,,label locator fine; names text box
+T0081,none,,quoted expected value of assertion
+T0088,none,Checkout now,submitting the order is checkout
+T0089,none,,fixture names; clear
+T0090,none,,action with expected result
+T0091,none,,fixture names; clear
+T0093,none,Log in with customer name <name> and <password>,wording matches Log in with
+T0095,none,,table header style step; not a generic verb
+T0096,S12;S23,,no verb at all; names radio button
+T0098,S23,,names link
+T0099,none,Checkout now,submitting the order is checkout
+T0102,none,,action with expected result
+T0103,none,,tag names are fixture data
+T0104,none,,hook fixture setup is readable
+T0107,S23,,clicks UI element instead of intent; label is not data
+T0111,none,,expected console text
+T0112,none,,expected values supplied by table
+T0113,S23,,names textArea
+T0114,none,,expected values supplied by table
+T0116,S01;S02;S08;S09;S16,,export is the step's own output not external source
+T0117,none,,pixel amount has explicit unit
+T0118,none,,fixture names; clear
+T0119,S23,,clicks UI element; label not data
+T0120,none,,fixture project name
+T0123,none,,absence check is legitimate
+T0126,none,,expected console text
+T0127,none,,expected console text
+T0132,S23,,names button; message is expected value
+T0133,none,,tag names are fixture data
+T0134,none,,quoted expected value of assertion
+T0136,none,,expected console text
+T0138,none,,expected console text
+T0139,none,,hook fixture setup is readable
+T0141,none,,expected values supplied by table
+T0142,none,,quoted expected value of assertion
+T0144,none,,fixture names; action with expected result
+T0145,none,Log in with customer name <name> and <password>,wording matches Log in with
+T0146,none,,quoted expected value of assertion
+T0148,none,,expected values supplied by table
+T0150,none,,browser tab is not a page widget
+T0151,none,,expected values supplied by table
+T0154,none,,expected console text
+T0156,none,,action with expected result
+T0157,S02;S05;S09;S16;S18,,two packed claims with vague frequency words
+T0159,S23,,names text box
+T0160,none,,fixture names; clear
+T0162,none,,quoted expected value of assertion
+T0165,S01;S08;S27,,200 OK is a standard status not magic
+T0166,S23,,names file field
+T0167,S23,,names drop down
+T0170,none,,expected value of assertion
+T0171,none,,expected console text
+T0174,none,,expected console text
+T0175,S02;S07;S09;S16,,threshold rule is a hidden conditional
+T0176,S03,,person name covered by named entity
+T0177,S23,,names text box
+T0179,S16,,very long step from two table paths
+T0180,none,,absence check is legitimate
+T0182,none,,fixture project name
+T0184,S23,,clicks UI element; label not data
+T0185,none,,expected values supplied by table
+T0186,none,,expected value of assertion
+T0188,S25,,raw coordinates act as brittle locator
+T0192,none,,single alert handling action
+T0193,none,,expected values supplied by table
+T0196,none,,quoted expected value of assertion
+T0198,none,,pixel amount has explicit unit
+T0199,S02,,unexplained device dimensions
+T0200,S01;S08,,product title hard-coded; count is expected value
+T0202,S01;S07;S08;S09;S16;S27,,long conditional escalation to external system
+T0204,none,,tag expression is the tested input
+T0205,S02;S08,,two checks; step verifies rather than sends
+T0207,S14,,Setlocation missing space; coordinates labelled
+T0208,none,,absence check is legitimate
+T0210,none,,tag names are fixture data
+T0212,none,,expected values supplied by table
+T0213,none,,key name is not a widget or brittle data
+T0216,S23,,taps UI element; label not data
+T0217,S23,,names text box
+T0218,none,,a check not a branch
+T0219,none,,expected values supplied by table
+T0220,none,,fixture name
+T0221,S23,,clicks UI element; label not data
+T0222,none,,expected console text
+T0224,none,,expected values supplied by table
+T0225,none,,expected values supplied by table
+T0230,none,,expected count is the assertion value
+T0232,none,,expected console text
+T0233,none,,expected count is the assertion value
+T0234,none,,expected values supplied by table
+T0235,S01;S08,,product title hard-coded; count is expected value
+T0239,none,,expected values supplied by table
+T0241,S23,,clicks UI element; label not data
+T0244,none,,quoted expected value of assertion
+T0247,none,Log in with customer name <name> and <password>,wording matches Log in with
+T0248,none,,expected values supplied by table
+T0249,S01;S08;S09;S16,,no payment is charged; numbers are quoted data
+T0252,S23,,clicks UI element; label not data
+T0253,none,,fixture project name
+T0254,none,Log in with customer name <name> and <password>,wording matches Log in with
+T0255,S23,,range value is simple input; names range
+T0256,none,,fixture folder; action with expected result
+T0258,none,,fixture names; clear
+T0259,S23,,clicks UI element; label not data
+T0260,none,,fixture name
+T0261,none,,fixture project name
+T0262,S01,,hard-coded URL; timeout has explicit unit
+T0263,S23,,names text box
+T0265,none,,expected value (empty) is stated
+T0266,S02;S08;S20,,calculated correctly gives no expected value
+T0267,none,,action with expected result
+T0268,none,Add item <item> to the cart.,adding product to cart matches
+T0270,none,,fixture names; clear
+T0271,S23,,clicks UI element; label not data
+T0272,S03,,user name covered by named entity
+T0273,none,,expected console text
+T0274,S23,,names button
+T0276,S23,,names check box
+T0277,none,Checkout now,submitting the order is checkout
+T0278,none,,expected value of assertion
+T0281,none,,expected values supplied by table
+T0282,none,,expected console text
+T0285,S01;S08;S09;S16;S23,,long multi-action UI step
+T0288,S01;S03,,absolute path with personal user name
+T0291,none,,expected value of assertion
+T0293,none,,fixture name
+T0296,S23,,names text box
+T0297,none,,fixture name
+T0301,S01;S05;S07;S08;S18;S26,,depending on load is conditional; uploads external CSV
+T0302,none,,expected values supplied by table
+T0305,S02,,unexplained value; verb is specific
+T0306,none,,fixture names; clear
+T0307,S25,,css locator baked in
+T0310,none,,quoted expected value of assertion
+T0313,none,,expected console text
+T0314,S01,,hard-coded URL; timeout has explicit unit
+T0315,none,,pixel amount has explicit unit
+T0316,S01;S08,,product title hard-coded; order action plus cart assertion
+T0317,none,,expected value of assertion
+T0320,S01,,hard-coded URL; timeout has explicit unit
+T0321,none,,expected console text
+T0327,none,Log in with customer name <name> and <password>,wording matches Log in with
+T0328,S23,,names link
+T0329,none,,fixture names
+T0331,none,,expected values supplied by table
+T0337,S01;S08,,product title hard-coded; count is expected value
+T0338,S23,,clicks UI element; label not data
+T0340,none,Add item <item> to the cart.,adding product to cart matches
+T0342,none,,action with expected result
+T0343,none,,expected console text
+T0344,none,,quoted expected value of assertion
+T0345,none,,fixture name; action with expected result
+T0346,none,,absence check is legitimate
+T0348,S01;S08,,product title hard-coded; count is expected value
+T0350,none,,key name is not brittle data
+T0352,none,,expected console text
+T0355,none,,expected console text
+T0356,S01;S08,,product title hard-coded; count is expected value
+T0357,S25,,raw coordinates act as brittle locator
+T0359,S23,,names check box
+T0360,none,,single alert handling action
+T0361,none,Checkout now,submitting the order is checkout
+T0362,S23,,clicks UI element; label not data
+T0364,none,Log in with customer name <name> and <password>,wording matches Log in with
+T0365,S23,,names range widget
+T0369,none,,fixture name; action with expected result
+T0370,none,,expected values supplied by table
+T0371,none,,fixture names; clear
+T0373,S01;S08,,product title hard-coded; count is expected value
+T0375,none,,fixture names; clear
+T0376,none,Log in with customer name <name> and <password>,wording matches Log in with
+T0378,none,,fixture name; action with expected result
+T0380,none,,expected values supplied by table
+T0381,none,,fixture name
+T0383,none,,expected values supplied by table
+T0385,none,,fixture name
+T0387,none,,expected console text
+T0388,none,,fixture hook setup
+T0390,none,,expected console text
+T0391,S23,,names link
+T0393,none,,cookie name is simple data
+T0394,none,,fixture project name
+T0395,S23,,names file field
+T0397,S02;S06;S08,,approximately is an imprecise quantity
+T0399,none,,spacing is inside quoted data
+T0400,S23,,clicks UI element; label not data

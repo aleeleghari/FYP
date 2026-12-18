@@ -1,0 +1,401 @@
+id,repo,file,scenario,step,choose_impl
+T0001,gauge-tests-master,terminologies/specifications/validationSuggestion.spec,Spec execution with unimplemented step in scenarios,"Create a scenario ""Sample scenario2"" in specification ""Basic spec execution"" with the following steps with implementation",no (write n/a)
+T0002,taiko-master,pageActions.spec,Validate Current Url,"Navigate to ""http://localhost:3001/""",no (write n/a)
+T0003,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 3,Verify cart contains <product>,yes
+T0004,taiko-master,selectors.spec,Id,"Select ""हिन्दी"" of Combo Box near",no (write n/a)
+T0005,java-maven-selenium-master,PlaceOrder.spec,Buy a book,"Place order for ""Beginning Ruby: From Novice to Professional"". The cart should now contain ""1"" items",no (write n/a)
+T0006,python-selenium-master,PlaceOrder.spec,Cart retains items until order is placed,Log out,yes
+T0007,gauge-tests-master,advanced_topics/data_driven_execution/datatable_driven_parallel_execution.spec,Datatable driven parallel execution with hook failure,"Execute the current project in parallel in ""4"" streams and ensure failure",no (write n/a)
+T0008,taiko-master,ElementsAPI.spec,Page,Scroll the page right,no (write n/a)
+T0009,gauge-tests-master,advanced_topics/tags/tagged_hooks_spec_level.spec,Tagged hooks spec level,"Add tags ""tag1,tag2,tag3"" to specification ""First Spec""",no (write n/a)
+T0010,gauge-tests-master,advanced_topics/hooks/execution_hooks_failing.spec,Hook failure at scenario level,Console should contain following lines in order,no (write n/a)
+T0011,taiko-master,browserActions.spec,Close Tab with no parameters,"Open Tab ""http://localhost:3001/dropdown""",no (write n/a)
+T0012,gauge-tests-master,advanced_topics/data_driven_execution/datatable_driven_parallel_execution.spec,Datatable Driven Parallel Execution,"Create a specification ""data table driven parallel execution"" with the following datatable",no (write n/a)
+T0013,taiko-master,intercept.spec,With array as a response body,"Assert text ""[\""mocked\"",\""dropdown\"",\""page\""]"" exists on the page.",no (write n/a)
+T0014,taiko-master,browserActions.spec,Switch To,Assert Exists,no (write n/a)
+T0015,taiko-master,browserActions.spec,Close Tab with no parameters,"Navigate to ""http://localhost:3002/sample.html""",no (write n/a)
+T0016,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 2,Proceed to checkout,yes
+T0017,taiko-master,browserActions.spec,Reload should not clear local cache,"Write ""flow"" into TextBox with name ""username""",no (write n/a)
+T0018,java-maven-selenium-master,CustomerSignup.spec,Customer Sign-up,"Sign up a new customer with name ""Jann"" email ""jann.doe@example.com"" and ""password""",no (write n/a)
+T0019,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 10,Verify order confirmation is displayed,yes
+T0020,taiko-master,intercept.spec,Override a response for a URL,"Respond to ""https://localhost/employees/1/address"" with json ""{\""city\"":\""CityOne\"",\""State\"":\""StateOne\""}""",no (write n/a)
+T0021,java-maven-selenium-master,CustomerLogout.spec,Customer Log out,Go to active admin store,no (write n/a)
+T0022,BDD_Testing (fixture corpus),PlaceOrder.spec,Cart retains items until order is placed,Log out,yes
+T0023,gauge-tests-master,terminologies/specifications/multiple_specs_in_a_folder.spec,Execute a spec in a sub folder,"Execute the spec folder ""specs/subFolder/"" and ensure success",no (write n/a)
+T0024,gauge-tests-master,advanced_topics/data_driven_execution/datatable_driven_parallel_execution.spec,Execute specs parallelly for each datatable,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0025,gauge-tests-master,terminologies/specifications/validationSuggestion.spec,Spec execution with unimplemented step in context step,verify statistics in html with,no (write n/a)
+T0026,taiko-master,proximitySelectors.spec,Above,"Click link ""Dynamic Loading""",no (write n/a)
+T0027,gauge-tests-master,langauge_specific/java/custom_compile_dir.spec,Implementation files in Multiple Custom Compile Directory,"Create a scenario ""Custom Compile Dir"" in specification ""Compilation"" with the following steps with implementation",no (write n/a)
+T0028,taiko-master,ElementsAPIIFrame.spec,Radio Button,"Radio Button ""Female""",no (write n/a)
+T0029,gauge-tests-master,terminologies/specifications/multiple_specs_in_a_folder.spec,Execute a spec in a sub folder,verify statistics in html with,no (write n/a)
+T0030,gauge-tests-master,advanced_topics/tags/spec_tagged_expression_execution.spec,Tagged expression,"Execute the tags ""tag1 && (tag2|tag4)"" in spec ""tags_expression_execution"" and ensure success",no (write n/a)
+T0031,taiko-master,pageActions.spec,Validate Current Url,"Assert url host is ""localhost""",no (write n/a)
+T0032,gauge-tests-master,advanced_topics/data_store.spec,Suite data store persists data between spec runs,verify statistics in html with,no (write n/a)
+T0033,gauge-tests-master,advanced_topics/continue_on_failure/continue_on_failure_in_concepts.spec,Continue on failure in a nested concept step,Create step implementations,no (write n/a)
+T0034,gauge-tests-master,advanced_topics/data_driven_execution/datatable_row_range_execution.spec,Datatable execution with row number,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0035,taiko-master,pageActions.spec,Tap,"Navigate to ""http://localhost:3002/touch.html""",no (write n/a)
+T0036,taiko-master,pageActionsIFrame.spec,"Write, Press, Click","Write ""Gopher"" into Text Box ""Username""",no (write n/a)
+T0037,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 7,Log in with username <username> and password <password>,yes
+T0038,BDD_Testing (fixture corpus),example.spec,If String contains,"If ""This is a book"" contains ""book""",yes
+T0039,BDD_Testing (fixture corpus),CustomerLogout.spec,Customer must be able to log out,Log out,yes
+T0040,taiko-master,intercept.spec,Override a response for a URL,"Assert text ""{\""city\"":\""City1\"",\""State\"":\""State1\""}"" exists on the page.",no (write n/a)
+T0041,gauge-tests-master,advanced_topics/data_driven_execution/datatable_driven_parallel_execution.spec,Execute specs parallely in n streams,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0042,BDD_Testing (fixture corpus),LibraryCatalog.spec,Renew a borrowed book,Renewal status is Extended,yes
+T0043,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 7,Submit the order,yes
+T0044,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 1,Submit the order,yes
+T0045,BDD_Testing (fixture corpus),vowels.spec,Vowels in the English language,The vowels in English are <vowels>,yes
+T0046,BDD_Testing (fixture corpus),qa_new_smells.spec,Many checks,Verify b is shown,yes
+T0047,taiko-master,waitForNavigationIFrame.spec,Should get text after ajax calls,"Navigate to ""http://localhost:3002/IFrameWaitForAjax.html"" with timeout ""60000"" ms",no (write n/a)
+T0048,taiko-master,pageActionsIFrame.spec,Hover,Hover on element,no (write n/a)
+T0049,BDD_Testing (fixture corpus),qa_new_smells.spec,Huge table,Use rows,yes
+T0050,gauge-tests-master,terminologies/xml_report_context_teardown.spec,XML Report for Context and Teardown,"Initialize a project named ""context_teardown_exec"" without example spec",no (write n/a)
+T0051,python-selenium-master,CustomerSignup.spec,Customer Sign-up,Log out,yes
+T0052,python-selenium-master,PlaceOrder.spec,Cart retains items until order is placed,Log out,yes
+T0053,gauge-tests-master,advanced_topics/tags/tagged_hooks_scenario_level.spec,OR aggregation of hooks,"Console should contain ""inside after scenario hook"" ""2"" times",no (write n/a)
+T0054,java-maven-selenium-master,PlaceOrder.spec,Place an Order,Go to active admin store,no (write n/a)
+T0055,gauge-tests-master,terminologies/html_report_context_teardown.spec,Context steps should appear for all scenarios,"Step ""First context"" should appear in ""basic context execution"" ""2"" times in the report",no (write n/a)
+T0056,gauge-tests-master,advanced_topics/rerun/rerun_failed_specs.spec,Rerun failed specs with log level debuging,Statistics generated should have,no (write n/a)
+T0057,BDD_Testing (fixture corpus),qa_new_smells.spec,Duplicate title A,Do something,yes
+T0058,gauge-tests-master,terminologies/specifications/validationSuggestion.spec,"Spec execution with unimplemented step in context step, scenario and tear down","Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0059,taiko-master,browserActions.spec,Reload,"Write ""hello"" into textArea to left of",no (write n/a)
+T0060,BDD_Testing (fixture corpus),qa_new_smells.spec,Action only flow,Submit the order,yes
+T0061,taiko-master,browserActions.spec,Switch To,"Assert page navigated to ""/windows""",no (write n/a)
+T0062,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 6,Proceed to checkout,yes
+T0063,taiko-master,browserActions.spec,Open/Close Tab,"Close Tab ""http://localhost:3001/""",no (write n/a)
+T0064,BDD_Testing (fixture corpus),ideal.spec,Checkout — Happy Path,Submit order,yes
+T0065,gauge-tests-master,advanced_topics/run_specs_before_parallel_execution.spec,Run specs before parallel execution,"Create a scenario ""three scenario"" in specification ""specification three"" with the following steps with implementation",no (write n/a)
+T0066,gauge-tests-master,advanced_topics/data_driven_execution/datatable_row_range_execution.spec,Datatable execution with row range,"Execute the spec ""row range data table execution"" with row range ""2-3"" and ensure success",no (write n/a)
+T0067,gauge-tests-master,advanced_topics/continue_on_failure/continue_on_failure.spec,Continue on failure,"Initialize a project named ""continueOnFailure"" without example spec",no (write n/a)
+T0068,taiko-master,browserActions.spec,Cookie not should be present for invalid options urls,"Assert cookie with invalid options url ""http://localhost:3001/""",no (write n/a)
+T0069,gauge-tests-master,advanced_topics/data_driven_execution/datatable_execution.spec,Simple Datatable Execution,Console should contain following lines in order,no (write n/a)
+T0070,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 3,Log out the customer,yes
+T0071,gauge-tests-master,validation.spec,Spec execution with unimplemented step in context step and scenario,"Create a scenario ""Sample scenario"" in specification ""Basic spec execution"" with the following steps unimplemented",no (write n/a)
+T0072,BDD_Testing (fixture corpus),PlaceOrder.spec,Buy a book,Log out,yes
+T0073,BDD_Testing (fixture corpus),smell-free.spec,Test divide,"Test if ""<x>"" divide by ""<y>"" works",yes
+T0074,taiko-master,selectors.spec,Id,"Navigate to ""google.com""",no (write n/a)
+T0075,BDD_Testing (fixture corpus),example.spec,Summing up,"Summ of ""100"" and ""500"" is ""700""",yes
+T0076,gauge-tests-master,advanced_topics/tags/tagged_hooks_scenario_level.spec,OR aggregation of hooks,"Create ""scenario"" level ""after"" hook with implementation ""inside after scenario hook"" with ""OR"" aggregated tags",no (write n/a)
+T0077,BDD_Testing (fixture corpus),CustomerSignup.spec,Customer Sign-up,Log out,yes
+T0078,gauge-tests-master,terminologies/steps/validation.spec,step should not be empty,"Create a scenario ""step should not be empty"" in specification ""spec step_should_not_be_empty"" with the following steps with implementation",no (write n/a)
+T0079,taiko-master,positionalSelectorsIFrame.spec,Positional Selectors in IFrame,"Focus on Text Box to right of ""Username""",no (write n/a)
+T0080,BDD_Testing (fixture corpus),shopping.spec,Customer Support Integration,"Verify ticket is created with ID ""TKT_98765"" and check that auto-response is sent to customer",yes
+T0081,taiko-master,intercept.spec,Override a response for a URL,"Assert text ""{\""city\"":\""CityOne\"",\""State\"":\""StateOne\""}"" exists on the page.",no (write n/a)
+T0082,taiko-master,alert.spec,Should be able to accept a dialog box,Check if alert was accepted,no (write n/a)
+T0083,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 3,Verify order confirmation is displayed,yes
+T0084,python-selenium-master,PlaceOrder.spec,Buy a book,Log out,yes
+T0085,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 10,Proceed to checkout,yes
+T0086,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 8,Open the store homepage for batch 8,yes
+T0087,taiko-master,browserActions.spec,Switch To,"Switch to tab with url ""http://localhost:3001/windows/new""",no (write n/a)
+T0088,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 8,Submit the order,yes
+T0089,gauge-tests-master,terminologies/specifications/basic_specs.spec,"Basic spec with one scenario, passing","Create a scenario ""Sample scenario"" in specification ""Basic spec execution"" with the following steps with implementation",no (write n/a)
+T0090,gauge-tests-master,advanced_topics/tags/tagged_hooks_scenario_level.spec,AND aggregation of hooks,Execute the current project and ensure success,no (write n/a)
+T0091,gauge-tests-master,terminologies/concepts/validation.spec,Duplicate concept definition,"Create a scenario ""Sample scenario"" in specification ""Basic spec execution"" with the following steps with implementation",no (write n/a)
+T0092,java-maven-selenium-master,PlaceOrder.spec,Cart retains items until order is placed,"Log in with customer name ""ScroogeMcduck"" and ""password""",no (write n/a)
+T0093,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 8,Log in with username <username> and password <password>,yes
+T0094,taiko-master,pageActionsIFrame.spec,Right Click,"Navigate to ""http://localhost:3002/IFrameRightClick.html""",no (write n/a)
+T0095,BDD_Testing (fixture corpus),smell-free.spec,Sample Products,Sample products to test table,yes
+T0096,taiko-master,ElementsAPI.spec,Radio Button,"Radio Button ""Female""",no (write n/a)
+T0097,BDD_Testing (fixture corpus),shopping.spec,Shopping Cart Management,"Add product with ID ""PROD_12345"" to cart and enter quantity 3 then navigate to cart page",yes
+T0098,taiko-master,proximitySelectorsIFrame.spec,Below,"Click link ""Frames"" below",no (write n/a)
+T0099,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 5,Submit the order,yes
+T0100,gauge-tests-master,advanced_topics/hooks/execution_hooks_failing.spec,Hook failure at step level,Console should contain following lines in order,no (write n/a)
+T0101,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 4,Open the store homepage for batch 4,yes
+T0102,gauge-tests-master,advanced_topics/rerun/rerun_failed_specs.spec,Rerun failed scenarios,Rerun failed scenarios and ensure failure,no (write n/a)
+T0103,gauge-tests-master,advanced_topics/tags/tagged_hooks_step_level.spec,Tagged hooks step level,"Add tags ""tag6,tag4,tag2,tag5"" to specification ""Third Spec""",no (write n/a)
+T0104,gauge-tests-master,advanced_topics/hooks/execution_hooks_passing.spec,Scenario and step level hooks,"Create ""scenario"" level hooks with implementations ""inside before scenario hook"" for before and ""inside after scenario hook"" for after hook",no (write n/a)
+T0105,gauge-tests-master,advanced_topics/tags/tagged_hooks_step_level.spec,AND aggregation of hooks,Console should contain following lines in order,no (write n/a)
+T0106,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 5,Log out the customer,yes
+T0107,taiko-master,pageActionsIFrame.spec,Right Click,"Click ""Share On Facebook""",no (write n/a)
+T0108,gauge-tests-master,terminologies/specifications/validation.spec,Spec execution with unimplemented step in context step and scenario,Console should contain following lines in order,no (write n/a)
+T0109,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 2,Verify cart contains <product>,yes
+T0110,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 8,Log out the customer,yes
+T0111,gauge-tests-master,terminologies/context_execution.spec,basic context execution,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0112,gauge-tests-master,advanced_topics/tags/tagged_hooks_scenario_level.spec,OR aggregation of hooks,Statistics generated should have,no (write n/a)
+T0113,taiko-master,pageActions.spec,clear api should work on textArea,clear textArea to left of,no (write n/a)
+T0114,gauge-tests-master,advanced_topics/run_specs_before_parallel_execution.spec,Execute specs before parallel execution,verify statistics in html with,no (write n/a)
+T0115,BDD_Testing (fixture corpus),CustomerSignup.spec,Customer sign-up,Go to active admin store,yes
+T0116,BDD_Testing (fixture corpus),decentralization.spec,Failure Recovery & Consensus Drift,"Export the last 24h of signing operations to /tmp/export/sign_ops.csv and ensure no private keys are present in the export (scan for PEM headers and any token-like strings ""sk_live_"" or ""AKIA"")",yes
+T0117,taiko-master,ElementsAPI.spec,Page,"Scroll the page down by pixels ""200""",no (write n/a)
+T0118,gauge-tests-master,advanced_topics/tags/tagged_hooks_step_level.spec,Tagged hooks step level,"Create a scenario ""First scenario"" in specification ""Second Spec"" with the following steps with implementation",no (write n/a)
+T0119,taiko-master,intercept.spec,Override a request and continue,"Click ""Submit""",no (write n/a)
+T0120,gauge-tests-master,advanced_topics/data_store.spec,Data Store,"Initialize a project named ""data_store"" without example spec",no (write n/a)
+T0121,BDD_Testing (fixture corpus),qa_table_invalid.spec,Wrong column count,Sum of <a> and <b> is <c>,yes
+T0122,BDD_Testing (fixture corpus),decentralization.spec,Batch Notarization (throughput),"For a given batch <batch> submit each row to /api/v2/notarize using API key ""AK_TEST_12345"" and expect an asynchronous signed token returned in the webhook payload",yes
+T0123,taiko-master,intercept.spec,Reset all intercepts,"Assert text ""mocked dropdown page"" does not exist",no (write n/a)
+T0124,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 5,Verify order confirmation is displayed,yes
+T0125,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 2,Log out the customer,yes
+T0126,gauge-tests-master,advanced_topics/data_store.spec,Spec data store persists data between scenario runs,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0127,gauge-tests-master,advanced_topics/run_specs_before_parallel_execution.spec,Execute specs before parallel execution,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0128,python-selenium-master,PlaceOrder.spec,Place an Order,Go to active admin store,yes
+T0129,taiko-master,proximitySelectorsIFrame.spec,Above,"Navigate to ""http://localhost:3002/IFrameProximitySelectors.html""",no (write n/a)
+T0130,BDD_Testing (fixture corpus),LibraryCatalog.spec,Return a borrowed book,Transaction status is Complete,yes
+T0131,BDD_Testing (fixture corpus),shopping.spec,Customer Support Integration,"Navigate to customer support portal and create new ticket with subject ""Defective Product"" then attach image file located at ""/home/user/downloads/defect_photo.png""",yes
+T0132,taiko-master,ElementsAPIIFrame.spec,Button with alert,"Wait for dismiss message ""Message 1"" on click of button ""Alert""",no (write n/a)
+T0133,gauge-tests-master,advanced_topics/data_store.spec,Spec data store persists data between scenario runs,"Add tags ""hadjka"" to specification ""newspec""",no (write n/a)
+T0134,taiko-master,intercept.spec,With simple response body,"Assert text ""mocked dropdown page"" exists on the page.",no (write n/a)
+T0135,python-selenium-master,CustomerLogout.spec,Customer Log out,Go to active admin store,yes
+T0136,gauge-tests-master,advanced_topics/data_store.spec,Scenario data store refreshes after every scenario run,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0137,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 8,Proceed to checkout,yes
+T0138,gauge-tests-master,advanced_topics/continue_on_failure/continue_on_failure_in_concepts.spec,Continue on failure in a concept step,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0139,gauge-tests-master,advanced_topics/hooks/execution_hooks_passing.spec,All level Execution hooks,"Create ""step"" level hooks with implementations ""inside before step hook"" for before and ""inside after step hook"" for after hook",no (write n/a)
+T0140,taiko-master,pageActions.spec,"Scroll To, Up",Scroll to,no (write n/a)
+T0141,gauge-tests-master,advanced_topics/rerun/rerun_last.spec,Repeat last run with rerun failed specs after correcting failure,Statistics generated should have,no (write n/a)
+T0142,taiko-master,browserActions.spec,Click & Release To Element,"Assert text ""button1"" exists on the page.",no (write n/a)
+T0143,BDD_Testing (fixture corpus),PlaceOrder.spec,Place an Order,Go to active admin store,yes
+T0144,gauge-tests-master,terminologies/concepts/concept_execution.spec,Resolve concepts when executing from nested directories in specs,"Execute the spec ""concept"" from folder ""specs/subfolder/"" and ensure success",no (write n/a)
+T0145,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 2,Log in with username <username> and password <password>,yes
+T0146,taiko-master,waitForNavigation.spec,Should get text after ajax calls,"Assert text ""Hello World!"" exists on the page.",no (write n/a)
+T0147,python-selenium-master,PlaceOrder.spec,Cart retains items until order is placed,"Log in with customer name ""ScroogeMcduck"" and ""password""",yes
+T0148,gauge-tests-master,validation.spec,Spec execution with unimplemented step in context step,verify statistics in html with,no (write n/a)
+T0149,java-maven-selenium-master,CustomerLogout.spec,Customer must be able to log out,Sign up as <name> with email <email> and <password>,no (write n/a)
+T0150,taiko-master,browserActions.spec,Switch to with name,"Open Tab with name ""newTab""",no (write n/a)
+T0151,gauge-tests-master,advanced_topics/hooks/execution_hooks_failing.spec,Hook failure at suite level,Statistics generated should have,no (write n/a)
+T0152,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 3,Add product <product> to the cart,yes
+T0153,taiko-master,intercept.spec,Reset all intercepts,Reset all intercept,no (write n/a)
+T0154,gauge-tests-master,package_to_scan.spec,Setting multiple values for package_to_scane env,"Console should contain ""impl inside second package""",no (write n/a)
+T0155,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 3,Proceed to checkout,yes
+T0156,gauge-tests-master,terminologies/specifications/formating.spec,Formatting merges scenario with same heading,Format specs and ensure failure,no (write n/a)
+T0157,BDD_Testing (fixture corpus),shopping.spec,Order Processing Workflow,The fulfillment process should typically complete within 2400 seconds and often requires manual verification for orders exceeding 500.00 in value,yes
+T0158,BDD_Testing (fixture corpus),smell-free.spec,Read Write in a File,"Check if this file ""<filename>"" contains ""<substring>""",yes
+T0159,taiko-master,ElementsAPIIFrame.spec,Text Box,"Get value ""Gopher"" of Text Box ""Username""",no (write n/a)
+T0160,gauge-tests-master,advanced_topics/hooks/execution_hooks_passing.spec,Execution Hooks Success,"Create a scenario ""Testing Hooks scenario 2"" in specification ""01 Hooks Spec"" with the following steps with implementation",no (write n/a)
+T0161,taiko-master,alert.spec,Should be able to accept a dialog box,"Navigate to ""http://localhost:3002/HTMLElements.html""",no (write n/a)
+T0162,taiko-master,intercept.spec,Reset a response for a URL,"Assert text ""mocked dropdown page"" exists on the page.",no (write n/a)
+T0163,BDD_Testing (fixture corpus),qa_malformed.spec,(implicit),"Open file at C:\totally\broken\path\with spaces and ""password""",yes
+T0164,taiko-master,intercept.spec,Override a response for a URL,"Navigate to ""https://localhost/employees/2/address""",no (write n/a)
+T0165,BDD_Testing (fixture corpus),decentralization.spec,Key Provisioning Across HSM Fleet,"Call the HSM fleet manager at ""https://hsm-mgr.example.local/api/v1"" and check that the cluster health endpoint returns 200 OK",yes
+T0166,taiko-master,ElementsAPI.spec,File field,"Attach file ""file.txt"" to file field ""File""",no (write n/a)
+T0167,taiko-master,ElementsAPI.spec,Combo Box,"Ensure Drop down ""Cars"" exists",no (write n/a)
+T0168,taiko-master,proximitySelectors.spec,Below,"Navigate to ""http://localhost:3001/""",no (write n/a)
+T0169,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 9,Proceed to checkout,yes
+T0170,taiko-master,browserActions.spec,Switch To,"Assert page navigated to ""/windows""",no (write n/a)
+T0171,gauge-tests-master,advanced_topics/tags/scenario_tagged_expression_execution.spec,Tagged expression with (pipe) operator,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0172,taiko-master,pageActionsIFrame.spec,Double Click,"Navigate to ""http://localhost:3002/doubleClick.html""",no (write n/a)
+T0173,taiko-master,intercept.spec,Reset all intercepts,"Navigate to ""http://localhost:3001/""",no (write n/a)
+T0174,gauge-tests-master,advanced_topics/data_driven_execution/datatable_driven_parallel_execution.spec,Execute specs parallelly for each datatable,"Console should contain ""Executing in 3 parallel streams""",no (write n/a)
+T0175,BDD_Testing (fixture corpus),decentralization.spec,Batch Notarization (throughput),The notarization pipeline should process 1000 documents/minute under test load; any queue latency above 2.5s per item must spawn a scaling action.,yes
+T0176,java-maven-selenium-master,CustomerSignup.spec,Customer Sign-up,"Check if the user ""Jann"" is logged in",no (write n/a)
+T0177,taiko-master,positionalSelectors.spec,Into,"Get value ""Gopher"" of Text Box ""Username""",no (write n/a)
+T0178,python-selenium-master,CustomerLogout.spec,Customer must be able to log out,Log out,yes
+T0179,gauge-tests-master,terminologies/specifications/basic_specs.spec,"Basic spec with multiple scenarios, passing",Verify HTML Details <table:resources/terminologies/specifications/basic_steps/multiple_scenarios_passing/html_statistics.csv><table:resources/terminologies/specifications/basic_steps/scenario_failing_skipped/html_scenario.csv>,no (write n/a)
+T0180,gauge-tests-master,package_to_scan.spec,Setting single value for package_to_scane env,Console should not contain following lines,no (write n/a)
+T0181,BDD_Testing (fixture corpus),qa_table_invalid.spec,Empty cells,Sum of <a> and <b> is <c>,yes
+T0182,gauge-tests-master,advanced_topics/continue_on_failure/continue_on_failure_in_concepts.spec,Continue on failure in concepts,"Initialize a project named ""continueOnFailure"" without example spec",no (write n/a)
+T0183,taiko-master,ElementsAPIIFrame.spec,Page,Scroll the page right,no (write n/a)
+T0184,taiko-master,intercept.spec,Reset all intercepts,"Click ""Dropdown""",no (write n/a)
+T0185,gauge-tests-master,advanced_topics/tags/tagged_execution.spec,Passing tagged execution,verify statistics in html with,no (write n/a)
+T0186,taiko-master,browserActions.spec,Switch To,"Assert page navigated to ""/windows/new""",no (write n/a)
+T0187,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 3,Open the store homepage for batch 3,yes
+T0188,taiko-master,browserActions.spec,Click & Release To Element,"Press & Release To Element with element1 and ""100"",""100"" co-ordinates",no (write n/a)
+T0189,taiko-master,ElementsAPI.spec,Page,Scroll the page down,no (write n/a)
+T0190,BDD_Testing (fixture corpus),example.spec,Read Write in a File,"Check if this file ""extra.txt"" contains ""my""",yes
+T0191,BDD_Testing (fixture corpus),example.spec,Test comparison of multiple values,Test multiple values,yes
+T0192,taiko-master,alert.spec,Should be able to accept a dialog box,"Alert ""Hello world!"" and await accept",no (write n/a)
+T0193,gauge-tests-master,validation.spec,Spec execution with unimplemented step in scenarios,verify statistics in html with,no (write n/a)
+T0194,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 7,Verify order confirmation is displayed,yes
+T0195,python-selenium-master,PlaceOrder.spec,Cart retains items until order is placed,"Log in with customer name ""ScroogeMcduck"" and ""password""",yes
+T0196,taiko-master,browserActions.spec,Click & Release To Element,"Assert text ""button2"" exists on the page.",no (write n/a)
+T0197,BDD_Testing (fixture corpus),qa_new_smells.spec,test,Enter data,yes
+T0198,taiko-master,ElementsAPI.spec,Page,"Scroll the page left by pixels ""100""",no (write n/a)
+T0199,taiko-master,browserActions.spec,Emulate device,"Assert width is ""375"" and height is ""667""",no (write n/a)
+T0200,java-maven-selenium-master,PlaceOrder.spec,Cart retains items until order is placed,"Add ""Beginning Ruby: From Novice to Professional"" and the cart will now contain ""1"" item(s)",no (write n/a)
+T0201,taiko-master,intercept.spec,With simple response body,"Navigate to ""http://localhost:3001/""",no (write n/a)
+T0202,BDD_Testing (fixture corpus),decentralization.spec,Key Provisioning Across HSM Fleet,"If provisioning fails with HTTP 503 or HSM error code 0x2F, escalate to operator oncall via https://ops.example.local/alerts and attach /var/log/hsm/last-provision.log",yes
+T0203,taiko-master,browserActions.spec,Browser forward and back,Navigate forward,no (write n/a)
+T0204,gauge-tests-master,advanced_topics/tags/scenario_tagged_expression_execution.spec,Tagged expression with (and) operator,"Execute the tags ""tag1 & tag2"" in spec ""tags_expression_execution"" and ensure success",no (write n/a)
+T0205,BDD_Testing (fixture corpus),shopping.spec,Inventory Management,Check that low stock alerts are triggered when inventory falls below 10 items and confirm notification emails are sent,yes
+T0206,BDD_Testing (fixture corpus),LibraryCatalog.spec,Reserve a book for pickup,Provide the branch name <branch>,yes
+T0207,taiko-master,browserActions.spec,Set mock location,"Setlocation with longitude as ""78.040009"" and latitude as ""27.1752868""",no (write n/a)
+T0208,gauge-tests-master,advanced_topics/tags/scenario_tagged_expression_execution.spec,"Tagged expression with (not, and, pipe) operators",Console should not contain following lines,no (write n/a)
+T0209,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 9,Open the store homepage for batch 9,yes
+T0210,gauge-tests-master,advanced_topics/tags/tagged_execution.spec,Passing tagged execution,"Add tags ""tag1, tag2"" to scenario ""second scenario"" in specification ""tags_execution""",no (write n/a)
+T0211,BDD_Testing (fixture corpus),CustomerLogout.spec,Customer Log out,Go to active admin store,yes
+T0212,gauge-tests-master,langauge_specific/java/custom_compile_dir.spec,Implementation files in Multiple Custom Compile Directory,Statistics generated should have,no (write n/a)
+T0213,taiko-master,pageActions.spec,"Write, Press, Click","Press ""Tab""",no (write n/a)
+T0214,taiko-master,browserActions.spec,Close Tab with no parameters,"Open Tab ""http://localhost:3001/""",no (write n/a)
+T0215,BDD_Testing (fixture corpus),CustomerSignup.spec,Customer Sign-up,See items available for purchase.,yes
+T0216,taiko-master,pageActions.spec,Tap,"Tap on ""Click""",no (write n/a)
+T0217,taiko-master,pageActionsIFrame.spec,"Write, Press, Click","Get value ""Gopher"" of Text Box ""Username""",no (write n/a)
+T0218,BDD_Testing (fixture corpus),smell-free.spec,If String contains,"If ""<haystack>"" contains ""<needle>""",yes
+T0219,gauge-tests-master,advanced_topics/data_driven_execution/datatable_driven_parallel_execution.spec,Execute specs parallelly for each datatable,verify statistics in html with,no (write n/a)
+T0220,gauge-tests-master,terminologies/context_execution.spec,basic context execution,"Create a specification ""basic context execution"" with the following contexts",no (write n/a)
+T0221,taiko-master,intercept.spec,With object as a response body,"Click ""Dropdown""",no (write n/a)
+T0222,gauge-tests-master,advanced_topics/tags/spec_tagged_expression_execution.spec,Tagged expression,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0223,BDD_Testing (fixture corpus),ideal.spec,Checkout — Happy Path,Verify order confirmation is displayed,yes
+T0224,gauge-tests-master,advanced_topics/rerun/rerun_last.spec,Repeat last run with rerun failed specs after correcting failure,verify statistics in html with,no (write n/a)
+T0225,gauge-tests-master,terminologies/concepts/nested_concept_execution.spec,Nested Concept execution with data table,verify statistics in html with,no (write n/a)
+T0226,BDD_Testing (fixture corpus),qa_single_smell.spec,Search products,Open the catalog page,yes
+T0227,taiko-master,intercept.spec,Override a response for a URL,"Navigate to ""https://localhost/employees/1/address""",no (write n/a)
+T0228,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 1,Proceed to checkout,yes
+T0229,java-maven-selenium-master,PlaceOrder.spec,Cart retains items until order is placed,Log out,no (write n/a)
+T0230,gauge-tests-master,advanced_topics/tags/tagged_hooks_scenario_level.spec,AND aggregation of hooks,"Console should contain ""inside before scenario hook"" ""1"" times",no (write n/a)
+T0231,gauge-tests-master,terminologies/concepts/simple_concept.spec,Invoke a concept with no parameters,Console should contain following lines in order,no (write n/a)
+T0232,gauge-tests-master,advanced_topics/data_driven_execution/datatable_driven_parallel_execution.spec,Datatable driven parallel execution with hook failure,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0233,gauge-tests-master,terminologies/html_report_context_teardown.spec,Passing teardown execution,"Step ""First teardown"" should appear in ""basic teardown execution"" ""2"" times in the report",no (write n/a)
+T0234,gauge-tests-master,terminologies/steps/duplicate_step_implementation.spec,Duplicate step implementation should at least give a warning,verify statistics in html with,no (write n/a)
+T0235,java-maven-selenium-master,PlaceOrder.spec,Cart retains items until order is placed,"Add ""The Well-Grounded Rubyist"" and the cart will now contain ""2"" item(s)",no (write n/a)
+T0236,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 6,Open the store homepage for batch 6,yes
+T0237,BDD_Testing (fixture corpus),PlaceOrder.spec,Cart retains items until order is placed,Log out,yes
+T0238,taiko-master,proximitySelectorsIFrame.spec,Right Of,"Navigate to ""http://localhost:3002/IFrameMouseMoveTest.html""",no (write n/a)
+T0239,gauge-tests-master,terminologies/specifications/multiple_specs_in_a_folder.spec,Execute multiple specs from a folder,Statistics generated should have,no (write n/a)
+T0240,java-maven-selenium-master,CustomerSignup.spec,Customer Sign-up,See items available for purchase.,no (write n/a)
+T0241,taiko-master,intercept.spec,Reset a response for a URL,"Click ""Dropdown""",no (write n/a)
+T0242,BDD_Testing (fixture corpus),qa_new_smells.spec,Action only flow,Open the store homepage,yes
+T0243,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 4,Verify cart contains <product>,yes
+T0244,taiko-master,intercept.spec,With object as a response body,"Assert text ""{\""name\"":\""Jon\"",\""age\"":\""20\""}"" exists on the page.",no (write n/a)
+T0245,python-selenium-master,PlaceOrder.spec,Buy a book,"Log in with customer name ""ScroogeMcduck"" and ""password""",yes
+T0246,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 6,Verify cart contains <product>,yes
+T0247,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 4,Log in with username <username> and password <password>,yes
+T0248,gauge-tests-master,terminologies/concepts/simple_concept.spec,Invoke a concept with no parameters,verify statistics in html with,no (write n/a)
+T0249,BDD_Testing (fixture corpus),shopping.spec,Checkout Process,"Navigate to checkout page and fill billing address with ""123 Main St, City, State 12345"" then select payment method ""Credit Card"" and enter card number ""4111-1111-1111-1111"" with expiry ""12/25"" and CVV ""123""",yes
+T0250,BDD_Testing (fixture corpus),shopping.spec,Checkout Process,Precondition: The user is logged into their account,yes
+T0251,java-maven-selenium-master,PlaceOrder.spec,Buy a book,Log out,no (write n/a)
+T0252,taiko-master,pageActions.spec,Right Click,"Click ""Share On Facebook""",no (write n/a)
+T0253,gauge-tests-master,project_initialization.spec,Initializing a new project without existing gitignore,"Initialize a project named ""init_proj"" with the example specs",no (write n/a)
+T0254,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 10,Log in with username <username> and password <password>,yes
+T0255,taiko-master,ElementsAPI.spec,Range,"Select the value of Range ""Age"" to ""51""",no (write n/a)
+T0256,gauge-tests-master,terminologies/specifications/multiple_specs_in_a_folder.spec,Execute a spec from a folder which is not specs,"Execute the spec folder ""specs1/"" and ensure success",no (write n/a)
+T0257,gauge-tests-master,terminologies/concepts/nested_concept_execution.spec,Nested Concept execution,Console should contain following lines in order,no (write n/a)
+T0258,gauge-tests-master,advanced_topics/tags/tagged_hooks_step_level.spec,Tagged hooks step level,"Create a scenario ""Second scenario"" in specification ""Second Spec"" with the following steps with implementation",no (write n/a)
+T0259,taiko-master,intercept.spec,Continue request even if not overridden,"Click ""Submit""",no (write n/a)
+T0260,gauge-tests-master,terminologies/context_execution.spec,Normal context step - with no cof fails then tear down steps are expected to execute,"Create a specification ""basic context execution"" with the following contexts",no (write n/a)
+T0261,gauge-tests-master,advanced_topics/tags/tagged_hooks_scenario_level.spec,Tagged hooks scenario level,"Initialize a project named ""tagged_hook_scen"" without example spec",no (write n/a)
+T0262,taiko-master,waitForNavigation.spec,Should get the text of an element after page is loaded,"Navigate to ""http://localhost:3001/slow"" with timeout ""60000"" ms",no (write n/a)
+T0263,taiko-master,ElementsAPI.spec,Text Box,"Focus on Text Box to right of ""Username""",no (write n/a)
+T0264,java-maven-selenium-master,CustomerSignup.spec,Customer sign-up,Go to active admin store,no (write n/a)
+T0265,taiko-master,browserActions.spec,Reload,assert text should be empty into,no (write n/a)
+T0266,BDD_Testing (fixture corpus),shopping.spec,Shopping Cart Management,Verify cart total equals 299.99 and check that shipping cost is calculated correctly,yes
+T0267,gauge-tests-master,advanced_topics/continue_on_failure/continue_on_failure.spec,Stop execution on failure due to unspecified errors,Execute the current project and ensure failure,no (write n/a)
+T0268,BDD_Testing (fixture corpus),qa_new_smells.spec,Action only flow,Add product to cart,yes
+T0269,python-selenium-master,CustomerSignup.spec,Customer sign-up,Go to active admin store,yes
+T0270,gauge-tests-master,terminologies/xml_report_context_teardown.spec,Passing teardown execution,"Create a scenario ""first scenario"" in specification ""basic teardown execution"" with the following steps with implementation",no (write n/a)
+T0271,taiko-master,alert.spec,Should be able to accept prompt with message,"Click ""Try it""",no (write n/a)
+T0272,python-selenium-master,CustomerSignup.spec,Customer Sign-up,"Check if the user ""Jann18"" is logged in",yes
+T0273,gauge-tests-master,advanced_topics/tags/tagged_hooks_step_level.spec,AND aggregation of hooks,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0274,taiko-master,ElementsAPIIFrame.spec,Button with alert,"Wait for Accept message ""Message 2"" on click of button ""Alert1""",no (write n/a)
+T0275,BDD_Testing (fixture corpus),qa_new_smells.spec,Duplicate title A,Verify the page contains welcome,yes
+T0276,taiko-master,ElementsAPIIFrame.spec,Check Box,"Ensure Check Box ""Vehicle"" exists",no (write n/a)
+T0277,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 9,Submit the order,yes
+T0278,taiko-master,browserActions.spec,Browser forward and back,"Assert page navigated to ""/checkboxes""",no (write n/a)
+T0279,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 8,Verify order confirmation is displayed,yes
+T0280,taiko-master,pageActions.spec,Hover,Hover on element,no (write n/a)
+T0281,gauge-tests-master,advanced_topics/hooks/execution_hooks_failing.spec,Hook failure at suite level,verify statistics in html with,no (write n/a)
+T0282,gauge-tests-master,validation.spec,Scenario with no heading,"Console should contain ""Scenario heading should have at least one character""",no (write n/a)
+T0283,BDD_Testing (fixture corpus),PlaceOrder.spec,Cart retains items until order is placed,"Log in with customer name ""ScroogeMcduck"" and ""password""",yes
+T0284,BDD_Testing (fixture corpus),decentralization.spec,Key Provisioning Across HSM Fleet,"Verify the key fingerprint ""SHA256:ABCD1234EF..."" appears in the ledger and that the verification endpoint returns the same fingerprint, then schedule an immediate re-sign of any documents currently in 'pending-sign' state older than 72 hours.",yes
+T0285,BDD_Testing (fixture corpus),shopping.spec,Product Search and Filtering,"Open the homepage at ""https://shop.example.com"" and click the search textbox then enter product name ""iPhone 15"" and click the search button",yes
+T0286,taiko-master,browserActions.spec,Set Timezone,"Navigate to ""http://localhost:3002/localStorage.html""",no (write n/a)
+T0287,taiko-master,browserActions.spec,Get all cookies,Assert cookies to be present,no (write n/a)
+T0288,BDD_Testing (fixture corpus),example.spec,Open a Browser,"Open ""file:///Users/junaidakram/Documents/Gauge_Test_Smells/TestGauge/reports/html-report/specs/example2.html"" this in browser",yes
+T0289,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 9,Add product <product> to the cart,yes
+T0290,taiko-master,intercept.spec,Override a request and continue,"Navigate to ""http://localhost:3001/simple_form""",no (write n/a)
+T0291,taiko-master,browserActions.spec,Close Tab with no parameters,"Assert title to be ""Document""",no (write n/a)
+T0292,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 9,Log out the customer,yes
+T0293,gauge-tests-master,advanced_topics/data_driven_execution/scenario_with_unused_table_values/SpecWithDataTableValues.spec,Scenarios with teardown Using data table value,"Add the following teardown steps in specification ""ContextSpec_UsedDataTableValue""",no (write n/a)
+T0294,taiko-master,pageActions.spec,Goto with basic authentication,"Navigate to ""http://localhost:3001/basic_auth"" with basic auth ""admin"" and ""admin""",no (write n/a)
+T0295,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 7,Open the store homepage for batch 7,yes
+T0296,taiko-master,positionalSelectorsIFrame.spec,Into,"Get value ""Gopher"" of Text Box ""Username""",no (write n/a)
+T0297,gauge-tests-master,advanced_topics/data_driven_execution/scenario_with_unused_table_values/SpecWithDataTableValues.spec,Scenarios with context Using data table value,"Create a specification ""ContextSpec_UsedDataTableValue"" with the following datatable",no (write n/a)
+T0298,java-maven-selenium-master,PlaceOrder.spec,Cart retains items until order is placed,Log out,no (write n/a)
+T0299,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 2,Open the store homepage for batch 2,yes
+T0300,taiko-master,browserActions.spec,Switch To,"Navigate to ""http://localhost:3001/""",no (write n/a)
+T0301,BDD_Testing (fixture corpus),qa_large.spec,Intentionally smelly section,"Maybe open ""https://bulk.example.com/api"" and then typically upload /tmp/bulk/orders.csv depending on load",yes
+T0302,gauge-tests-master,advanced_topics/rerun/rerun_failed_specs.spec,Rerun failed specs with log level debuging,Statistics generated should have,no (write n/a)
+T0303,taiko-master,browserActions.spec,Click & Release To Element,"Navigate to ""http://localhost:3002/MouseMoveTest.html""",no (write n/a)
+T0304,BDD_Testing (fixture corpus),LibraryCatalog.spec,Renew a borrowed book,Provide the renewal branch <branch>,yes
+T0305,BDD_Testing (fixture corpus),qa_new_smells.spec,Many checks,Verify e equals 1,yes
+T0306,gauge-tests-master,terminologies/specifications/validation.spec,Spec execution with unimplemented step in context step,"Create a scenario ""Sample scenario2"" in specification ""Basic spec execution"" with the following steps with implementation",no (write n/a)
+T0307,taiko-master,ElementsAPI.spec,$ element,"Scroll element ""#myDIV"" right by pixels ""200""",no (write n/a)
+T0308,java-maven-selenium-master,PlaceOrder.spec,Cart retains items until order is placed,"Log in with customer name ""ScroogeMcduck"" and ""password""",no (write n/a)
+T0309,java-maven-selenium-master,PlaceOrder.spec,Buy a book,"Log in with customer name ""ScroogeMcduck"" and ""password""",no (write n/a)
+T0310,taiko-master,pageActions.spec,Goto with basic authentication,"Assert text ""Congratulations! You must have the proper credentials."" exists on the page.",no (write n/a)
+T0311,taiko-master,pageActions.spec,Drag and drop,"Navigate to ""http://localhost:3001/drag_and_drop""",no (write n/a)
+T0312,BDD_Testing (fixture corpus),qa_new_smells.spec,test,Click button,yes
+T0313,gauge-tests-master,advanced_topics/rerun/rerun_last.spec,Repeat last successful run,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0314,taiko-master,waitForNavigationIFrame.spec,Should get the text of an element after page is loaded,"Navigate to ""http://localhost:3002/IFrameWaitForNavigation.html"" with timeout ""60000"" ms",no (write n/a)
+T0315,taiko-master,ElementsAPIIFrame.spec,Page,"Scroll the page right by pixels ""200""",no (write n/a)
+T0316,python-selenium-master,PlaceOrder.spec,Buy a book,"Place order for ""Beginning Ruby: From Novice to Professional"". The cart should now contain ""1"" items",yes
+T0317,taiko-master,browserActions.spec,Open/Close Tab,"Assert title to be ""The Internet""",no (write n/a)
+T0318,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 1,Verify cart contains <product>,yes
+T0319,BDD_Testing (fixture corpus),smell-free.spec,Test comparison of multiple values,Test multiple values,yes
+T0320,taiko-master,waitForNavigation.spec,Should get text after ajax calls,"Navigate to ""http://localhost:3001/dynamic_loading/2"" with timeout ""60000"" ms",no (write n/a)
+T0321,gauge-tests-master,advanced_topics/rerun/rerun_last.spec,Repeat last run with a failure,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0322,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 5,Verify cart contains <product>,yes
+T0323,BDD_Testing (fixture corpus),PlaceOrder.spec,Cart retains items until order is placed,"Log in with customer name ""ScroogeMcduck"" and ""password""",yes
+T0324,taiko-master,pageActions.spec,Right Click,"Navigate to ""http://localhost:3002/rightClick.html""",no (write n/a)
+T0325,BDD_Testing (fixture corpus),shopping.spec,Inventory Management,"Click ""Add Product"" button and fill product details form then upload product image from ""C:\uploads\product_images\sample.jpg"" and set stock quantity to 100 units",yes
+T0326,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 8,Verify cart contains <product>,yes
+T0327,BDD_Testing (fixture corpus),qa_clean.spec,Successful login,Log in with username <username> and password <password>,yes
+T0328,taiko-master,pageActions.spec,"Write, Press, Click","Click link ""Smith""",no (write n/a)
+T0329,gauge-tests-master,advanced_topics/tags/scenario_retry.spec,Add abillity to retry scenario,"Add tags ""tag1"" to scenario ""failing scenario"" in specification ""retry_on_failure_spec""",no (write n/a)
+T0330,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 5,Open the store homepage for batch 5,yes
+T0331,gauge-tests-master,advanced_topics/tags/tagged_hooks_step_level.spec,AND aggregation of hooks,verify statistics in html with,no (write n/a)
+T0332,taiko-master,ElementsAPIIFrame.spec,Page,Scroll the page down,no (write n/a)
+T0333,taiko-master,browserActions.spec,Open/Close Tab,"Navigate to ""http://localhost:3002/sample.html""",no (write n/a)
+T0334,BDD_Testing (fixture corpus),qa_new_smells.spec,Action only flow,Proceed to checkout,yes
+T0335,gauge-tests-master,langauge_specific/java/custom_compile_dir.spec,Implementation files in Multiple Custom Compile Directory,Console should contain following lines in order,no (write n/a)
+T0336,BDD_Testing (fixture corpus),qa_new_smells.spec,Duplicate title A,Open the page,yes
+T0337,python-selenium-master,PlaceOrder.spec,Cart retains items until order is placed,"Add ""The Well-Grounded Rubyist"" and the cart will now contain ""2"" item(s)",yes
+T0338,taiko-master,browserActions.spec,Browser forward and back,"Click ""Checkboxes""",no (write n/a)
+T0339,gauge-tests-master,terminologies/xml_report_context_teardown.spec,Passing teardown execution,Console should contain following lines in order,no (write n/a)
+T0340,BDD_Testing (fixture corpus),ideal.spec,Checkout — Happy Path,Add product to cart,yes
+T0341,gauge-tests-master,advanced_topics/tags/tagged_hooks_scenario_level.spec,OR aggregation of hooks,Console should contain following lines in order,no (write n/a)
+T0342,gauge-tests-master,advanced_topics/data_driven_execution/scenario_with_unused_table_values/SpecWithDataTableValues.spec,Scenarios with Unused data table value,Execute the current project and ensure success,no (write n/a)
+T0343,gauge-tests-master,terminologies/specifications/validationSuggestion.spec,Spec execution with unimplemented step in context step,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0344,taiko-master,browserActions.spec,Reload should not clear local cache,"Assert text ""flow"" exists on the page.",no (write n/a)
+T0345,gauge-tests-master,terminologies/concepts/nested_concept_execution.spec,Nested Concept execution with data table,"Execute the spec ""nested concept execution with data table"" and ensure success",no (write n/a)
+T0346,taiko-master,pageActionsIFrame.spec,Double Click,"Assert text ""Hello World"" does not exist",no (write n/a)
+T0347,taiko-master,browserActions.spec,Set mock location,"Override browser permission with ""geolocation"" for site ""http://localhost:3001/""",no (write n/a)
+T0348,BDD_Testing (fixture corpus),PlaceOrder.spec,Cart retains items until order is placed,"Add ""Beginning Ruby: From Novice to Professional"" and the cart will now contain ""1"" item(s)",yes
+T0349,gauge-tests-master,advanced_topics/continue_on_failure/continue_on_failure_in_concepts.spec,Continue on failure in a concept step,Console should contain following lines in order,no (write n/a)
+T0350,taiko-master,pageActions.spec,clear api should work on textArea,"Press ""Enter""",no (write n/a)
+T0351,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 2,Verify order confirmation is displayed,yes
+T0352,gauge-tests-master,advanced_topics/continue_on_failure/continue_on_failure_in_setup_teardown.spec,Execute teardown if some other step fails in setup,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0353,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 7,Add product <product> to the cart,yes
+T0354,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 10,Add product <product> to the cart,yes
+T0355,gauge-tests-master,terminologies/specifications/multiple_specs_in_a_folder.spec,Execute a spec in a sub folder,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0356,BDD_Testing (fixture corpus),PlaceOrder.spec,Cart retains items until order is placed,"Add ""The Well-Grounded Rubyist"" and the cart will now contain ""2"" item(s)",yes
+T0357,taiko-master,browserActions.spec,Click & Release To Element,"Press & Release To Element with element1 and ""0"",""100"" co-ordinates",no (write n/a)
+T0358,BDD_Testing (fixture corpus),qa_new_smells.spec,test,Check result is 100 and email is user@example.com,yes
+T0359,taiko-master,ElementsAPI.spec,Check Box,"Ensure Check Box ""Vehicle"" exists",no (write n/a)
+T0360,taiko-master,alertIFrame.spec,Should be able to accept a dialog box in IFrame,"Alert ""Hello World!"" and await accept",no (write n/a)
+T0361,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 3,Submit the order,yes
+T0362,taiko-master,waitForNavigation.spec,Should get text after ajax calls,"Click ""Start""",no (write n/a)
+T0363,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 9,Verify order confirmation is displayed,yes
+T0364,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 9,Log in with username <username> and password <password>,yes
+T0365,taiko-master,ElementsAPIIFrame.spec,Range,"Ensure Range ""Age"" exists",no (write n/a)
+T0366,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 1,Verify order confirmation is displayed,yes
+T0367,BDD_Testing (fixture corpus),CustomerSignup.spec,Customer Sign-up,"Sign up a new customer with name ""Jann18"" email ""jann18.doe@example.com"" and ""password""",yes
+T0368,java-maven-selenium-master,CustomerLogout.spec,Customer must be able to log out,Log out,no (write n/a)
+T0369,gauge-tests-master,advanced_topics/continue_on_failure/continue_on_failure_in_concepts.spec,Continue on failure in a concept step,"Execute the spec ""Spec with concepts"" and ensure failure",no (write n/a)
+T0370,gauge-tests-master,advanced_topics/data_store.spec,Suite data store persists data between spec runs,Statistics generated should have,no (write n/a)
+T0371,gauge-tests-master,advanced_topics/tags/tagged_execution.spec,Passing tagged execution,"Create a scenario ""third scenario"" in specification ""tags_execution"" with the following steps with implementation",no (write n/a)
+T0372,python-selenium-master,CustomerLogout.spec,Customer must be able to log out,Sign up as <name> with email <email> and <password>,yes
+T0373,python-selenium-master,PlaceOrder.spec,Cart retains items until order is placed,"Add ""Beginning Ruby: From Novice to Professional"" and the cart will now contain ""1"" item(s)",yes
+T0374,taiko-master,browserActions.spec,Reload,Reload the page,no (write n/a)
+T0375,gauge-tests-master,terminologies/teardown_execution.spec,Unimplemented teardown execution,"Create a scenario ""second scenario"" in specification ""basic teardown execution"" with the following steps with implementation",no (write n/a)
+T0376,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 5,Log in with username <username> and password <password>,yes
+T0377,taiko-master,intercept.spec,Reset a response for a URL,"Respond to ""http://localhost:3001/dropdown"" with ""actual dropdown page""",no (write n/a)
+T0378,gauge-tests-master,terminologies/concepts/validation.spec,Duplicate concept definition,"Execute the spec ""Basic spec execution"" and ensure failure",no (write n/a)
+T0379,taiko-master,proximitySelectorsIFrame.spec,Below,"Navigate to ""http://localhost:3002/IFrameProximitySelectors.html""",no (write n/a)
+T0380,gauge-tests-master,advanced_topics/tags/scenario_tagged_expression_execution.spec,"Tagged expression with (not, and, pipe) operators",Statistics generated should have,no (write n/a)
+T0381,gauge-tests-master,advanced_topics/continue_on_failure/continue_on_failure_in_setup_teardown.spec,Execute teardown if some other step fails in setup,"Create a specification ""continueOnFailureSpec2"" with the following contexts",no (write n/a)
+T0382,gauge-tests-master,terminologies/teardown_execution.spec,Failed teardown execution,Console should contain following lines in order,no (write n/a)
+T0383,gauge-tests-master,advanced_topics/parallel_execution.spec,Execute specs parallelly in n streams,Statistics generated should have,no (write n/a)
+T0384,python-selenium-master,CustomerSignup.spec,Customer Sign-up,"Sign up a new customer with name ""Jann18"" email ""jann18.doe@example.com"" and ""password""",yes
+T0385,gauge-tests-master,terminologies/teardown_execution.spec,Failed teardown execution,"Add the following teardown steps in specification ""basic teardown execution""",no (write n/a)
+T0386,gauge-tests-master,terminologies/specifications/validationSuggestion.spec,Spec execution with unimplemented step in context step,Console should contain following lines in order,no (write n/a)
+T0387,gauge-tests-master,advanced_topics/parallel_execution.spec,Execute specs parallelly,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0388,gauge-tests-master,advanced_topics/data_driven_execution/datatable_driven_parallel_execution.spec,Datatable driven parallel execution with hook failure,"Create ""spec"" level ""before"" hook with exception",no (write n/a)
+T0389,BDD_Testing (fixture corpus),qa_large.spec,Batch scenario 6,Add product <product> to the cart,yes
+T0390,gauge-tests-master,advanced_topics/run_specs_before_parallel_execution.spec,Execute specs before parallel execution,"Console should contain ""Successfully generated html-report to =>""",no (write n/a)
+T0391,taiko-master,proximitySelectors.spec,Below,"Click link ""Frames"" below",no (write n/a)
+T0392,python-selenium-master,CustomerSignup.spec,Customer Sign-up,See items available for purchase.,yes
+T0393,taiko-master,browserActions.spec,Cookie should be present for valid options urls,"delete cookie with ""org""",no (write n/a)
+T0394,gauge-tests-master,terminologies/specifications/validation.spec,Spec Validation Errors occuring during execution,"Initialize a project named ""spec_exec_with_validation_err"" without example spec",no (write n/a)
+T0395,taiko-master,ElementsAPIIFrame.spec,Attach file,"Attach file ""file.txt"" to file field ""File""",no (write n/a)
+T0396,gauge-tests-master,validation.spec,Skip spec if all scenarios are skipped,Console should contain following lines in order,no (write n/a)
+T0397,BDD_Testing (fixture corpus),shopping.spec,Product Search and Filtering,Check that search results are displayed and verify that approximately 25 products are shown on the first page,yes
+T0398,BDD_Testing (fixture corpus),LibraryCatalog.spec,Reserve a book for pickup,Provide the pickup day <day>,yes
+T0399,gauge-tests-master,terminologies/specifications/formating.spec,"Formatting should not remove steps, scenarios from spec","Console should contain "" Dynamic parameter <file:abc> could not be resolved => 'special param <file:abc>'""",no (write n/a)
+T0400,taiko-master,alertIFrame.spec,Should be able to accept a dialog box in IFrame,"Click ""Click Me Also!""",no (write n/a)

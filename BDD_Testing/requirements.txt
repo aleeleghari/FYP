@@ -1,0 +1,46 @@
+# NLP-based Mapping of BDD Specifications for Detection of Test Smells
+# -------------------------------------------------------------------
+# Verified working set (Python 3.13, the `.venv313` environment).
+# Install with:
+#     python -m pip install -r requirements.txt
+#     python -m spacy download en_core_web_sm
+#     python -m spacy download en_core_web_md
+#
+# The two spaCy models are NOT pip requirements -- they are downloaded with the
+# `spacy download` commands above:
+#   en_core_web_sm  preprocessing, segmentation dependency parsing, NER
+#   en_core_web_md  300-d word vectors used by feature_extractor / mapping
+# Both are optional at runtime: every NLP module degrades to a deterministic
+# regex/keyword fallback if spaCy or a model is missing (see nlp_preprocessor.py
+# and feature_extractor.py), so the tool still runs -- just with lower recall on
+# "Multiple Actions per Step" and zero-vector embeddings.
+
+# --- NLP / ML pipeline (Phase 2: preprocessing, features, mapping) ---
+spacy==3.8.14
+scikit-learn==1.9.0
+numpy==2.5.1
+pandas==3.0.5
+
+# --- Dashboard (Flask API + auth) ---
+Flask==3.1.3
+flask-cors==6.0.5
+PyJWT==2.13.0
+
+# --- Report export (PDF / Excel) and config parsing ---
+reportlab==5.0.0
+openpyxl==3.1.5
+PyYAML==6.0.3
+
+# --- Gauge runtime: only needed to EXECUTE specs, not to analyse them ---
+# Pin to the version of the installed gauge python plugin (`gauge -v`), or the
+# plugin re-runs `pip install getgauge==<plugin version>` on every invocation.
+getgauge==0.5.0
+# selenium >= 4.6 downloads a matching chromedriver itself (Selenium Manager);
+# the separate webdriver-manager package is no longer used.
+selenium==4.46.0
+
+# --- Optional: slides.py (presentation deck generator, not used by the tool) ---
+# python-pptx
+
+# --- Tests ---
+pytest==9.1.1

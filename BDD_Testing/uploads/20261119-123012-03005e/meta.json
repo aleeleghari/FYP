@@ -1,0 +1,13 @@
+{
+  "name": "2 uploaded files",
+  "created": "2026-11-19T12:30:12",
+  "uploaded_by": "admin",
+  "files": [
+    "data_store.spec",
+    "parallel_execution.spec"
+  ],
+  "skipped": [],
+  "spec_count": 2,
+  "root_parts": [],
+  "specs_subdir": false
+}

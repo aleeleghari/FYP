@@ -1,0 +1,93 @@
+{
+  "timestamp": "2026-11-17T23:54:16.868896",
+  "statistics": {
+    "total": 3,
+    "passed": 2,
+    "failed": 1,
+    "error": 0,
+    "pass_rate": 66.67,
+    "execution_time": "0s"
+  },
+  "tests": [
+    {
+      "name": "PlaceOrder.spec",
+      "status": "FAILED",
+      "message": "5 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:16.867877",
+      "endTime": "2026-11-17T23:54:16.867877",
+      "specContent": "Place an Order\n==============\n\n* Go to active admin store\n\nBuy a book\n----------\ntags: customer\n\n* Log in with customer name \"ScroogeMcduck\" and \"password\"\n* Place order for \"Beginning Ruby: From Novice to Professional\". The cart should now contain \"1\" items\n* Log out\n\nCart retains items until order is placed\n----------------------------------------\ntags: customer\n\n* Log in with customer name \"ScroogeMcduck\" and \"password\"\n* Add \"Beginning Ruby: From Novice to Professional\" and the cart will now contain \"1\" item(s)\n* Log out\n\n* Log in with customer name \"ScroogeMcduck\" and \"password\"\n* Add \"The Well-Grounded Rubyist\" and the cart will now contain \"2\" item(s)\n* Log out",
+      "smellDetails": [
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 11,
+          "reason": "Split this step so each action is its own step.\nBefore: * Place order for \"Beginning Ruby: From Novice to Professional\". The cart should now contain \"1\" items\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Place order for \"Beginning Ruby: From Novice to Professional\". The cart should now contain \"1\" items",
+          "value": "and"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 19,
+          "reason": "Split this step so each action is its own step.\nBefore: * Add \"Beginning Ruby: From Novice to Professional\" and the cart will now contain \"1\" item(s)\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Add \"Beginning Ruby: From Novice to Professional\" and the cart will now contain \"1\" item(s)",
+          "value": "and"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 23,
+          "reason": "Split this step so each action is its own step.\nBefore: * Add \"The Well-Grounded Rubyist\" and the cart will now contain \"2\" item(s)\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Add \"The Well-Grounded Rubyist\" and the cart will now contain \"2\" item(s)",
+          "value": "and"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 22,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Log in with customer name \"ScroogeMcduck\" and \"password\"",
+          "value": "Repeats the step first seen on line 18"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 24,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Log out",
+          "value": "Repeats the step first seen on line 20"
+        }
+      ],
+      "contentHash": "e6545bcfdb4e2fcf",
+      "fileMtime": 1574974696000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\python-selenium-master\\specs\\PlaceOrder.spec"
+    },
+    {
+      "name": "CustomerLogout.spec",
+      "status": "PASSED",
+      "message": "No smells detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:16.867877",
+      "endTime": "2026-11-17T23:54:16.867877",
+      "specContent": "Customer Log out\n================\n\n     |name|email               |password|\n     |----|--------------------|--------|\n     |John18|john18.doe@example.com|password|\n     |Jane18|jane18.doe@example.com|password|\n\n* Go to active admin store\n\nCustomer must be able to log out\n--------------------------------\n* Sign up as <name> with email <email> and <password>\n* Log out",
+      "smellDetails": [],
+      "contentHash": "89d82eef79bbac8c",
+      "fileMtime": 1574974696000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\python-selenium-master\\specs\\CustomerLogout.spec"
+    },
+    {
+      "name": "CustomerSignup.spec",
+      "status": "PASSED",
+      "message": "No smells detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:16.867877",
+      "endTime": "2026-11-17T23:54:16.867877",
+      "specContent": "Customer sign-up\n================\n\n* Go to active admin store\n\nCustomer Sign-up\n----------------\ntags: sign-up, customer\n\n* Sign up a new customer with name \"Jann18\" email \"jann18.doe@example.com\" and \"password\"\n* Check if the user \"Jann18\" is logged in\n* See items available for purchase.\n* Log out",
+      "smellDetails": [],
+      "contentHash": "f7a422f83aa81c7e",
+      "fileMtime": 1574974696000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\python-selenium-master\\specs\\CustomerSignup.spec"
+    }
+  ]
+}

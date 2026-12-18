@@ -1,0 +1,1 @@
+var index = {"Tags":{"math":["specs/calculator.html","specs/calculator_subtract.html"],"smoke":["specs/calculator.html","specs/vowels.html"],"vowels":["specs/vowels.html"]},"Specs":{"Number Calculator":["specs/calculator.html"],"Number Calculator - Subtraction":["specs/calculator_subtract.html"],"Vowel Counting":["specs/vowels.html"]}};

@@ -1,0 +1,36 @@
+{
+  "name": "advanced_topics",
+  "created": "2026-11-19T12:31:35",
+  "uploaded_by": "admin",
+  "files": [
+    "advanced_topics/data_store.spec",
+    "advanced_topics/parallel_execution.spec",
+    "advanced_topics/run_specs_before_parallel_execution.spec",
+    "advanced_topics/tags/scenario_retry.spec",
+    "advanced_topics/tags/scenario_tagged_expression_execution.spec",
+    "advanced_topics/tags/spec_tagged_expression_execution.spec",
+    "advanced_topics/tags/tagged_execution.spec",
+    "advanced_topics/tags/tagged_hooks_scenario_level.spec",
+    "advanced_topics/tags/tagged_hooks_spec_level.spec",
+    "advanced_topics/tags/tagged_hooks_step_level.spec",
+    "advanced_topics/rerun/rerun_failed_specs.spec",
+    "advanced_topics/rerun/rerun_last.spec",
+    "advanced_topics/hooks/execution_hooks_failing.spec",
+    "advanced_topics/hooks/execution_hooks_passing.spec",
+    "advanced_topics/data_driven_execution/datatable_driven_parallel_execution.spec",
+    "advanced_topics/data_driven_execution/datatable_execution.spec",
+    "advanced_topics/data_driven_execution/datatable_row_range_execution.spec",
+    "advanced_topics/data_driven_execution/with_special_characters.spec",
+    "advanced_topics/data_driven_execution/scenario_with_unused_table_values/SpecWithDataTableValues.spec",
+    "advanced_topics/custom_screenshot/custom_screenshot.spec",
+    "advanced_topics/continue_on_failure/continue_on_failure.spec",
+    "advanced_topics/continue_on_failure/continue_on_failure_in_concepts.spec",
+    "advanced_topics/continue_on_failure/continue_on_failure_in_setup_teardown.spec"
+  ],
+  "skipped": [],
+  "spec_count": 23,
+  "root_parts": [
+    "advanced_topics"
+  ],
+  "specs_subdir": false
+}

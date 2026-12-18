@@ -1,0 +1,33 @@
+{
+    "files.associations": {
+        "*.spec": "gauge",
+        "*.cpt": "gauge"
+    },
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 500,
+    "editor.multiCursorModifier": "alt",
+
+    // .venv313 is the only working environment: the older .venv / .venv-test
+    // were built against a different machine's interpreter. Pointing the editor
+    // elsewhere makes spacy, PyYAML and pytest look "not installed".
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv313/Scripts/python.exe",
+    "python.terminal.activateEnvironment": true,
+    "python.testing.pytestEnabled": true,
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}"
+    ],
+    // NOTE: Gauge does NOT use .venv313. Its python plugin runs steps with
+    // whatever `python` is first on PATH (the system Python 3.13), unless the
+    // GAUGE_PYTHON_COMMAND environment variable names another interpreter.
+    // The system Python has what the steps need (getgauge 0.5.0 = plugin
+    // version, selenium); spaCy etc. are only needed by the analysis tool.
+    "gauge.launch.enableDebugLogs": false,
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/.pytest_cache": true
+    }
+}

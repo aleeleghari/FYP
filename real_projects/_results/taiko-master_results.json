@@ -1,0 +1,2015 @@
+{
+  "timestamp": "2026-11-17T23:54:59.678716",
+  "statistics": {
+    "total": 15,
+    "passed": 0,
+    "failed": 15,
+    "error": 0,
+    "pass_rate": 0.0,
+    "execution_time": "0s"
+  },
+  "tests": [
+    {
+      "name": "ElementsAPI.spec",
+      "status": "FAILED",
+      "message": "32 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:59.675239",
+      "endTime": "2026-11-17T23:54:59.675239",
+      "specContent": "API\n===\n\n* Navigate to \"http://localhost:3002/HTMLElements.html\"\n\nCombo Box\n---------\n\n* Ensure Drop down \"Cars\" exists\n* Select \"Saab\" of Drop down \"Cars\". The value now should be \"saab\"\n\nCheck Box\n---------\n\n* Ensure Check Box \"Vehicle\" exists\n* Check the value of Check Box \"Vehicle\"\n\nRadio Button\n------------\n\n* Radio Button \"Female\"\n\nRadio Button without for\n------------------------\ntags: knownIssue\n* Radio Button \"Y\"\n\nRange\n------\n* Ensure Range \"Age\" exists\n* Select the value of Range \"Age\" to \"51\"\n\n\nFile field\n----------\n\n* Attach file \"file.txt\" to file field \"File\"\n\nText Box\n----------\n\n* Focus on Text Box to right of \"Username\"\n* Write \"Gopher\" into Text Box \"Username\"\n* An existing Text Box \"Username\" value should give exists true\n* Get value \"Gopher\" of Text Box \"Username\"\n\n$ element\n---------\n\n* Scroll to element \"#myDIV\"\n* Scroll element \"#myDIV\" right by pixels \"200\"\n* Scroll element \"#myDIV\" left by pixels \"200\"\n* Scroll element \"#myDIV\" down by pixels \"200\"\n* Scroll element \"#myDIV\" up by pixels \"200\"\n\nPage\n----\n\n* Scroll the page right by pixels \"200\"\n* Scroll the page left\n* Scroll the page left by pixels \"100\"\n* Scroll the page down by pixels \"200\"\n* Scroll the page up by pixels \"100\"\n* Scroll the page up\n* Scroll the page down\n* Scroll the page right\n\nButton with alert\n-----------------\n* Wait for dismiss message \"Message 1\" on click of button \"Alert\"\n* Wait for Accept message \"Message 2\" on click of button \"Alert1\"\n",
+      "smellDetails": [
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 9,
+          "reason": "Abstract UI detail 'Drop down' into behavior intent.",
+          "detail": "Ensure Drop down \"Cars\" exists",
+          "value": "Drop down"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Split this step so each action is its own step.\nBefore: * Select \"Saab\" of Drop down \"Cars\". The value now should be \"saab\"\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Select \"Saab\" of Drop down \"Cars\". The value now should be \"saab\"",
+          "value": "and"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Abstract UI detail 'Drop down' into behavior intent.",
+          "detail": "Select \"Saab\" of Drop down \"Cars\". The value now should be \"saab\"",
+          "value": "Drop down"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 15,
+          "reason": "Abstract UI detail 'Check Box' into behavior intent.",
+          "detail": "Ensure Check Box \"Vehicle\" exists",
+          "value": "Check Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 16,
+          "reason": "Abstract UI detail 'Check Box' into behavior intent.",
+          "detail": "Check the value of Check Box \"Vehicle\"",
+          "value": "Check Box"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 16,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Check the value of Check Box \"Vehicle\"",
+          "value": "Check"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 21,
+          "reason": "Abstract UI detail 'Radio' into behavior intent.",
+          "detail": "Radio Button \"Female\"",
+          "value": "Radio"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 26,
+          "reason": "Abstract UI detail 'Radio' into behavior intent.",
+          "detail": "Radio Button \"Y\"",
+          "value": "Radio"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 31,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Select the value of Range \"Age\" to \"51\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 37,
+          "reason": "Abstract UI detail 'file field' into behavior intent.",
+          "detail": "Attach file \"file.txt\" to file field \"File\"",
+          "value": "file field"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 42,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Focus on Text Box to right of \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 43,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Write \"Gopher\" into Text Box \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 44,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "An existing Text Box \"Username\" value should give exists true",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 45,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Get value \"Gopher\" of Text Box \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 50,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll to element \"#myDIV\"",
+          "value": "\"#myDIV\""
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 51,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll element \"#myDIV\" right by pixels \"200\"",
+          "value": "\"#myDIV\""
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 52,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll element \"#myDIV\" left by pixels \"200\"",
+          "value": "\"#myDIV\""
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 53,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll element \"#myDIV\" down by pixels \"200\"",
+          "value": "\"#myDIV\""
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 54,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll element \"#myDIV\" up by pixels \"200\"",
+          "value": "\"#myDIV\""
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 59,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll the page right by pixels \"200\"",
+          "value": "by pixels"
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 61,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll the page left by pixels \"100\"",
+          "value": "by pixels"
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 62,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll the page down by pixels \"200\"",
+          "value": "by pixels"
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 63,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll the page up by pixels \"100\"",
+          "value": "by pixels"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 70,
+          "reason": "Abstract UI detail 'click' into behavior intent.",
+          "detail": "Wait for dismiss message \"Message 1\" on click of button \"Alert\"",
+          "value": "click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 71,
+          "reason": "Abstract UI detail 'click' into behavior intent.",
+          "detail": "Wait for Accept message \"Message 2\" on click of button \"Alert1\"",
+          "value": "click"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 70,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Wait for dismiss message \"Message 1\" on click of button \"Alert\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 71,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Wait for Accept message \"Message 2\" on click of button \"Alert1\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Missing Assertion (Scenario)",
+          "severity": "High",
+          "line": 47,
+          "reason": "Add a step that verifies the expected outcome (equals/contains/should be...).",
+          "detail": "Scenario \"$ element\" has 5 steps but no clear verification",
+          "value": "Scenario \"$ element\" has 5 steps but no clear verification"
+        },
+        {
+          "type": "Missing Assertion (Scenario)",
+          "severity": "High",
+          "line": 56,
+          "reason": "Add a step that verifies the expected outcome (equals/contains/should be...).",
+          "detail": "Scenario \"Page\" has 8 steps but no clear verification",
+          "value": "Scenario \"Page\" has 8 steps but no clear verification"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 43,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Write \"Gopher\" into Text Box \"Username\"",
+          "value": "Near-copy of: \"Write \"Gopher\" to Text Box \"Username\"\" in positionalSelectors.spec (and 1 other file(s))"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 42,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Focus on Text Box to right of \"Username\"",
+          "value": "Steps on lines 42-45 (4 steps) are repeated in ElementsAPIIFrame.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 50,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Scroll to element \"#myDIV\"",
+          "value": "Steps on lines 50-54 (5 steps) are repeated in ElementsAPIIFrame.spec"
+        }
+      ],
+      "contentHash": "74418a52a957c000",
+      "fileMtime": 1789073938000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\taiko-master\\tests\\functional-tests\\specs\\ElementsAPI.spec"
+    },
+    {
+      "name": "ElementsAPIIFrame.spec",
+      "status": "FAILED",
+      "message": "32 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:59.675239",
+      "endTime": "2026-11-17T23:54:59.675239",
+      "specContent": "API accessing IFrame Elements\n=============================\n\n* Navigate to \"http://localhost:3002/IFrameElements.html\"\n\nCombo Box\n---------\n\n* Ensure Drop down \"Cars\" exists\n* Select \"Saab\" of Drop down \"Cars\". The value now should be \"saab\"\n\nCheck Box\n---------\n\n* Ensure Check Box \"Vehicle\" exists\n* Check the value of Check Box \"Vehicle\"\n\nRadio Button\n------------\n\n* Radio Button \"Female\"\n\nRadio Button without for\n------------------------\ntags: knownIssue\n* Radio Button \"Y\"\n\n\nRange\n------\n* Ensure Range \"Age\" exists\n* Select the value of Range \"Age\" to \"51\"\n\nAttach file\n-----------\n\n* Attach file \"file.txt\" to file field \"File\"\n\nText Box\n----------\n\n* Focus on Text Box to right of \"Username\"\n* Write \"Gopher\" into Text Box \"Username\"\n* An existing Text Box \"Username\" value should give exists true\n* Get value \"Gopher\" of Text Box \"Username\"\n\n$ element\n---------\n\n* Scroll to element \"#myDIV\"\n* Scroll element \"#myDIV\" right by pixels \"200\"\n* Scroll element \"#myDIV\" left by pixels \"200\"\n* Scroll element \"#myDIV\" down by pixels \"200\"\n* Scroll element \"#myDIV\" up by pixels \"200\"\n\nPage\n----\n\n* Scroll the page right by pixels \"200\"\n* Scroll the page left\n* Scroll the page right\n* Scroll the page left by pixels \"200\"\n* Scroll the page down by pixels \"200\"\n* Scroll the page up\n* Scroll the page down\n* Scroll the page up by pixels \"200\"\n\nButton with alert\n-----------------\n* Wait for dismiss message \"Message 1\" on click of button \"Alert\"\n* Wait for Accept message \"Message 2\" on click of button \"Alert1\"\n",
+      "smellDetails": [
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 9,
+          "reason": "Abstract UI detail 'Drop down' into behavior intent.",
+          "detail": "Ensure Drop down \"Cars\" exists",
+          "value": "Drop down"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Split this step so each action is its own step.\nBefore: * Select \"Saab\" of Drop down \"Cars\". The value now should be \"saab\"\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Select \"Saab\" of Drop down \"Cars\". The value now should be \"saab\"",
+          "value": "and"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Abstract UI detail 'Drop down' into behavior intent.",
+          "detail": "Select \"Saab\" of Drop down \"Cars\". The value now should be \"saab\"",
+          "value": "Drop down"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 15,
+          "reason": "Abstract UI detail 'Check Box' into behavior intent.",
+          "detail": "Ensure Check Box \"Vehicle\" exists",
+          "value": "Check Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 16,
+          "reason": "Abstract UI detail 'Check Box' into behavior intent.",
+          "detail": "Check the value of Check Box \"Vehicle\"",
+          "value": "Check Box"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 16,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Check the value of Check Box \"Vehicle\"",
+          "value": "Check"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 21,
+          "reason": "Abstract UI detail 'Radio' into behavior intent.",
+          "detail": "Radio Button \"Female\"",
+          "value": "Radio"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 26,
+          "reason": "Abstract UI detail 'Radio' into behavior intent.",
+          "detail": "Radio Button \"Y\"",
+          "value": "Radio"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 32,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Select the value of Range \"Age\" to \"51\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 37,
+          "reason": "Abstract UI detail 'file field' into behavior intent.",
+          "detail": "Attach file \"file.txt\" to file field \"File\"",
+          "value": "file field"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 42,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Focus on Text Box to right of \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 43,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Write \"Gopher\" into Text Box \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 44,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "An existing Text Box \"Username\" value should give exists true",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 45,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Get value \"Gopher\" of Text Box \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 50,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll to element \"#myDIV\"",
+          "value": "\"#myDIV\""
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 51,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll element \"#myDIV\" right by pixels \"200\"",
+          "value": "\"#myDIV\""
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 52,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll element \"#myDIV\" left by pixels \"200\"",
+          "value": "\"#myDIV\""
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 53,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll element \"#myDIV\" down by pixels \"200\"",
+          "value": "\"#myDIV\""
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 54,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll element \"#myDIV\" up by pixels \"200\"",
+          "value": "\"#myDIV\""
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 59,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll the page right by pixels \"200\"",
+          "value": "by pixels"
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 62,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll the page left by pixels \"200\"",
+          "value": "by pixels"
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 63,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll the page down by pixels \"200\"",
+          "value": "by pixels"
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 66,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Scroll the page up by pixels \"200\"",
+          "value": "by pixels"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 70,
+          "reason": "Abstract UI detail 'click' into behavior intent.",
+          "detail": "Wait for dismiss message \"Message 1\" on click of button \"Alert\"",
+          "value": "click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 71,
+          "reason": "Abstract UI detail 'click' into behavior intent.",
+          "detail": "Wait for Accept message \"Message 2\" on click of button \"Alert1\"",
+          "value": "click"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 70,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Wait for dismiss message \"Message 1\" on click of button \"Alert\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 71,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Wait for Accept message \"Message 2\" on click of button \"Alert1\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Missing Assertion (Scenario)",
+          "severity": "High",
+          "line": 47,
+          "reason": "Add a step that verifies the expected outcome (equals/contains/should be...).",
+          "detail": "Scenario \"$ element\" has 5 steps but no clear verification",
+          "value": "Scenario \"$ element\" has 5 steps but no clear verification"
+        },
+        {
+          "type": "Missing Assertion (Scenario)",
+          "severity": "High",
+          "line": 56,
+          "reason": "Add a step that verifies the expected outcome (equals/contains/should be...).",
+          "detail": "Scenario \"Page\" has 8 steps but no clear verification",
+          "value": "Scenario \"Page\" has 8 steps but no clear verification"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 43,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Write \"Gopher\" into Text Box \"Username\"",
+          "value": "Near-copy of: \"Write \"Gopher\" to Text Box \"Username\"\" in positionalSelectors.spec (and 1 other file(s))"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 42,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Focus on Text Box to right of \"Username\"",
+          "value": "Steps on lines 42-45 (4 steps) are repeated in ElementsAPI.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 50,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Scroll to element \"#myDIV\"",
+          "value": "Steps on lines 50-54 (5 steps) are repeated in ElementsAPI.spec"
+        }
+      ],
+      "contentHash": "3a10a4825987a9cd",
+      "fileMtime": 1789073938000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\taiko-master\\tests\\functional-tests\\specs\\ElementsAPIIFrame.spec"
+    },
+    {
+      "name": "alert.spec",
+      "status": "FAILED",
+      "message": "6 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:59.675239",
+      "endTime": "2026-11-17T23:54:59.675239",
+      "specContent": "# Alert\n\n## Should be able to accept a dialog box\n\n* Navigate to \"http://localhost:3002/HTMLElements.html\"\n* Alert \"Hello world!\" and await accept\n* Click \"Click Me!\"\n* Check if alert was accepted\n* Alert \"Hello World!\" and await accept\n* Click \"Click Me Also!\"\n* Check if alert was accepted\n\n## Should be able to accept prompt with message\n* Navigate to \"http://localhost:3002/HTMLElements.html\"\n* Prompt \"Please enter your name\" and await accept \"Taiko on prompt\"\n* Click \"Try it\"\n* Assert text \"Taiko on prompt\" exists on the page.\n",
+      "smellDetails": [
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Click Me!\"",
+          "value": "Click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Click Me Also!\"",
+          "value": "Click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 16,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Try it\"",
+          "value": "Click"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 9,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Alert \"Hello World!\" and await accept",
+          "value": "Repeats the step first seen on line 6"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 11,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Check if alert was accepted",
+          "value": "Repeats the step first seen on line 8"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 5,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3002/HTMLElements.html\"",
+          "value": "Steps on lines 5-7 (3 steps) are repeated in alertIFrame.spec"
+        }
+      ],
+      "contentHash": "2352f94ea1e32b93",
+      "fileMtime": 1789073938000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\taiko-master\\tests\\functional-tests\\specs\\alert.spec"
+    },
+    {
+      "name": "alertIFrame.spec",
+      "status": "FAILED",
+      "message": "5 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:59.675239",
+      "endTime": "2026-11-17T23:54:59.675239",
+      "specContent": "# Alert in IFrame\n\n## Should be able to accept a dialog box in IFrame\n\n* Navigate to \"http://localhost:3002/IFrameHTMLElements.html\"\n* Alert \"Hello world!\" and await accept\n* Click \"Click Me!\"\n* Alert \"Hello World!\" and await accept\n* Click \"Click Me Also!\"\n",
+      "smellDetails": [
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Click Me!\"",
+          "value": "Click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 9,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Click Me Also!\"",
+          "value": "Click"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 8,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Alert \"Hello World!\" and await accept",
+          "value": "Repeats the step first seen on line 6"
+        },
+        {
+          "type": "Missing Assertion (Scenario)",
+          "severity": "High",
+          "line": 3,
+          "reason": "Add a step that verifies the expected outcome (equals/contains/should be...).",
+          "detail": "Scenario \"Should be able to accept a dialog box in IFrame\" has 5 steps but no clear verification",
+          "value": "Scenario \"Should be able to accept a dialog box in IFrame\" has 5 steps but no clear verification"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 5,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3002/IFrameHTMLElements.html\"",
+          "value": "Steps on lines 5-7 (3 steps) are repeated in alert.spec"
+        }
+      ],
+      "contentHash": "f8fb963a7dc9be21",
+      "fileMtime": 1789073938000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\taiko-master\\tests\\functional-tests\\specs\\alertIFrame.spec"
+    },
+    {
+      "name": "browserActions.spec",
+      "status": "FAILED",
+      "message": "29 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:59.675239",
+      "endTime": "2026-11-17T23:54:59.675239",
+      "specContent": "# Browser Action\n\n\n## Switch To\n* Navigate to \"http://localhost:3001/\"\n* Click \"Multiple Windows\"\n* Assert page navigated to \"/windows\"\n* Click \"Click Here\"\n* Switch to tab with url \"http://localhost:3001/windows/new\"\n* Assert page navigated to \"/windows/new\"\n* Switch to tab with url \"http://localhost:3001/windows\"\n* Assert page navigated to \"/windows\"\n* Assert Exists\n\n   |Type|Selector            |\n   |----|--------------------|\n   |text|Opening a new window|\n\n## Switch to with name\n* Open Tab with name \"newTab\"\n* Open Tab \"http://localhost:3001/\"\n* Switch to tab with name \"newTab\"\n* Assert url to be \"about:blank\"\n\n## Open/Close Tab\n* Navigate to \"http://localhost:3002/sample.html\"\n* Open Tab \"http://localhost:3001/\"\n* Assert title to be \"The Internet\"\n* Close Tab \"http://localhost:3001/\"\n* Assert title to be \"Document\"\n\n\n## Close Tab with no parameters\n* Navigate to \"http://localhost:3002/sample.html\"\n* Open Tab \"http://localhost:3001/dropdown\"\n* Open Tab \"http://localhost:3001/\"\n* Close Tab\n* Switch to tab with url \"http://localhost:3001/dropdown\"\n* Close Tab\n* Assert title to be \"Document\"\n\n## Reload\n* Navigate to \"http://localhost:3002/HTMLElements.html\"\n* Write \"hello\" into textArea to left of\n\n   |Type   |Selector|\n   |-------|--------|\n   |textBox|Username|\n* Reload the page\n* assert text should be empty into\n\n   |Type   |Selector|\n   |-------|--------|\n   |textBox|Username|\n\n## Reload should not clear local cache\n* Navigate to \"http://localhost:3002/localStorage.html\"\n* Write \"flow\" into TextBox with name \"username\"\n* Click \"Submit\"\n* Reload the page\n* Assert text \"flow\" exists on the page.\n\n## Get all cookies\n* Navigate to \"http://localhost:3001/\"\n* set cookie with \"org\" and \"gauge\"\n* Assert cookies to be present\n* delete cookie with \"org\"\n\n\n## Cookie should be present for valid options urls\n* Navigate to \"http://localhost:3001/\"\n* set cookie with \"org\" and \"gauge\"\n* Assert cookie with valid options url \"http://localhost:3001/\"\n* delete cookie with \"org\"\n\n## Cookie not should be present for invalid options urls\n* Navigate to \"http://localhost:3002/sample.html\"\n* Assert cookie with invalid options url \"http://localhost:3001/\"\n\n## Set mock location\n* Override browser permission with \"geolocation\" for site \"http://localhost:3001/\"\n* Setlocation with longitude as \"78.040009\" and latitude as \"27.1752868\"\n* Navigate to \"http://localhost:3001/\"\n* Assert location longitude as \"78.040009\" and latitude as \"27.1752868\"\n\n## Emulate device\n* Navigate to \"http://localhost:3001/\"\n* Emulate device \"iPhone 6\"\n* Assert width is \"375\" and height is \"667\"\n\n## Browser forward and back\n* Navigate to \"http://localhost:3001/\"\n* Click \"Checkboxes\"\n* Navigate back\n* Assert page navigated back \"localhost\"\n* Navigate forward\n* Assert page navigated to \"/checkboxes\"\n\n## Set Timezone\n* Navigate to \"http://localhost:3002/localStorage.html\"\n* Set timezone \"America/Jamaica\"\n* Assert page has set timezome\n\n## Click & Release To Element\n* Navigate to \"http://localhost:3002/MouseMoveTest.html\"\n* Press & Release To Element with element1 and \"0\",\"100\" co-ordinates\n* Assert text \"button2\" exists on the page.\n* Press & Release To Element with \"200\",\"150\" co-ordinates\n* Assert text \"button3\" exists on the page.\n* Press & Release To Element with element1 and \"100\",\"100\" co-ordinates\n* Assert text \"button4\" exists on the page.\n* Press & Release To Element with element2 and \"-100\",\"-100\" co-ordinates\n* Assert text \"button1\" exists on the page.\n",
+      "smellDetails": [
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 6,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Multiple Windows\"",
+          "value": "Click"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Assert page navigated to \"/windows\"",
+          "value": "Assert"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 8,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Click Here\"",
+          "value": "Click"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Assert page navigated to \"/windows/new\"",
+          "value": "Assert"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 12,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Assert page navigated to \"/windows\"",
+          "value": "Assert"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 13,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Assert Exists",
+          "value": "Assert"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 44,
+          "reason": "Abstract UI detail 'textArea' into behavior intent.",
+          "detail": "Write \"hello\" into textArea to left of",
+          "value": "textArea"
+        },
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 49,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Reload the page",
+          "value": "Vague action words"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 58,
+          "reason": "Abstract UI detail 'TextBox' into behavior intent.",
+          "detail": "Write \"flow\" into TextBox with name \"username\"",
+          "value": "TextBox"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 59,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Submit\"",
+          "value": "Click"
+        },
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 60,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Reload the page",
+          "value": "Vague action words"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 67,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "delete cookie with \"org\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 73,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Assert cookie with valid options url \"http://localhost:3001/\"",
+          "value": "Assert"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 74,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "delete cookie with \"org\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 78,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Assert cookie with invalid options url \"http://localhost:3001/\"",
+          "value": "Assert"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 84,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Assert location longitude as \"78.040009\" and latitude as \"27.1752868\"",
+          "value": "Assert"
+        },
+        {
+          "type": "Steps with UI Assertions",
+          "severity": "Medium",
+          "line": 89,
+          "reason": "Assert on behavior/outcome, not visual/UI properties (colour/font/layout), which are brittle.",
+          "detail": "Assert width is \"375\" and height is \"667\"",
+          "value": "width"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 93,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Checkboxes\"",
+          "value": "Click"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 97,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Assert page navigated to \"/checkboxes\"",
+          "value": "Assert"
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 106,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Press & Release To Element with element1 and \"0\",\"100\" co-ordinates",
+          "value": "co-ordinates"
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 108,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Press & Release To Element with \"200\",\"150\" co-ordinates",
+          "value": "co-ordinates"
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 110,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Press & Release To Element with element1 and \"100\",\"100\" co-ordinates",
+          "value": "co-ordinates"
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 112,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Press & Release To Element with element2 and \"-100\",\"-100\" co-ordinates",
+          "value": "co-ordinates"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 12,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Assert page navigated to \"/windows\"",
+          "value": "Repeats the step first seen on line 7"
+        },
+        {
+          "type": "Assertion Roulette",
+          "severity": "Medium",
+          "line": 4,
+          "reason": "Split into focused scenarios, each verifying one outcome.",
+          "detail": "Scenario \"Switch To\" has 4 assertions",
+          "value": "Scenario \"Switch To\" has 4 assertions"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 39,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Close Tab",
+          "value": "Repeats the step first seen on line 37"
+        },
+        {
+          "type": "Assertion Roulette",
+          "severity": "Medium",
+          "line": 104,
+          "reason": "Split into focused scenarios, each verifying one outcome.",
+          "detail": "Scenario \"Click & Release To Element\" has 4 assertions",
+          "value": "Scenario \"Click & Release To Element\" has 4 assertions"
+        },
+        {
+          "type": "Overly Large Specification",
+          "severity": "Medium",
+          "line": 0,
+          "reason": "Split into multiple .spec files, one per feature area.",
+          "detail": "69 steps in one file",
+          "value": "69 steps in one file"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 57,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3002/localStorage.html\"",
+          "value": "Steps on lines 57-59 (3 steps) are repeated in intercept.spec"
+        }
+      ],
+      "contentHash": "23f3ca4e1fa0a849",
+      "fileMtime": 1789073938000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\taiko-master\\tests\\functional-tests\\specs\\browserActions.spec"
+    },
+    {
+      "name": "intercept.spec",
+      "status": "FAILED",
+      "message": "22 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:59.675239",
+      "endTime": "2026-11-17T23:54:59.675239",
+      "specContent": "#Intercept Api\n\n## With simple response body\n* Respond to \"http://localhost:3001/dropdown\" with \"mocked dropdown page\"\n* Navigate to \"http://localhost:3001/\"\n* Click \"Dropdown\"\n* Assert text \"mocked dropdown page\" exists on the page.\n\n## With array as a response body\n* Respond to \"http://localhost:3001/dropdown\" with json \"[\\\"mocked\\\",\\\"dropdown\\\",\\\"page\\\"]\"\n* Navigate to \"http://localhost:3001/\"\n* Click \"Dropdown\"\n* Assert text \"[\\\"mocked\\\",\\\"dropdown\\\",\\\"page\\\"]\" exists on the page.\n\n## With object as a response body\n* Respond to \"http://localhost:3001/dropdown\" with json \"{\\\"name\\\":\\\"Jon\\\",\\\"age\\\":\\\"20\\\"}\"\n* Navigate to \"http://localhost:3001/\"\n* Click \"Dropdown\"\n* Assert text \"{\\\"name\\\":\\\"Jon\\\",\\\"age\\\":\\\"20\\\"}\" exists on the page.\n\n## With regex in URL\n* Respond to \"https://localhost/employees/(\\\\d+)/address\" with json \"{\\\"city\\\":\\\"City1\\\",\\\"State\\\":\\\"State1\\\"}\"\n* Navigate to \"https://localhost/employees/1/address\"\n* Assert text \"{\\\"city\\\":\\\"City1\\\",\\\"State\\\":\\\"State1\\\"}\" exists on the page.\n\n* Navigate to \"https://localhost/employees/2/address\"\n* Assert text \"{\\\"city\\\":\\\"City1\\\",\\\"State\\\":\\\"State1\\\"}\" exists on the page.\n\n## Override a response for a URL\n* Respond to \"https://localhost/employees/(\\\\d+)/address\" with json \"{\\\"city\\\":\\\"City1\\\",\\\"State\\\":\\\"State1\\\"}\"\n* Navigate to \"https://localhost/employees/1/address\"\n* Assert text \"{\\\"city\\\":\\\"City1\\\",\\\"State\\\":\\\"State1\\\"}\" exists on the page.\n\n* Respond to \"https://localhost/employees/1/address\" with json \"{\\\"city\\\":\\\"CityOne\\\",\\\"State\\\":\\\"StateOne\\\"}\"\n* Navigate to \"https://localhost/employees/1/address\"\n* Assert text \"{\\\"city\\\":\\\"CityOne\\\",\\\"State\\\":\\\"StateOne\\\"}\" exists on the page.\n\n* Navigate to \"https://localhost/employees/2/address\"\n* Assert text \"{\\\"city\\\":\\\"City1\\\",\\\"State\\\":\\\"State1\\\"}\" exists on the page.\n\n## Reset a response for a URL\n* Respond to \"http://localhost:3001/dropdown\" with \"actual dropdown page\"\n* Reset intercept for \"http://localhost:3001/dropdown\"\n* Respond to \"http://localhost:3001/dropdown\" with \"mocked dropdown page\" \n* Navigate to \"http://localhost:3001/\"\n* Click \"Dropdown\"\n* Assert text \"mocked dropdown page\" exists on the page.\n\n## Reset all intercepts\n* Respond to \"http://localhost:3001/dropdown\" with \"mocked dropdown page\"\n* Reset all intercept\n* Navigate to \"http://localhost:3001/\"\n* Click \"Dropdown\"\n* Assert text \"mocked dropdown page\" does not exist\n\n## Override a request and continue\n* Intercept \"http://localhost:3001/submit_form\" and continue with postData \"name=taiko\"\n* Navigate to \"http://localhost:3001/simple_form\"\n* Click \"Submit\"\n* Assert text \"taiko\" exists on the page.\n\n## Continue request even if not overridden\n* Intercept \"http://localhost:3001/submit_form\" and continue\n* Navigate to \"http://localhost:3001/simple_form\"\n* Write \"Taiko\" into TextBox with name \"name\"\n* Click \"Submit\"\n* Assert text \"taiko\" exists on the page.",
+      "smellDetails": [
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 6,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Dropdown\"",
+          "value": "Click"
+        },
+        {
+          "type": "Steps with External Data Sources",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Abstract external data sources behind test fixtures or mock data.",
+          "detail": "Respond to \"http://localhost:3001/dropdown\" with json \"[\\\"mocked\\\",\\\"dropdown\\\",\\\"page\\\"]\"",
+          "value": "References external data"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Abstract UI detail 'dropdown' into behavior intent.",
+          "detail": "Respond to \"http://localhost:3001/dropdown\" with json \"[\\\"mocked\\\",\\\"dropdown\\\",\\\"page\\\"]\"",
+          "value": "dropdown"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 12,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Dropdown\"",
+          "value": "Click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 13,
+          "reason": "Abstract UI detail 'dropdown' into behavior intent.",
+          "detail": "Assert text \"[\\\"mocked\\\",\\\"dropdown\\\",\\\"page\\\"]\" exists on the page.",
+          "value": "dropdown"
+        },
+        {
+          "type": "Steps with External Data Sources",
+          "severity": "Medium",
+          "line": 16,
+          "reason": "Abstract external data sources behind test fixtures or mock data.",
+          "detail": "Respond to \"http://localhost:3001/dropdown\" with json \"{\\\"name\\\":\\\"Jon\\\",\\\"age\\\":\\\"20\\\"}\"",
+          "value": "References external data"
+        },
+        {
+          "type": "Hard-Coded Data (Numeric)",
+          "severity": "Low",
+          "line": 16,
+          "reason": "Parameterize numeric \"20\" via <param> / Examples, unless it is an intentional constant.",
+          "detail": "Respond to \"http://localhost:3001/dropdown\" with json \"{\\\"name\\\":\\\"Jon\\\",\\\"age\\\":\\\"20\\\"}\"",
+          "value": "20"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 18,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Dropdown\"",
+          "value": "Click"
+        },
+        {
+          "type": "Hard-Coded Data (Numeric)",
+          "severity": "Low",
+          "line": 19,
+          "reason": "Parameterize numeric \"20\" via <param> / Examples, unless it is an intentional constant.",
+          "detail": "Assert text \"{\\\"name\\\":\\\"Jon\\\",\\\"age\\\":\\\"20\\\"}\" exists on the page.",
+          "value": "20"
+        },
+        {
+          "type": "Steps with External Data Sources",
+          "severity": "Medium",
+          "line": 22,
+          "reason": "Abstract external data sources behind test fixtures or mock data.",
+          "detail": "Respond to \"https://localhost/employees/(\\\\d+)/address\" with json \"{\\\"city\\\":\\\"City1\\\",\\\"State\\\":\\\"State1\\\"}\"",
+          "value": "References external data"
+        },
+        {
+          "type": "Steps with External Data Sources",
+          "severity": "Medium",
+          "line": 30,
+          "reason": "Abstract external data sources behind test fixtures or mock data.",
+          "detail": "Respond to \"https://localhost/employees/(\\\\d+)/address\" with json \"{\\\"city\\\":\\\"City1\\\",\\\"State\\\":\\\"State1\\\"}\"",
+          "value": "References external data"
+        },
+        {
+          "type": "Steps with External Data Sources",
+          "severity": "Medium",
+          "line": 34,
+          "reason": "Abstract external data sources behind test fixtures or mock data.",
+          "detail": "Respond to \"https://localhost/employees/1/address\" with json \"{\\\"city\\\":\\\"CityOne\\\",\\\"State\\\":\\\"StateOne\\\"}\"",
+          "value": "References external data"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 46,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Dropdown\"",
+          "value": "Click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 53,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Dropdown\"",
+          "value": "Click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 59,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Submit\"",
+          "value": "Click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 65,
+          "reason": "Abstract UI detail 'TextBox' into behavior intent.",
+          "detail": "Write \"Taiko\" into TextBox with name \"name\"",
+          "value": "TextBox"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 66,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Submit\"",
+          "value": "Click"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 27,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Assert text \"{\\\"city\\\":\\\"City1\\\",\\\"State\\\":\\\"State1\\\"}\" exists on the page.",
+          "value": "Repeats the step first seen on line 24"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 35,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Navigate to \"https://localhost/employees/1/address\"",
+          "value": "Repeats the step first seen on line 31"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 39,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Assert text \"{\\\"city\\\":\\\"City1\\\",\\\"State\\\":\\\"State1\\\"}\" exists on the page.",
+          "value": "Repeats the step first seen on line 32"
+        },
+        {
+          "type": "Overly Large Specification",
+          "severity": "Medium",
+          "line": 0,
+          "reason": "Split into multiple .spec files, one per feature area.",
+          "detail": "45 steps in one file",
+          "value": "45 steps in one file"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 64,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3001/simple_form\"",
+          "value": "Steps on lines 64-66 (3 steps) are repeated in browserActions.spec"
+        }
+      ],
+      "contentHash": "f38f30dc2d9bfd30",
+      "fileMtime": 1789073938000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\taiko-master\\tests\\functional-tests\\specs\\intercept.spec"
+    },
+    {
+      "name": "pageActions.spec",
+      "status": "FAILED",
+      "message": "30 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:59.675239",
+      "endTime": "2026-11-17T23:54:59.675239",
+      "specContent": "# Page Actions\n## Scroll To, Up\n\n* Navigate to \"http://localhost:3001/\"\n* Scroll to\n\n   |Type|Selector    |\n   |----|------------|\n   |link|The Internet|\n\n* Scroll up\n\n   |Type|Selector|\n   |----|--------|\n   |text|Welcome |\n\n## Write, Press, Click\n* Navigate to \"http://localhost:3002/HTMLElements.html\"\n* Write \"John\" into Input Field near\n\n   |Type|Selector  |\n   |----|----------|\n   |text|First Name|\n* Press \"Tab\"\n* Write \"Wick\"\n* Click link \"Smith\"\n\n## Double Click\n* Assert text \"Hello World\" does not exist\n* Navigate to \"http://localhost:3002/doubleClick.html\"\n* Double click\n\n   |Type|Selector    |\n   |----|------------|\n   |text|Double-click|\n* Assert text \"Hello World\" exists on the page.\n\n## Right Click\n\n* Navigate to \"http://localhost:3002/rightClick.html\"\n* Right click\n\n   |Type|Selector   |\n   |----|-----------|\n   |text|Someelement|\n* Click \"Share On Facebook\"\n\n## Hover\n* Navigate to \"http://localhost:3002/hovers.html\"\n* Hover on element\n\n   |Type|Selector        |\n   |----|----------------|\n   |$   |\".figure\"|\n* Assert text \"View profile\" exists on the page.\n\n## Drag and drop\n* Navigate to \"http://localhost:3001/drag_and_drop\"\n* Drag \"#column-a\" and drop to \"#column-b\"\n* Drag \"#column-b\" and drop at\n\n   |direction|pixel|\n   |---------|-----|\n   |right    |300  |\n\n## Validate Current Url\n* Navigate to \"http://localhost:3001/\"\n* Assert url host is \"localhost\"\n\n## Tap\n* Navigate to \"http://localhost:3002/touch.html\"\n* Tap on \"Click\"\n* Assert tap on screen\n\n## clear api should work on textArea\n* Navigate to \"http://localhost:3002/HTMLElements.html\"\n* Write \"hello\" into textArea to left of\n\n   |Type   |Selector|\n   |-------|--------|\n   |textBox|Username|\n* Press \"Enter\"\n* Write \"how\"\n* Press \"Enter\"\n* Write \"are you?\"\n* Press \"Enter\"\n* clear textArea to left of \n\n   |Type   |Selector|\n   |-------|--------|\n   |textBox|Username|\n* Assert text \" \" exists on the textArea.\n\n   |Type   |Selector|\n   |-------|--------|\n   |textBox|Username|\n\n## Navigate within Page\n* Navigate to \"http://localhost:3002/samePageNavigation.html#gauge-navigation\"\n* Navigate to \"http://localhost:3002/samePageNavigation.html#gauge-navigation\"\n\n## Goto with basic authentication\n* Navigate to \"http://localhost:3001/basic_auth\" with basic auth \"admin\" and \"admin\"\n* Assert text \"Congratulations! You must have the proper credentials.\" exists on the page.\n\n",
+      "smellDetails": [
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 5,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Scroll to",
+          "value": "Vague action words"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 4,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Navigate to \"http://localhost:3001/\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 19,
+          "reason": "Abstract UI detail 'Input Field' into behavior intent.",
+          "detail": "Write \"John\" into Input Field near",
+          "value": "Input Field"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 26,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click link \"Smith\"",
+          "value": "Click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 31,
+          "reason": "Abstract UI detail 'click' into behavior intent.",
+          "detail": "Double click",
+          "value": "click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 41,
+          "reason": "Abstract UI detail 'click' into behavior intent.",
+          "detail": "Right click",
+          "value": "click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 46,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Share On Facebook\"",
+          "value": "Click"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 40,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Navigate to \"http://localhost:3002/rightClick.html\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 41,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Right click",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 46,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Click \"Share On Facebook\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 50,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Hover on element",
+          "value": "Vague action words"
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 59,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Drag \"#column-a\" and drop to \"#column-b\"",
+          "value": "\"#column-a\""
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 60,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Drag \"#column-b\" and drop at",
+          "value": "\"#column-b\""
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 58,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Navigate to \"http://localhost:3001/drag_and_drop\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 72,
+          "reason": "Abstract UI detail 'Tap' into behavior intent.",
+          "detail": "Tap on \"Click\"",
+          "value": "Tap"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 73,
+          "reason": "Abstract UI detail 'tap' into behavior intent.",
+          "detail": "Assert tap on screen",
+          "value": "tap"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 73,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Assert tap on screen",
+          "value": "Assert"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 77,
+          "reason": "Abstract UI detail 'textArea' into behavior intent.",
+          "detail": "Write \"hello\" into textArea to left of",
+          "value": "textArea"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 87,
+          "reason": "Abstract UI detail 'textArea' into behavior intent.",
+          "detail": "clear textArea to left of",
+          "value": "textArea"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 92,
+          "reason": "Abstract UI detail 'textArea' into behavior intent.",
+          "detail": "Assert text \" \" exists on the textArea.",
+          "value": "textArea"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 99,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Navigate to \"http://localhost:3002/samePageNavigation.html#gauge-navigation\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 100,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Navigate to \"http://localhost:3002/samePageNavigation.html#gauge-navigation\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Missing Assertion (Scenario)",
+          "severity": "High",
+          "line": 17,
+          "reason": "Add a step that verifies the expected outcome (equals/contains/should be...).",
+          "detail": "Scenario \"Write, Press, Click\" has 5 steps but no clear verification",
+          "value": "Scenario \"Write, Press, Click\" has 5 steps but no clear verification"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 84,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Press \"Enter\"",
+          "value": "Repeats the step first seen on line 82"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 86,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Press \"Enter\"",
+          "value": "Repeats the step first seen on line 82"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 100,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Navigate to \"http://localhost:3002/samePageNavigation.html#gauge-navigation\"",
+          "value": "Repeats the step first seen on line 99"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 29,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Assert text \"Hello World\" does not exist",
+          "value": "Steps on lines 29-36 (4 steps) are repeated in pageActionsIFrame.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 40,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3002/rightClick.html\"",
+          "value": "Steps on lines 40-46 (3 steps) are repeated in pageActionsIFrame.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 49,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3002/hovers.html\"",
+          "value": "Steps on lines 49-55 (3 steps) are repeated in pageActionsIFrame.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 58,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3001/drag_and_drop\"",
+          "value": "Steps on lines 58-60 (3 steps) are repeated in pageActionsIFrame.spec"
+        }
+      ],
+      "contentHash": "5f35a72641badfb5",
+      "fileMtime": 1789073938000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\taiko-master\\tests\\functional-tests\\specs\\pageActions.spec"
+    },
+    {
+      "name": "pageActionsIFrame.spec",
+      "status": "FAILED",
+      "message": "18 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:59.675239",
+      "endTime": "2026-11-17T23:54:59.675239",
+      "specContent": "# Page Actions in IFrame\n\n## Write, Press, Click\n\n* Navigate to \"http://localhost:3002/IFrameElements.html\"\n* Write \"Gopher\" into Text Box \"Username\"\n* Press \"Enter\"\n* Get value \"Gopher\" of Text Box \"Username\"\n* Click \"Male\"\n* Assert radioButton \"Male\" selected\n\n## Double Click\n* Assert text \"Hello World\" does not exist\n* Navigate to \"http://localhost:3002/doubleClick.html\"\n* Double click \n\n   |Type|Selector    |\n   |----|------------|\n   |text|Double-click|\n* Assert text \"Hello World\" exists on the page.\n\n## Right Click\n\n* Navigate to \"http://localhost:3002/IFrameRightClick.html\"\n* Right click \n\n   |Type|Selector   |\n   |----|-----------|\n   |text|Someelement|\n* Click \"Share On Facebook\"\n\n## Hover\n* Navigate to \"http://localhost:3002/IFrameCompare.html\"\n* Hover on element\n\n   |Type|Selector        |\n   |----|----------------|\n   |$   |\".figure\"|\n* Assert text \"View profile\" exists on the page.\n\n## Drag and drop\n* Navigate to \"http://localhost:3002/IFrameDragAndDrop.html\"\n* Drag \"#column-a\" and drop to \"#column-b\"\n* Drag \"#column-b\" and drop at\n\n   |direction|pixel|\n   |---------|-----|\n   |right    |300  |\n",
+      "smellDetails": [
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 6,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Write \"Gopher\" into Text Box \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 8,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Get value \"Gopher\" of Text Box \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 9,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Male\"",
+          "value": "Click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 15,
+          "reason": "Abstract UI detail 'click' into behavior intent.",
+          "detail": "Double click",
+          "value": "click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 25,
+          "reason": "Abstract UI detail 'click' into behavior intent.",
+          "detail": "Right click",
+          "value": "click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 30,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Share On Facebook\"",
+          "value": "Click"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 24,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Navigate to \"http://localhost:3002/IFrameRightClick.html\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 25,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Right click",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 30,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Click \"Share On Facebook\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 34,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Hover on element",
+          "value": "Vague action words"
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 43,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Drag \"#column-a\" and drop to \"#column-b\"",
+          "value": "\"#column-a\""
+        },
+        {
+          "type": "Unmaintainable Steps",
+          "severity": "High",
+          "line": 44,
+          "reason": "Avoid brittle locators/indices in the spec; describe intent and keep selectors in the implementation.",
+          "detail": "Drag \"#column-b\" and drop at",
+          "value": "\"#column-b\""
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 42,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Navigate to \"http://localhost:3002/IFrameDragAndDrop.html\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 6,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Write \"Gopher\" into Text Box \"Username\"",
+          "value": "Near-copy of: \"Write \"Gopher\" to Text Box \"Username\"\" in positionalSelectors.spec (and 1 other file(s))"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 13,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Assert text \"Hello World\" does not exist",
+          "value": "Steps on lines 13-20 (4 steps) are repeated in pageActions.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 24,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3002/IFrameRightClick.html\"",
+          "value": "Steps on lines 24-30 (3 steps) are repeated in pageActions.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 33,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3002/IFrameCompare.html\"",
+          "value": "Steps on lines 33-39 (3 steps) are repeated in pageActions.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 42,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3002/IFrameDragAndDrop.html\"",
+          "value": "Steps on lines 42-44 (3 steps) are repeated in pageActions.spec"
+        }
+      ],
+      "contentHash": "ba3e45da81645c2f",
+      "fileMtime": 1789073938000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\taiko-master\\tests\\functional-tests\\specs\\pageActionsIFrame.spec"
+    },
+    {
+      "name": "positionalSelectors.spec",
+      "status": "FAILED",
+      "message": "7 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:59.675239",
+      "endTime": "2026-11-17T23:54:59.675239",
+      "specContent": "# Positional Selectors\n* Navigate to \"http://localhost:3002/HTMLElements.html\"\n* Focus on Text Box to right of \"Username\"\n\n## Into\n* Write \"Gopher\" into Text Box \"Username\"\n* Get value \"Gopher\" of Text Box \"Username\"\n\n## To\n* Write \"Gopher\" to Text Box \"Username\"\n* Get value \"Gopher\" of Text Box \"Username\"\n",
+      "smellDetails": [
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 3,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Focus on Text Box to right of \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 6,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Write \"Gopher\" into Text Box \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Get value \"Gopher\" of Text Box \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Write \"Gopher\" to Text Box \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 11,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Get value \"Gopher\" of Text Box \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 6,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Write \"Gopher\" into Text Box \"Username\"",
+          "value": "Near-copy of: \"Write \"Gopher\" to Text Box \"Username\"\" in positionalSelectorsIFrame.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Write \"Gopher\" to Text Box \"Username\"",
+          "value": "Near-copy of: \"Write \"Gopher\" into Text Box \"Username\"\" in ElementsAPI.spec (and 3 other file(s))"
+        }
+      ],
+      "contentHash": "5af46958f87076cb",
+      "fileMtime": 1789073938000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\taiko-master\\tests\\functional-tests\\specs\\positionalSelectors.spec"
+    },
+    {
+      "name": "positionalSelectorsIFrame.spec",
+      "status": "FAILED",
+      "message": "7 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:59.675239",
+      "endTime": "2026-11-17T23:54:59.675239",
+      "specContent": "# Positional Selectors in IFrame\n* Navigate to \"http://localhost:3002/IFrameElements.html\"\n* Focus on Text Box to right of \"Username\"\n\n## Into\n* Write \"Gopher\" into Text Box \"Username\"\n* Get value \"Gopher\" of Text Box \"Username\"\n\n## To\n* Write \"Gopher\" to Text Box \"Username\"\n* Get value \"Gopher\" of Text Box \"Username\"\n",
+      "smellDetails": [
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 3,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Focus on Text Box to right of \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 6,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Write \"Gopher\" into Text Box \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Get value \"Gopher\" of Text Box \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Write \"Gopher\" to Text Box \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 11,
+          "reason": "Abstract UI detail 'Text Box' into behavior intent.",
+          "detail": "Get value \"Gopher\" of Text Box \"Username\"",
+          "value": "Text Box"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 6,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Write \"Gopher\" into Text Box \"Username\"",
+          "value": "Near-copy of: \"Write \"Gopher\" to Text Box \"Username\"\" in positionalSelectors.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Write \"Gopher\" to Text Box \"Username\"",
+          "value": "Near-copy of: \"Write \"Gopher\" into Text Box \"Username\"\" in ElementsAPI.spec (and 3 other file(s))"
+        }
+      ],
+      "contentHash": "cf66b8f7f956ca88",
+      "fileMtime": 1789073938000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\taiko-master\\tests\\functional-tests\\specs\\positionalSelectorsIFrame.spec"
+    },
+    {
+      "name": "proximitySelectors.spec",
+      "status": "FAILED",
+      "message": "11 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:59.675239",
+      "endTime": "2026-11-17T23:54:59.675239",
+      "specContent": "# Proximity Selectors\n## Below\n\n* Navigate to \"http://localhost:3001/\"\n* Click link \"Frames\" below\n\n   |Type|Selector           |\n   |----|-------------------|\n   |link|Form Authentication|\n\n## Near by\n\ntags: knownIssue\n\n* Navigate to \"http://localhost:3002/HTMLElements.html\"\n* Write \"Blah\" into Input Field near\n\n   |Type|Selector  |\n   |----|----------|\n   |text|First Name|\n* Assert text \"Blah\" exists on the page.\n\n## Above\n\n* Navigate to \"http://localhost:3001/\"\n* Click link \"Dynamic Loading\"\n* Click link above\n\n   |Type|Selector                                  |\n   |----|------------------------------------------|\n   |text|Example 2: Element rendered after the fact|\n* Assert Exists\n\n   |Type|Selector                      |\n   |----|------------------------------|\n   |text|Start                         |\n\n## Right Of\n\n* Navigate to \"http://localhost:3002/MouseMoveTest.html\"\n* Click button to right of \n\n   |Type  |Selector|\n   |------|--------|\n   |button|button 2 |\n\n* Assert text \"Button4\" exists on the page.\n",
+      "smellDetails": [
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 5,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click link \"Frames\" below",
+          "value": "Click"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 4,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Navigate to \"http://localhost:3001/\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 5,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Click link \"Frames\" below",
+          "value": "no check after this action"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 16,
+          "reason": "Abstract UI detail 'Input Field' into behavior intent.",
+          "detail": "Write \"Blah\" into Input Field near",
+          "value": "Input Field"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 26,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click link \"Dynamic Loading\"",
+          "value": "Click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 27,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click link above",
+          "value": "Click"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 32,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Assert Exists",
+          "value": "Assert"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 41,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click button to right of",
+          "value": "Click"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 15,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3002/HTMLElements.html\"",
+          "value": "Steps on lines 15-21 (3 steps) are repeated in proximitySelectorsIFrame.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 25,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3001/\"",
+          "value": "Steps on lines 25-32 (4 steps) are repeated in proximitySelectorsIFrame.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 40,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3002/MouseMoveTest.html\"",
+          "value": "Steps on lines 40-47 (3 steps) are repeated in proximitySelectorsIFrame.spec"
+        }
+      ],
+      "contentHash": "36822dd2b2429677",
+      "fileMtime": 1789073938000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\taiko-master\\tests\\functional-tests\\specs\\proximitySelectors.spec"
+    },
+    {
+      "name": "proximitySelectorsIFrame.spec",
+      "status": "FAILED",
+      "message": "11 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:59.675239",
+      "endTime": "2026-11-17T23:54:59.675239",
+      "specContent": "# Proximity Selectors in IFrame\n## Below\n\n* Navigate to \"http://localhost:3002/IFrameProximitySelectors.html\"\n* Click link \"Frames\" below\n\n   |Type|Selector           |\n   |----|-------------------|\n   |link|Form Authentication|\n\n## Near by\ntags: knownIssue\n\n* Navigate to \"http://localhost:3002/IFrameElements.html\"\n* Write \"Blah\" into Input Field near\n\n   |Type|Selector  |\n   |----|----------|\n   |text|First Name|\n* Assert text \"Blah\" exists on the page.\n\n## Above\n\n* Navigate to \"http://localhost:3002/IFrameProximitySelectors.html\"\n* Click link \"Dynamic Loading\"\n* Click link above\n\n   |Type|Selector                                  |\n   |----|------------------------------------------|\n   |text|Example 2: Element rendered after the fact|\n* Assert Exists\n\n   |Type|Selector                      |\n   |----|------------------------------|\n   |text|Start                         |\n\n## Right Of\n\n* Navigate to \"http://localhost:3002/IFrameMouseMoveTest.html\"\n* Click button to right of \n\n   |Type  |Selector|\n   |------|--------|\n   |button|button 2 |\n\n* Assert text \"Button4\" exists on the page.\n",
+      "smellDetails": [
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 5,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click link \"Frames\" below",
+          "value": "Click"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 4,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Navigate to \"http://localhost:3002/IFrameProximitySelectors.html\"",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 5,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Click link \"Frames\" below",
+          "value": "no check after this action"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 15,
+          "reason": "Abstract UI detail 'Input Field' into behavior intent.",
+          "detail": "Write \"Blah\" into Input Field near",
+          "value": "Input Field"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 25,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click link \"Dynamic Loading\"",
+          "value": "Click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 26,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click link above",
+          "value": "Click"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 31,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Assert Exists",
+          "value": "Assert"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 40,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click button to right of",
+          "value": "Click"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 14,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3002/IFrameElements.html\"",
+          "value": "Steps on lines 14-20 (3 steps) are repeated in proximitySelectors.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 24,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3002/IFrameProximitySelectors.html\"",
+          "value": "Steps on lines 24-31 (4 steps) are repeated in proximitySelectors.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 39,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3002/IFrameMouseMoveTest.html\"",
+          "value": "Steps on lines 39-46 (3 steps) are repeated in proximitySelectors.spec"
+        }
+      ],
+      "contentHash": "3a2c58bb4575355f",
+      "fileMtime": 1789073938000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\taiko-master\\tests\\functional-tests\\specs\\proximitySelectorsIFrame.spec"
+    },
+    {
+      "name": "selectors.spec",
+      "status": "FAILED",
+      "message": "10 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:59.675239",
+      "endTime": "2026-11-17T23:54:59.675239",
+      "specContent": "# Selectors\n## Contains\n\n* Navigate to \"http://localhost:3001/\"\n* Click \"Dynamic Loading\"\n* Click an element that contains \"Example 2:\"\n* Assert Exists\n\n   |Type|Selector                      |\n   |----|------------------------------|\n   |text|Start                         |\n\n## Id\ntags: knownIssue\n* Navigate to \"google.com\"\n* Click \"I'm Feeling Lucky\"\n* Click \"About\"\n* Select \"\u0939\u093f\u0928\u094d\u0926\u0940\" of Combo Box near \n\n   |Type   |Selector             |\n   |-------|---------------------|\n   |textBox|{\"id\":\"searchinput\"}|\n* Click \"Doodles \u0938\u0902\u0917\u094d\u0930\u0939\"\n",
+      "smellDetails": [
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 5,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Dynamic Loading\"",
+          "value": "Click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 6,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click an element that contains \"Example 2:\"",
+          "value": "Click"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Assert Exists",
+          "value": "Assert"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 16,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"I'm Feeling Lucky\"",
+          "value": "Click"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 17,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"About\"",
+          "value": "Click"
+        },
+        {
+          "type": "Steps with Mixed Languages",
+          "severity": "Low",
+          "line": 18,
+          "reason": "Use consistent language throughout the specification.",
+          "detail": "Select \"\u0939\u093f\u0928\u094d\u0926\u0940\" of Combo Box near",
+          "value": "Non-ASCII characters detected"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 18,
+          "reason": "Abstract UI detail 'Combo Box' into behavior intent.",
+          "detail": "Select \"\u0939\u093f\u0928\u094d\u0926\u0940\" of Combo Box near",
+          "value": "Combo Box"
+        },
+        {
+          "type": "Steps with Mixed Languages",
+          "severity": "Low",
+          "line": 23,
+          "reason": "Use consistent language throughout the specification.",
+          "detail": "Click \"Doodles \u0938\u0902\u0917\u094d\u0930\u0939\"",
+          "value": "Non-ASCII characters detected"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 23,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Doodles \u0938\u0902\u0917\u094d\u0930\u0939\"",
+          "value": "Click"
+        },
+        {
+          "type": "Missing Assertion (Scenario)",
+          "severity": "High",
+          "line": 13,
+          "reason": "Add a step that verifies the expected outcome (equals/contains/should be...).",
+          "detail": "Scenario \"Id\" has 5 steps but no clear verification",
+          "value": "Scenario \"Id\" has 5 steps but no clear verification"
+        }
+      ],
+      "contentHash": "1bb9b7e770cf9ea2",
+      "fileMtime": 1789073938000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\taiko-master\\tests\\functional-tests\\specs\\selectors.spec"
+    },
+    {
+      "name": "waitForNavigation.spec",
+      "status": "FAILED",
+      "message": "2 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:59.675239",
+      "endTime": "2026-11-17T23:54:59.675239",
+      "specContent": "# Wait for navigation\n## Should get the text of an element after page is loaded\n* Navigate to \"http://localhost:3001/slow\" with timeout \"60000\" ms\n* Assert text \"Slow Resources\" exists on the page.\n\n## Should get text after ajax calls\n* Navigate to \"http://localhost:3001/dynamic_loading/2\" with timeout \"60000\" ms\n* Click \"Start\"\n* Assert text \"Hello World!\" exists on the page.\n",
+      "smellDetails": [
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 8,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Start\"",
+          "value": "Click"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3001/dynamic_loading/2\" with timeout \"60000\" ms",
+          "value": "Steps on lines 7-9 (3 steps) are repeated in waitForNavigationIFrame.spec"
+        }
+      ],
+      "contentHash": "50a2b17724f6b39f",
+      "fileMtime": 1789073938000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\taiko-master\\tests\\functional-tests\\specs\\waitForNavigation.spec"
+    },
+    {
+      "name": "waitForNavigationIFrame.spec",
+      "status": "FAILED",
+      "message": "2 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-17T23:54:59.675239",
+      "endTime": "2026-11-17T23:54:59.675239",
+      "specContent": "# Wait for navigation IFrame\n## Should get the text of an element after page is loaded\n* Navigate to \"http://localhost:3002/IFrameWaitForNavigation.html\" with timeout \"60000\" ms\n* Assert text \"Slow Resources\" exists on the page.\n\n## Should get text after ajax calls\n* Navigate to \"http://localhost:3002/IFrameWaitForAjax.html\" with timeout \"60000\" ms\n* Click \"Start\"\n* Assert text \"Hello World!\" exists on the page.\n",
+      "smellDetails": [
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 8,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Start\"",
+          "value": "Click"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Navigate to \"http://localhost:3002/IFrameWaitForAjax.html\" with timeout \"60000\" ms",
+          "value": "Steps on lines 7-9 (3 steps) are repeated in waitForNavigation.spec"
+        }
+      ],
+      "contentHash": "1a1f3d42fae4b245",
+      "fileMtime": 1789073938000000000,
+      "filePath": "E:\\BDD_Testing (2)\\real_projects\\taiko-master\\tests\\functional-tests\\specs\\waitForNavigationIFrame.spec"
+    }
+  ]
+}

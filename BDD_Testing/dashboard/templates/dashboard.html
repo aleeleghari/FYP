@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BDD Smell Detector</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M7 12h13a3 3 0 1 0-3-3M7 17h17a3 3 0 1 1-3 3M7 22h8' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+  // Apply the saved theme before first paint (no light->dark flash).
+  try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- Icon sprite: one inline file instead of an icon-font download. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M4 9h11a2.5 2.5 0 1 0-2.5-2.5M4 13h14a2.5 2.5 0 1 1-2.5 2.5M4 17h6"/></symbol>
+    <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 11v9M9 4l1.5 2.5M15 4l-1.5 2.5M3 12h4M17 12h4M4 7l3 2M20 7l-3 2M4 18l3-2M20 18l-3-2"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#view">Skip to content</a>
+
+<div class="app" id="app">
+  <!-- ============================== SIDEBAR ============================== -->
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <span class="brand-mark"><svg><use href="#i-logo"/></svg></span>
+      <span class="brand-text"><strong>BDD Smell Detector</strong><small>Gauge spec analysis</small></span>
+    </div>
+
+    <a href="#/upload" class="new-analysis" data-route="upload"><svg><use href="#i-plus"/></svg><span>New analysis</span></a>
+
+    <!-- What is being analyzed right now (filled by app.js) -->
+    <div class="project-card" id="projectCard" hidden>
+      <span class="project-kind" id="projectKind">Working on</span>
+      <strong class="project-name" id="projectName"></strong>
+      <span class="project-path" id="projectPath"></span>
+      <span class="project-actions" id="projectActions"></span>
+    </div>
+
+    <nav class="nav">
+      <a href="#/overview" class="nav-link" data-route="overview"><svg><use href="#i-overview"/></svg><span>Overview</span></a>
+      <a href="#/specs" class="nav-link" data-route="specs"><svg><use href="#i-file"/></svg><span>Spec files</span><span class="nav-count" id="navSpecCount"></span></a>
+      <a href="#/smells" class="nav-link" data-route="smells"><svg><use href="#i-bug"/></svg><span>Smells</span><span class="nav-count" id="navSmellCount"></span></a>
+      <a href="#/traceability" class="nav-link" data-route="traceability"><svg><use href="#i-link"/></svg><span>Step → code</span></a>
+      <a href="#/history" class="nav-link" data-route="history"><svg><use href="#i-history"/></svg><span>History</span></a>
+      <a href="#/reports" class="nav-link" data-route="reports"><svg><use href="#i-download"/></svg><span>Reports</span></a>
+      <span class="nav-sep"></span>
+      <a href="#/settings" class="nav-link" data-route="settings"><svg><use href="#i-settings"/></svg><span>Settings</span></a>
+      <a href="#/admin" class="nav-link" data-route="admin" id="navAdmin" hidden><svg><use href="#i-shield"/></svg><span>Admin</span></a>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim" data-action="close-sidebar"></div>
+
+  <!-- ============================== MAIN ============================== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" data-action="toggle-sidebar" aria-label="Open navigation"><svg><use href="#i-menu"/></svg></button>
+      <div class="topbar-title">
+        <h1 id="pageTitle">Overview</h1>
+        <p id="pageSubtitle">Where your specifications stand at a glance</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="last-analyzed" id="lastAnalyzed" title="When the results were last written"></span>
+        <button class="btn" data-action="analyze-all" id="analyzeAllBtn" title="Scan the files you are working on again">
+          <svg><use href="#i-refresh"/></svg><span>Re-analyze</span>
+        </button>
+        <button class="icon-btn" data-action="open-help" aria-label="Help and glossary (?)" title="Help & glossary  ( ? )"><svg><use href="#i-help"/></svg></button>
+        <button class="icon-btn" data-action="toggle-theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="theme-moon"><use href="#i-moon"/></svg><svg class="theme-sun"><use href="#i-sun"/></svg></button>
+        <div class="user-menu">
+          <button class="user-btn" data-action="toggle-user-menu" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar" id="userAvatar">?</span>
+          </button>
+          <div class="user-pop" id="userPop" hidden>
+            <div class="user-pop-head"><strong id="userName">User</strong><span id="userRole">user</span></div>
+            <button class="menu-item" data-action="logout"><svg><use href="#i-logout"/></svg>Sign out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="view" class="view-wrap" tabindex="-1">
+      <div class="source-banner" id="sourceBanner" hidden></div>
+
+      <!-- ============================ OVERVIEW ============================ -->
+      <section class="view" data-view="overview" hidden>
+        <!-- First-visit introduction: what the tool is, in three steps -->
+        <div class="intro card" id="gettingStarted" hidden>
+          <button class="icon-btn intro-close" data-action="dismiss-guide" aria-label="Hide this introduction" title="Hide introduction"><svg><use href="#i-x"/></svg></button>
+          <h2>Find quality problems in your Gauge BDD specs</h2>
+          <p class="intro-lead">BDD tests are written as plain-English steps, each backed by code. This tool reads those steps <strong>without running them</strong>, points out badly written ones (“test smells”) with a fix for each, and checks which code runs every step.</p>
+          <ol class="intro-steps">
+            <li><span class="intro-num">1</span><div><strong>Upload your specs</strong><p>A few <code>.spec</code> files, or a whole Gauge project folder.</p></div></li>
+            <li><span class="intro-num">2</span><div><strong>See the smells</strong><p>Every problem on its exact line, with how serious it is and how to fix it.</p></div></li>
+            <li><span class="intro-num">3</span><div><strong>Map steps to code</strong><p>Find steps with no code behind them, and code that no step uses.</p></div></li>
+          </ol>
+          <div class="intro-actions">
+            <a class="btn btn-primary" href="#/upload"><svg><use href="#i-upload"/></svg><span>Upload your specs</span></a>
+            <button class="btn" data-action="dismiss-guide"><span id="introExplore">Explore the example results below</span></button>
+          </div>
+        </div>
+
+        <div class="tiles tiles-4">
+          <a class="tile" href="#/specs" title="Spec files scanned in the last analysis">
+            <span class="tile-label">Spec files analyzed</span>
+            <span class="tile-value" id="tSpecs">–</span>
+            <span class="tile-meta" id="tSpecsMeta">read, not executed</span>
+          </a>
+          <a class="tile" href="#/smells" title="All smells found, across all spec files">
+            <span class="tile-label">Smells found</span>
+            <span class="tile-value" id="tFindings">–</span>
+            <span class="tile-meta" id="tFindingsMeta">across all spec files</span>
+          </a>
+          <a class="tile tile-critical" href="#/smells?severity=High" title="High severity: the step may be wrong or risky">
+            <span class="tile-label"><span class="sev-dot sev-high"></span>High severity</span>
+            <span class="tile-value" id="tHigh">–</span>
+            <span class="tile-meta">fix these first</span>
+          </a>
+          <a class="tile tile-good" href="#/specs?status=clean" title="Spec files where no smell was found">
+            <span class="tile-label"><span class="sev-dot sev-good"></span>Clean spec files</span>
+            <span class="tile-value" id="tClean">–</span>
+            <span class="tile-meta" id="tCleanMeta">no smells found</span>
+          </a>
+        </div>
+
+        <div class="card sev-card">
+          <div class="card-head"><h3>How serious are the smells?</h3><span class="hint" title="High: the step may be wrong or risky. Medium: hard to read or maintain. Low: style.">What do the levels mean?</span></div>
+          <div id="ovSeverity"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Most common smells</h3><a href="#/smells" class="card-link">All smells <svg><use href="#i-arrow"/></svg></a></div>
+            <div id="ovTopSmells"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Spec files that need the most work</h3><a href="#/specs" class="card-link">All spec files <svg><use href="#i-arrow"/></svg></a></div>
+            <div id="ovTopSpecs"></div>
+          </div>
+        </div>
+
+        <div class="card" id="ovMapping"></div>
+      </section>
+
+      <!-- ============================== SPECS ============================== -->
+      <section class="view" data-view="specs" hidden>
+        <div class="toolbar">
+          <label class="search"><svg><use href="#i-search"/></svg><input type="search" id="specSearch" placeholder="Search spec names or smell types…  ( / )" autocomplete="off"></label>
+          <div class="chips" role="group" aria-label="Filter specs" id="specFilter">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="findings">With findings</button>
+            <button class="chip" data-filter="high">Has High</button>
+            <button class="chip" data-filter="clean">No findings</button>
+            <button class="chip" data-filter="changed" title="The file changed on disk after it was analyzed">Changed</button>
+          </div>
+          <select id="specSort" class="select" aria-label="Sort specs">
+            <option value="findings">Most findings</option>
+            <option value="severity">Most High severity</option>
+            <option value="name">Name A–Z</option>
+            <option value="recent">Recently analyzed</option>
+          </select>
+          <a class="btn" href="#/upload?mode=add" id="specAddBtn" hidden><svg><use href="#i-plus"/></svg><span>Add files</span></a>
+        </div>
+        <div class="table-card">
+          <table class="table">
+            <thead><tr><th>Spec</th><th class="num">Findings</th><th>Severity</th><th>Top smells</th><th>Analyzed</th><th class="actions-col"><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody id="specRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+          </table>
+          <div class="pager" id="specPager"></div>
+        </div>
+      </section>
+
+      <!-- ============================ NEW ANALYSIS ============================ -->
+      <section class="view" data-view="upload" hidden>
+        <form class="card upload-card" id="uploadForm">
+          <!-- Only shown while an upload is open: add to it, or start a separate set -->
+          <div class="upload-mode" id="uploadMode" role="radiogroup" aria-label="Where the files go" hidden>
+            <label class="mode-opt"><input type="radio" name="uploadMode" value="add">
+              <span><strong>Add to “<span id="modeAddName"></span>”</strong><small id="modeAddHint">The new files join the ones already there, and all of them are analyzed together again.</small></span></label>
+            <label class="mode-opt"><input type="radio" name="uploadMode" value="new" checked>
+              <span><strong>Start a new, separate analysis</strong><small>Only the files you choose now are analyzed and compared with each other.</small></span></label>
+          </div>
+
+          <input type="file" id="uploadInput" accept=".spec,.csv,.cpt,.py,.java" multiple hidden>
+          <input type="file" id="uploadFolder" webkitdirectory directory multiple hidden>
+          <div class="dropzone-inner" id="dropzone">
+            <svg><use href="#i-upload"/></svg>
+            <strong class="dz-title">Drop your files or folder here</strong>
+            <span class="dz-pick">
+              <label for="uploadInput" class="btn btn-sm">Choose files</label>
+              <label for="uploadFolder" class="btn btn-sm">Choose a folder</label>
+            </span>
+            <span class="muted" id="uploadName">Nothing chosen yet.</span>
+          </div>
+          <div class="upload-foot">
+            <ul class="accepts">
+              <li><code>.spec</code> Gauge specifications <span class="muted">— checked for smells</span></li>
+              <li><code>.csv</code> with a <code>step</code> column <span class="muted">— checked for smells</span></li>
+              <li><code>.cpt</code> <code>.py</code> <code>.java</code> concepts and step code <span class="muted">— used to map steps to code</span></li>
+            </ul>
+            <button class="btn btn-primary" type="submit" id="uploadBtn" disabled><svg><use href="#i-play"/></svg><span>Analyze</span></button>
+          </div>
+        </form>
+
+        <div class="card">
+          <div class="card-head"><h3>Your analyses</h3><span class="muted small">Open one to see its results. Only one is shown at a time.</span></div>
+          <div class="upload-history" id="uploadHistory"></div>
+        </div>
+      </section>
+
+      <!-- ============================== SMELLS ============================== -->
+      <section class="view" data-view="smells" hidden>
+        <p class="lead">Findings grouped by smell type, across every spec. Each type explains what it means and how to fix it; expand one to jump to every place it occurs.</p>
+        <div class="toolbar">
+          <label class="search"><svg><use href="#i-search"/></svg><input type="search" id="smellSearch" placeholder="Search smell types, steps or files…  ( / )" autocomplete="off"></label>
+          <div class="chips" role="group" aria-label="Filter by severity" id="smellSev">
+            <button class="chip active" data-sev="">All severities</button>
+            <button class="chip" data-sev="High"><span class="sev-dot sev-high"></span>High</button>
+            <button class="chip" data-sev="Medium"><span class="sev-dot sev-medium"></span>Medium</button>
+            <button class="chip" data-sev="Low"><span class="sev-dot sev-low"></span>Low</button>
+          </div>
+          <select id="smellCat" class="select" aria-label="Filter by category"><option value="">All categories</option></select>
+        </div>
+        <div id="smellList" class="smell-list"></div>
+        <details class="card catalog" id="smellCatalog">
+          <summary><svg><use href="#i-book"/></svg><span><strong>Smell guide</strong> <span class="muted">— everything the analyzer can detect, including types not found in this project</span></span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+          <div id="catalogBody"></div>
+        </details>
+      </section>
+
+      <!-- =========================== TRACEABILITY =========================== -->
+      <section class="view" data-view="traceability" hidden>
+        <div class="explain card">
+          <div class="flow">
+            <span class="flow-node"><svg><use href="#i-file"/></svg>Spec step</span>
+            <span class="flow-arrow">compared by NLP similarity</span>
+            <span class="flow-node"><svg><use href="#i-code"/></svg>@step code or concept</span>
+          </div>
+          <p class="muted">Each step is matched to its most similar implementation. <strong>Mapped</strong> when the similarity reaches the method's threshold (0.50; 0.40 for Deep), <strong>Weak</strong> when it is less than 0.15 above it (wording drift), <strong>Orphaned</strong> when nothing is similar enough — the step may have no code behind it.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="segmented" role="radiogroup" aria-label="Mapping method" id="traceMode">
+            <button role="radio" aria-checked="true" class="active" data-mode="tfidf" title="Word overlap (TF-IDF). A few seconds.">Fast <small>word overlap</small></button>
+            <button role="radio" aria-checked="false" data-mode="combined" title="Word overlap + word meaning (300-d embeddings). ~30 s, finds more matches.">Semantic <small>word meaning</small></button>
+            <button role="radio" aria-checked="false" data-mode="sbert" id="modeSbert" hidden title="Whole-sentence meaning (Sentence-BERT). Most accurate on reworded steps in our experiment.">Deep <small>sentence meaning</small></button>
+          </div>
+          <button class="btn btn-primary" data-action="run-mapping" id="runMappingBtn"><svg><use href="#i-play"/></svg><span>Run mapping</span></button>
+          <span class="muted" id="traceMeta"></span>
+        </div>
+
+        <div class="notice" id="traceNotice" hidden></div>
+        <div id="traceBody">
+          <div class="card empty-state">
+            <svg><use href="#i-link"/></svg>
+            <h3>No mapping yet</h3>
+            <p class="muted">Choose a method and press <strong>Run mapping</strong>. Results are cached until a spec or step file changes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== HISTORY ============================== -->
+      <section class="view" data-view="history" hidden>
+        <p class="lead">Every analysis, upload, re-analysis and mapping run is recorded as a session, so you can see whether the specs are getting cleaner over time.</p>
+        <div class="toolbar">
+          <select id="historySmell" class="select" aria-label="Only sessions containing a smell type"><option value="">All sessions</option></select>
+          <button class="btn" data-action="load-history"><svg><use href="#i-refresh"/></svg><span>Refresh</span></button>
+          <span id="historyTrend"></span>
+        </div>
+        <div class="card" id="historyChart" hidden></div>
+        <div class="table-card">
+          <table class="table">
+            <thead><tr><th>When</th><th>What</th><th>Source</th><th>Analyst</th><th class="num">Specs</th><th class="num">Steps</th><th class="num">Smells</th><th>Coverage</th><th class="num">Duration</th></tr></thead>
+            <tbody id="historyRows"><tr><td colspan="9" class="empty">Loading…</td></tr></tbody>
+          </table>
+          <div class="pager" id="historyPager"></div>
+        </div>
+      </section>
+
+      <!-- ============================== REPORTS ============================== -->
+      <section class="view" data-view="reports" hidden>
+        <p class="lead">Download the latest analysis. Every format contains the same findings; pick the one that suits the reader.</p>
+        <div class="report-grid">
+          <button class="report-card" data-action="export" data-format="pdf"><span class="report-ext">PDF</span><strong>PDF report</strong><span class="muted">For sharing and printing. Summary plus every finding.</span><span class="report-go"><svg><use href="#i-download"/></svg>Download</span></button>
+          <button class="report-card" data-action="export" data-format="excel"><span class="report-ext">XLSX</span><strong>Excel workbook</strong><span class="muted">For sorting and filtering findings in a spreadsheet.</span><span class="report-go"><svg><use href="#i-download"/></svg>Download</span></button>
+          <button class="report-card" data-action="export" data-format="csv"><span class="report-ext">CSV</span><strong>CSV</strong><span class="muted">For scripts and other tools. One row per finding.</span><span class="report-go"><svg><use href="#i-download"/></svg>Download</span></button>
+          <button class="report-card" data-action="export" data-format="markdown"><span class="report-ext">MD</span><strong>Markdown</strong><span class="muted">For pull requests, wikis and README files.</span><span class="report-go"><svg><use href="#i-download"/></svg>Download</span></button>
+          <button class="report-card" data-action="export" data-format="html"><span class="report-ext">HTML</span><strong>HTML page</strong><span class="muted">A standalone page anyone can open in a browser.</span><span class="report-go"><svg><use href="#i-download"/></svg>Download</span></button>
+          <button class="report-card" data-action="export-trace"><span class="report-ext">CSV</span><strong>Traceability matrix</strong><span class="muted" id="traceExportHint">Step → implementation, similarity, status. Run a mapping first.</span><span class="report-go"><svg><use href="#i-download"/></svg>Download</span></button>
+        </div>
+      </section>
+
+      <!-- ============================== SETTINGS ============================== -->
+      <section class="view" data-view="settings" hidden>
+        <div class="card settings">
+          <h3>Display</h3>
+          <div class="setting">
+            <div><strong>Theme</strong><p class="muted">Follow your system, or force light or dark.</p></div>
+            <div class="segmented" role="radiogroup" aria-label="Theme" id="themeSeg">
+              <button role="radio" data-theme-choice="system">System</button>
+              <button role="radio" data-theme-choice="light">Light</button>
+              <button role="radio" data-theme-choice="dark">Dark</button>
+            </div>
+          </div>
+          <label class="setting"><div><strong>Auto-refresh</strong><p class="muted">Pick up new results written by another tab or the CLI (checks every 10 s; downloads only when something changed).</p></div><input type="checkbox" class="switch" id="setAutoRefresh"></label>
+          <label class="setting"><div><strong>Notifications</strong><p class="muted">Show confirmation messages. Errors are always shown.</p></div><input type="checkbox" class="switch" id="setNotify"></label>
+          <label class="setting"><div><strong>Introduction</strong><p class="muted">Show the three-step introduction at the top of the Overview page.</p></div><input type="checkbox" class="switch" id="setGuide"></label>
+        </div>
+        <div class="card settings">
+          <h3>Project</h3>
+          <dl class="kv" id="projectInfo"></dl>
+          <p class="muted small">To analyze another Gauge project, run <code>python run_on_project.py &lt;path&gt; --serve</code>.</p>
+        </div>
+        <div class="card settings">
+          <h3>Keyboard shortcuts</h3>
+          <dl class="kv shortcuts">
+            <dt><kbd>/</kbd></dt><dd>Search on the current page</dd>
+            <dt><kbd>?</kbd></dt><dd>Help &amp; glossary</dd>
+            <dt><kbd>g</kbd> then <kbd>o s m t h r</kbd></dt><dd>Go to Overview, Specs, Smells, Traceability, History, Reports</dd>
+            <dt><kbd>Esc</kbd></dt><dd>Close a panel or dialog</dd>
+          </dl>
+        </div>
+      </section>
+
+      <!-- =============================== ADMIN =============================== -->
+      <section class="view" data-view="admin" hidden>
+        <div class="tiles tiles-4" id="adminTiles"></div>
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab active" data-tab="users" aria-selected="true">Users</button>
+          <button role="tab" class="tab" data-tab="activity" aria-selected="false">Activity log</button>
+        </div>
+        <div data-tabpanel="users">
+          <div class="toolbar"><button class="btn btn-primary" data-action="new-user"><svg><use href="#i-plus"/></svg><span>Add user</span></button></div>
+          <div class="table-card">
+            <table class="table">
+              <thead><tr><th>User</th><th>Role</th><th>Created</th><th>Last sign-in</th><th>Status</th><th class="actions-col"><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody id="userRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div data-tabpanel="activity" hidden>
+          <div class="toolbar">
+            <label class="search"><svg><use href="#i-search"/></svg><input type="search" id="activitySearch" placeholder="Search user, action or details…" autocomplete="off"></label>
+            <select id="activityAction" class="select" aria-label="Filter by action"><option value="">All actions</option></select>
+          </div>
+          <div class="table-card">
+            <table class="table">
+              <thead><tr><th>When</th><th>User</th><th>Action</th><th>Details</th><th>IP</th></tr></thead>
+              <tbody id="activityRows"></tbody>
+            </table>
+            <div class="pager" id="activityPager"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Spec detail drawer -->
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle" role="dialog">
+  <header class="drawer-head">
+    <div class="drawer-title">
+      <span class="eyebrow">Specification</span>
+      <h2 id="drawerTitle"></h2>
+      <div id="drawerMeta" class="drawer-meta"></div>
+    </div>
+    <div class="drawer-actions">
+      <button class="btn" data-action="reanalyze-open" title="Re-analyze only this file"><svg><use href="#i-refresh"/></svg><span>Re-analyze</span></button>
+      <button class="icon-btn" data-action="close-drawer" aria-label="Close (Esc)"><svg><use href="#i-x"/></svg></button>
+    </div>
+  </header>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<!-- Modal: code viewer / forms -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header class="modal-head"><h2 id="modalTitle"></h2><button class="icon-btn" data-action="close-modal" aria-label="Close (Esc)"><svg><use href="#i-x"/></svg></button></header>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Help & glossary -->
+<aside class="drawer drawer-narrow" id="help" aria-hidden="true" role="dialog" aria-labelledby="helpTitle">
+  <header class="drawer-head">
+    <div class="drawer-title"><span class="eyebrow">Help</span><h2 id="helpTitle">How this tool works</h2></div>
+    <button class="icon-btn" data-action="close-help" aria-label="Close (Esc)"><svg><use href="#i-x"/></svg></button>
+  </header>
+  <div class="drawer-body help-body">
+    <ol class="how">
+      <li><strong>Choose what to analyze.</strong> Press <strong>New analysis</strong> to upload spec files or a whole Gauge project folder. Files uploaded together are analyzed together; use <strong>Add files</strong> to put more files into the same analysis later. The bar at the top of every page always says which files you are looking at.</li>
+      <li><strong>Detect smells.</strong> Every <code>.spec</code> file is scanned by ~60 rules for patterns that make tests vague, brittle or hard to maintain. Nothing is executed. <strong>Re-analyze</strong> scans the same files again, and only those.</li>
+      <li><strong>Review findings.</strong> Open a spec to see each finding on its line, with its severity and a suggested fix.</li>
+      <li><strong>Map to code.</strong> Traceability matches each step to the <code>@step</code> function or Gauge concept that implements it, and flags steps with no code and code no spec uses.</li>
+      <li><strong>Track &amp; share.</strong> History shows the trend across runs; Reports exports everything.</li>
+    </ol>
+    <h3>Glossary</h3>
+    <dl class="glossary" id="glossary"></dl>
+    <h3>Shortcuts</h3>
+    <p class="muted"><kbd>/</kbd> search · <kbd>?</kbd> this panel · <kbd>g</kbd> + <kbd>o s m t h r</kbd> navigate · <kbd>Esc</kbd> close</p>
+  </div>
+</aside>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+<script src="/static/smells.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

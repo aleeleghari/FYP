@@ -1,0 +1,665 @@
+[
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 200,
+    "smells_by_type": {
+      "Orphaned Step": 178,
+      "Weak Step Mapping": 12,
+      "Unmapped Step Implementation": 10
+    },
+    "mapping_accuracy": 14.0,
+    "duration_seconds": 9.334,
+    "analyst_id": "user",
+    "session_id": "968c9be92bcd",
+    "timestamp": "2026-07-26T03:17:40.545206"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 200,
+    "smells_by_type": {
+      "Orphaned Step": 178,
+      "Weak Step Mapping": 12,
+      "Unmapped Step Implementation": 10
+    },
+    "mapping_accuracy": 14.0,
+    "duration_seconds": 26.937,
+    "analyst_id": "admin",
+    "session_id": "0702839f927b",
+    "timestamp": "2026-07-26T04:13:25.150609"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 200,
+    "smells_by_type": {
+      "Orphaned Step": 178,
+      "Weak Step Mapping": 12,
+      "Unmapped Step Implementation": 10
+    },
+    "mapping_accuracy": 14.0,
+    "duration_seconds": 9.251,
+    "analyst_id": "admin",
+    "session_id": "b907517bad79",
+    "timestamp": "2026-07-26T04:13:31.519216"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 171,
+    "smells_by_type": {
+      "Orphaned Step": 114,
+      "Weak Step Mapping": 54,
+      "Unmapped Step Implementation": 3
+    },
+    "mapping_accuracy": 44.9,
+    "duration_seconds": 11.882,
+    "analyst_id": "admin",
+    "session_id": "a467fc22757e",
+    "timestamp": "2026-07-26T04:14:18.739686"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 200,
+    "smells_by_type": {
+      "Orphaned Step": 178,
+      "Weak Step Mapping": 12,
+      "Unmapped Step Implementation": 10
+    },
+    "mapping_accuracy": 14.0,
+    "duration_seconds": 14.132,
+    "analyst_id": "user",
+    "session_id": "f79d1de08752",
+    "timestamp": "2026-08-02T23:01:12.848819"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 200,
+    "smells_by_type": {
+      "Orphaned Step": 178,
+      "Weak Step Mapping": 12,
+      "Unmapped Step Implementation": 10
+    },
+    "mapping_accuracy": 14.0,
+    "duration_seconds": 0.0,
+    "analyst_id": "user",
+    "session_id": "4cf98af4a23e",
+    "timestamp": "2026-08-02T23:01:12.954442"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 198,
+    "smells_by_type": {
+      "Orphaned Step": 170,
+      "Unmapped Step Implementation": 16,
+      "Weak Step Mapping": 12
+    },
+    "mapping_accuracy": 17.9,
+    "duration_seconds": 23.877,
+    "analyst_id": "admin",
+    "session_id": "b0cfeda13496",
+    "timestamp": "2026-09-12T13:44:38.863804"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 179,
+    "smells_by_type": {
+      "Orphaned Step": 149,
+      "Weak Step Mapping": 16,
+      "Unmapped Step Implementation": 14
+    },
+    "mapping_accuracy": 28.0,
+    "duration_seconds": 1.655,
+    "analyst_id": "admin",
+    "session_id": "43f2a4a0ef4f",
+    "timestamp": "2026-09-12T14:47:09.948630"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 198,
+    "smells_by_type": {
+      "Orphaned Step": 170,
+      "Unmapped Step Implementation": 16,
+      "Weak Step Mapping": 12
+    },
+    "mapping_accuracy": 17.9,
+    "duration_seconds": 0.352,
+    "analyst_id": "admin",
+    "session_id": "b5df8de7ae88",
+    "timestamp": "2026-09-12T14:49:40.658171"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 198,
+    "smells_by_type": {
+      "Orphaned Step": 170,
+      "Unmapped Step Implementation": 16,
+      "Weak Step Mapping": 12
+    },
+    "mapping_accuracy": 17.9,
+    "duration_seconds": 0.0,
+    "analyst_id": "admin",
+    "session_id": "10c8dbf289d6",
+    "timestamp": "2026-09-12T14:50:02.402240"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 198,
+    "smells_by_type": {
+      "Orphaned Step": 170,
+      "Unmapped Step Implementation": 16,
+      "Weak Step Mapping": 12
+    },
+    "mapping_accuracy": 17.9,
+    "duration_seconds": 0.0,
+    "analyst_id": "admin",
+    "session_id": "770ede8ab7fd",
+    "timestamp": "2026-09-12T14:50:53.765718"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 198,
+    "smells_by_type": {
+      "Orphaned Step": 170,
+      "Unmapped Step Implementation": 16,
+      "Weak Step Mapping": 12
+    },
+    "mapping_accuracy": 17.9,
+    "duration_seconds": 0.0,
+    "analyst_id": "admin",
+    "session_id": "89700e1b7149",
+    "timestamp": "2026-09-12T14:54:20.775937"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 179,
+    "smells_by_type": {
+      "Orphaned Step": 149,
+      "Weak Step Mapping": 16,
+      "Unmapped Step Implementation": 14
+    },
+    "mapping_accuracy": 28.0,
+    "duration_seconds": 1.311,
+    "analyst_id": "admin",
+    "session_id": "9bf978b8008d",
+    "timestamp": "2026-09-12T14:54:50.604562"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 198,
+    "smells_by_type": {
+      "Orphaned Step": 170,
+      "Unmapped Step Implementation": 16,
+      "Weak Step Mapping": 12
+    },
+    "mapping_accuracy": 17.9,
+    "duration_seconds": 1.796,
+    "analyst_id": "admin",
+    "session_id": "910397773541",
+    "timestamp": "2026-09-12T15:18:12.381382"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing\\real_projects\\python-selenium-master",
+    "total_steps": 18,
+    "total_smells": 6,
+    "smells_by_type": {
+      "Weak Step Mapping": 3,
+      "Unmapped Step Implementation": 2,
+      "Orphaned Step": 1
+    },
+    "mapping_accuracy": 94.4,
+    "duration_seconds": 4.48,
+    "analyst_id": "user",
+    "session_id": "841d63917160",
+    "timestamp": "2026-09-21T21:58:42.321194"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing\\real_projects\\python-selenium-master",
+    "total_steps": 18,
+    "total_smells": 6,
+    "smells_by_type": {
+      "Weak Step Mapping": 3,
+      "Unmapped Step Implementation": 2,
+      "Orphaned Step": 1
+    },
+    "mapping_accuracy": 94.4,
+    "duration_seconds": 4.541,
+    "analyst_id": "user",
+    "session_id": "40eb0bd3bd24",
+    "timestamp": "2026-09-21T21:59:48.148977"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\real_projects\\gauge-tests-master",
+    "total_steps": 926,
+    "total_smells": 920,
+    "smells_by_type": {
+      "Orphaned Step": 920
+    },
+    "mapping_accuracy": 0.6,
+    "duration_seconds": 43.293,
+    "analyst_id": "user",
+    "session_id": "c172a7ccd568",
+    "timestamp": "2026-09-22T00:01:58.204682"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\real_projects\\gauge-tests-master",
+    "total_steps": 926,
+    "total_smells": 920,
+    "smells_by_type": {
+      "Orphaned Step": 920
+    },
+    "mapping_accuracy": 0.6,
+    "duration_seconds": 0.0,
+    "analyst_id": "user",
+    "session_id": "417147be13ca",
+    "timestamp": "2026-09-22T00:02:46.322326"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\real_projects\\python-selenium-master",
+    "total_steps": 18,
+    "total_smells": 0,
+    "smells_by_type": {},
+    "mapping_accuracy": 100.0,
+    "duration_seconds": 11.078,
+    "analyst_id": "user",
+    "session_id": "e835ed563335",
+    "timestamp": "2026-09-22T00:04:59.454504"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 175,
+    "smells_by_type": {
+      "Orphaned Step": 162,
+      "Weak Step Mapping": 12,
+      "Unmapped Step Implementation": 1
+    },
+    "mapping_accuracy": 21.7,
+    "duration_seconds": 16.42,
+    "analyst_id": "admin",
+    "session_id": "e56b59520726",
+    "timestamp": "2026-09-22T00:43:26.814589"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\real_projects\\gauge-tests-master",
+    "total_steps": 926,
+    "total_smells": 920,
+    "smells_by_type": {
+      "Orphaned Step": 920
+    },
+    "mapping_accuracy": 0.6,
+    "duration_seconds": 69.25,
+    "analyst_id": "admin",
+    "session_id": "852ee442dde8",
+    "timestamp": "2026-09-22T00:49:35.167102"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\real_projects\\gauge-tests-master",
+    "total_steps": 926,
+    "total_smells": 920,
+    "smells_by_type": {
+      "Orphaned Step": 920
+    },
+    "mapping_accuracy": 0.6,
+    "duration_seconds": 57.523,
+    "analyst_id": "admin",
+    "session_id": "5445958c1904",
+    "timestamp": "2026-09-22T00:49:46.158447"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\real_projects\\gauge-tests-master",
+    "total_steps": 926,
+    "total_smells": 920,
+    "smells_by_type": {
+      "Orphaned Step": 920
+    },
+    "mapping_accuracy": 0.6,
+    "duration_seconds": 42.913,
+    "analyst_id": "user",
+    "session_id": "c82f6dd7536d",
+    "timestamp": "2026-09-22T00:57:19.885104"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\real_projects\\gauge-tests-master",
+    "total_steps": 926,
+    "total_smells": 920,
+    "smells_by_type": {
+      "Orphaned Step": 920
+    },
+    "mapping_accuracy": 0.6,
+    "duration_seconds": 0.0,
+    "analyst_id": "admin",
+    "session_id": "4801518003c4",
+    "timestamp": "2026-09-22T01:05:05.288365"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\real_projects\\gauge-tests-master",
+    "total_steps": 926,
+    "total_smells": 920,
+    "smells_by_type": {
+      "Orphaned Step": 861,
+      "Weak Step Mapping": 59
+    },
+    "mapping_accuracy": 7.0,
+    "duration_seconds": 37.145,
+    "analyst_id": "admin",
+    "session_id": "9fde1773c4a7",
+    "timestamp": "2026-09-22T01:05:56.846085"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\real_projects\\gauge-tests-master",
+    "total_steps": 926,
+    "total_smells": 920,
+    "smells_by_type": {
+      "Orphaned Step": 920
+    },
+    "mapping_accuracy": 0.6,
+    "duration_seconds": 6.958,
+    "analyst_id": "admin",
+    "session_id": "ad6929406aef",
+    "timestamp": "2026-10-08T12:15:47.500250"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 175,
+    "smells_by_type": {
+      "Orphaned Step": 162,
+      "Weak Step Mapping": 12,
+      "Unmapped Step Implementation": 1
+    },
+    "mapping_accuracy": 21.7,
+    "duration_seconds": 22.072,
+    "analyst_id": "admin",
+    "session_id": "1c7fdb547bfc",
+    "timestamp": "2026-10-08T12:53:09.727675"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 175,
+    "smells_by_type": {
+      "Orphaned Step": 162,
+      "Weak Step Mapping": 12,
+      "Unmapped Step Implementation": 1
+    },
+    "mapping_accuracy": 21.7,
+    "duration_seconds": 3.866,
+    "analyst_id": "user",
+    "session_id": "b5355b68807e",
+    "timestamp": "2026-11-13T04:30:45.184228"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 175,
+    "smells_by_type": {
+      "Orphaned Step": 162,
+      "Weak Step Mapping": 12,
+      "Unmapped Step Implementation": 1
+    },
+    "mapping_accuracy": 21.7,
+    "duration_seconds": 2.722,
+    "analyst_id": "admin",
+    "session_id": "f5dc33edab1c",
+    "timestamp": "2026-11-15T04:22:51.197646"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 126,
+    "smells_by_type": {
+      "Orphaned Step": 85,
+      "Weak Step Mapping": 40,
+      "Unmapped Step Implementation": 1
+    },
+    "mapping_accuracy": 58.9,
+    "duration_seconds": 13.109,
+    "analyst_id": "admin",
+    "session_id": "60e2905e5a13",
+    "timestamp": "2026-11-15T04:23:09.870975"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 126,
+    "smells_by_type": {
+      "Orphaned Step": 85,
+      "Weak Step Mapping": 40,
+      "Unmapped Step Implementation": 1
+    },
+    "mapping_accuracy": 58.9,
+    "duration_seconds": 0.0,
+    "analyst_id": "admin",
+    "session_id": "388f4660de0d",
+    "timestamp": "2026-11-15T04:24:28.832347"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 229,
+    "total_smells": 197,
+    "smells_by_type": {
+      "Orphaned Step": 184,
+      "Weak Step Mapping": 12,
+      "Unmapped Step Implementation": 1
+    },
+    "mapping_accuracy": 19.7,
+    "duration_seconds": 10.496,
+    "analyst_id": "user",
+    "session_id": "02f2fa81d35f",
+    "timestamp": "2026-11-16T17:57:31.823992"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 229,
+    "total_smells": 148,
+    "smells_by_type": {
+      "Orphaned Step": 107,
+      "Weak Step Mapping": 40,
+      "Unmapped Step Implementation": 1
+    },
+    "mapping_accuracy": 53.3,
+    "duration_seconds": 27.498,
+    "analyst_id": "user",
+    "session_id": "be08eb6609dd",
+    "timestamp": "2026-11-16T17:58:19.854995"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 376,
+    "total_smells": 296,
+    "smells_by_type": {
+      "Orphaned Step": 255,
+      "Weak Step Mapping": 40,
+      "Unmapped Step Implementation": 1
+    },
+    "mapping_accuracy": 32.2,
+    "duration_seconds": 7.313,
+    "analyst_id": "user",
+    "session_id": "80f3a086b7bd",
+    "timestamp": "2026-11-16T20:51:30.268408"
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing\\uploads\\20261119-110933-15aa99\\files\\advanced_topics",
+    "total_steps": 563,
+    "total_smells": 213,
+    "smells_by_type": {
+      "Assertion Roulette": 49,
+      "Empty Table Cell": 13,
+      "Duplicate Step (Cross-File)": 63,
+      "Multiple Actions per Step": 6,
+      "Long Scenario (Step Count)": 14,
+      "Missing Parameter": 5,
+      "Inconsistent Columns": 3,
+      "Ambiguous Step (Table Row)": 3,
+      "Duplicate Step (Within Scenario)": 37,
+      "Overly Large Specification": 2,
+      "Repetitive Steps": 8,
+      "Unclear Assertions": 3,
+      "Malformed Table": 3,
+      "Inconsistent Data Type": 3,
+      "Large Data Table": 1
+    },
+    "mapping_accuracy": 0.0,
+    "duration_seconds": 32.127,
+    "analyst_id": "user",
+    "session_id": "762866cb9389",
+    "timestamp": "2026-11-19T11:10:05.995175",
+    "kind": "Upload",
+    "source": "Upload: advanced_topics",
+    "total_specs": 23
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing\\uploads\\20261119-120628-f46a64\\files",
+    "total_steps": 42,
+    "total_smells": 17,
+    "smells_by_type": {
+      "Multiple Actions per Step": 1,
+      "Ambiguous Step (Table Row)": 3,
+      "Assertion Roulette": 5,
+      "Empty Table Cell": 3,
+      "Duplicate Step (Cross-File)": 5
+    },
+    "mapping_accuracy": 0.0,
+    "duration_seconds": 13.35,
+    "analyst_id": "user",
+    "session_id": "54a9bd54ec68",
+    "timestamp": "2026-11-19T12:06:41.816254",
+    "kind": "Upload",
+    "source": "Upload: 2 uploaded files",
+    "total_specs": 2
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing\\uploads\\20261119-120628-f46a64\\files",
+    "total_steps": 42,
+    "total_smells": 42,
+    "smells_by_type": {
+      "Orphaned Step": 42
+    },
+    "mapping_accuracy": 0.0,
+    "duration_seconds": 9.646,
+    "analyst_id": "user",
+    "session_id": "bdfe78e7cb71",
+    "timestamp": "2026-11-19T12:13:24.003730",
+    "kind": "Mapping",
+    "source": "Upload: 2 uploaded files",
+    "total_specs": 0
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing\\uploads\\20261119-120628-f46a64\\files",
+    "total_steps": 42,
+    "total_smells": 17,
+    "smells_by_type": {
+      "Multiple Actions per Step": 1,
+      "Ambiguous Step (Table Row)": 3,
+      "Assertion Roulette": 5,
+      "Empty Table Cell": 3,
+      "Duplicate Step (Cross-File)": 5
+    },
+    "mapping_accuracy": 0.0,
+    "duration_seconds": 13.841,
+    "analyst_id": "user",
+    "session_id": "601914a3dc27",
+    "timestamp": "2026-11-19T12:13:47.923241",
+    "kind": "Smell analysis",
+    "source": "Upload: 2 uploaded files",
+    "total_specs": 2
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 126,
+    "smells_by_type": {
+      "Orphaned Step": 85,
+      "Weak Step Mapping": 40,
+      "Unmapped Step Implementation": 1
+    },
+    "mapping_accuracy": 58.9,
+    "duration_seconds": 81.813,
+    "analyst_id": "admin",
+    "session_id": "434cb0d0731b",
+    "timestamp": "2026-11-19T12:15:45.936097",
+    "kind": "Mapping",
+    "source": "Project: BDD_Testing",
+    "total_specs": 0
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing",
+    "total_steps": 207,
+    "total_smells": 175,
+    "smells_by_type": {
+      "Orphaned Step": 162,
+      "Weak Step Mapping": 12,
+      "Unmapped Step Implementation": 1
+    },
+    "mapping_accuracy": 21.7,
+    "duration_seconds": 0.534,
+    "analyst_id": "user",
+    "session_id": "ee908d25bbcc",
+    "timestamp": "2026-11-19T12:15:56.844806",
+    "kind": "Mapping",
+    "source": "Project: BDD_Testing",
+    "total_specs": 0
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing\\uploads\\20261119-123012-03005e\\files",
+    "total_steps": 42,
+    "total_smells": 17,
+    "smells_by_type": {
+      "Multiple Actions per Step": 1,
+      "Ambiguous Step (Table Row)": 3,
+      "Assertion Roulette": 5,
+      "Empty Table Cell": 3,
+      "Duplicate Step (Cross-File)": 5
+    },
+    "mapping_accuracy": 0.0,
+    "duration_seconds": 13.958,
+    "analyst_id": "admin",
+    "session_id": "368aee87ff8c",
+    "timestamp": "2026-11-19T12:30:26.690868",
+    "kind": "Upload",
+    "source": "Upload: 2 uploaded files",
+    "total_specs": 2
+  },
+  {
+    "project_path": "E:\\BDD_Testing (2)\\BDD_Testing\\uploads\\20261119-123135-ae4eac\\files\\advanced_topics",
+    "total_steps": 563,
+    "total_smells": 213,
+    "smells_by_type": {
+      "Assertion Roulette": 49,
+      "Empty Table Cell": 13,
+      "Duplicate Step (Cross-File)": 63,
+      "Multiple Actions per Step": 6,
+      "Long Scenario (Step Count)": 14,
+      "Missing Parameter": 5,
+      "Inconsistent Columns": 3,
+      "Ambiguous Step (Table Row)": 3,
+      "Duplicate Step (Within Scenario)": 37,
+      "Overly Large Specification": 2,
+      "Repetitive Steps": 8,
+      "Unclear Assertions": 3,
+      "Malformed Table": 3,
+      "Inconsistent Data Type": 3,
+      "Large Data Table": 1
+    },
+    "mapping_accuracy": 0.0,
+    "duration_seconds": 20.402,
+    "analyst_id": "admin",
+    "session_id": "73f42206421c",
+    "timestamp": "2026-11-19T12:31:55.697046",
+    "kind": "Upload",
+    "source": "Upload: advanced_topics",
+    "total_specs": 23
+  }
+]

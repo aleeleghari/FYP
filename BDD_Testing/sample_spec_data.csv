@@ -1,0 +1,28 @@
+scenario,tags,step
+User Registration,"smoke,registration","Sign up with email ""test@example.com"" and password ""Passw0rd!123"""
+User Registration,,Click the register button
+User Registration,,Verify registration is successful
+User Registration,,Verify registration is successful
+User Login,"smoke,login","Log in with username ""admin"" and password ""admin123"""
+User Login,,Click login and then verify the dashboard appears and check the header
+User Login,,Wait for the page to load for 999 seconds
+User Login,,Navigate to https://internal.example.com/dashboard
+Password Reset,,"If the user forgot the password, send a reset email"
+Password Reset,,Should not fail when the email is invalid
+Password Reset,,Do it
+Checkout Flow,"smoke,smoke",Combine <a> <b> <c> <d> <e> <f> into the final total
+Checkout Flow,,This algorithm uses a sophisticated and intricate multi-step calculation process
+Checkout Flow,,Loop through each item and repeat until the cart is empty
+Checkout Flow,,Not helpful
+Checkout Flow,,This approach is deprecated and no longer maintained
+Checkout Flow,,Notify billing@example.com when payment fails
+Checkout Flow,,Vérifier le paiement du client avec la carte bancaire
+Checkout Flow,,Select the appropriate option from various choices
+Checkout Flow,,Fetch the order record from the database
+Checkout Flow,,The payment usually completes within a few seconds
+Checkout Flow,,Extra  spaces  in  this  step
+Checkout Flow,,Log in with some credentials
+Checkout Flow,,Click submit
+Clean Baseline,,Confirm the order total equals the sum of all item prices
+Clean Baseline,,Enter the quantity <quantity> for item <sku>
+Clean Baseline,,Assert the response status code is 200

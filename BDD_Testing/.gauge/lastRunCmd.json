@@ -1,0 +1,7 @@
+[
+	"C:\\Gauge\\gauge.exe",
+	"run",
+	"specs/calculator.spec",
+	"specs/calculator_subtract.spec",
+	"specs/vowels.spec"
+]

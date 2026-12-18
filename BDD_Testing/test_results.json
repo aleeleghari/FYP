@@ -1,0 +1,1962 @@
+{
+  "timestamp": "2026-11-18T01:57:18.881381",
+  "statistics": {
+    "total": 22,
+    "passed": 7,
+    "failed": 15,
+    "error": 0,
+    "pass_rate": 31.82,
+    "execution_time": "0s"
+  },
+  "tests": [
+    {
+      "name": "LibraryCatalog.spec",
+      "status": "FAILED",
+      "message": "1 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "# Library Catalog Browsing\n===========================\n\n## Search the catalog by title\n* Provide the search term <term>\n* Results list contains <term>\n\n| term            |\n|-----------------|\n| Ocean Currents  |\n| Garden Design   |\n| Desert Botany   |\n\n## Filter results by category\n* Choose the category <category>\n* Every result has category <category>\n\n| category   |\n|-----------|\n| Fiction   |\n| Reference |\n| Biography |\n\n## Reserve a book for pickup\n* Provide the branch name <branch>\n* Provide the pickup day <day>\n* Reservation status is Pending\n\n| branch          | day       |\n|-----------------|-----------|\n| Riverside Branch |    |\n| Hilltop Branch   | Wednesday |\n\n## Return a borrowed book\n* Provide the drop-off branch <branch>\n* Transaction status is Complete\n\n## Renew a borrowed book\n* Provide the renewal branch <branch>\n* Renewal status is Extended",
+      "smellDetails": [
+        {
+          "type": "Empty Table Cell",
+          "severity": "Medium",
+          "line": 31,
+          "reason": "Empty value in table column \"day\". Fill in the missing value or remove the column.",
+          "detail": "| Riverside Branch |    |",
+          "value": "| Riverside Branch |    |"
+        }
+      ],
+      "contentHash": "e42b4253a67b054f",
+      "fileMtime": 1785080795423011840,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\LibraryCatalog.spec"
+    },
+    {
+      "name": "PlaceOrder.spec",
+      "status": "FAILED",
+      "message": "5 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "Place an Order\r\n==============\r\n\r\n* Go to active admin store\r\n\r\nBuy a book\r\n----------\r\ntags: customer\r\n\r\n* Log in with customer name \"ScroogeMcduck\" and \"password\"\r\n* Place order for \"Beginning Ruby: From Novice to Professional\". The cart should now contain \"1\" items\r\n* Log out\r\n\r\nCart retains items until order is placed\r\n----------------------------------------\r\ntags: customer\r\n\r\n* Log in with customer name \"ScroogeMcduck\" and \"password\"\r\n* Add \"Beginning Ruby: From Novice to Professional\" and the cart will now contain \"1\" item(s)\r\n* Log out\r\n\r\n* Log in with customer name \"ScroogeMcduck\" and \"password\"\r\n* Add \"The Well-Grounded Rubyist\" and the cart will now contain \"2\" item(s)\r\n* Log out",
+      "smellDetails": [
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 11,
+          "reason": "Split this step so each action is its own step.\nBefore: * Place order for \"Beginning Ruby: From Novice to Professional\". The cart should now contain \"1\" items\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Place order for \"Beginning Ruby: From Novice to Professional\". The cart should now contain \"1\" items",
+          "value": "and"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 19,
+          "reason": "Split this step so each action is its own step.\nBefore: * Add \"Beginning Ruby: From Novice to Professional\" and the cart will now contain \"1\" item(s)\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Add \"Beginning Ruby: From Novice to Professional\" and the cart will now contain \"1\" item(s)",
+          "value": "and"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 23,
+          "reason": "Split this step so each action is its own step.\nBefore: * Add \"The Well-Grounded Rubyist\" and the cart will now contain \"2\" item(s)\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Add \"The Well-Grounded Rubyist\" and the cart will now contain \"2\" item(s)",
+          "value": "and"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 22,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Log in with customer name \"ScroogeMcduck\" and \"password\"",
+          "value": "Repeats the step first seen on line 18"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 24,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Log out",
+          "value": "Repeats the step first seen on line 20"
+        }
+      ],
+      "contentHash": "d7022eef8c7e4df5",
+      "fileMtime": 1784474000000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\PlaceOrder.spec"
+    },
+    {
+      "name": "decentralization.spec",
+      "status": "FAILED",
+      "message": "30 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "Decentralized Document Signing\r\n==============================\r\n\r\n* Ensure the signing subsystem is reachable from the orchestration cluster\r\n\r\nKey Provisioning Across HSM Fleet\r\n--------------------------------\r\ntags: security,provisioning\r\n\r\n* Call the HSM fleet manager at \"https://hsm-mgr.example.local/api/v1\" and check that the cluster health endpoint returns 200 OK\r\n* Verify the key fingerprint \"SHA256:ABCD1234EF...\" appears in the ledger and that the verification endpoint returns the same fingerprint, then schedule an immediate re-sign of any documents currently in 'pending-sign' state older than 72 hours.\r\n* If provisioning fails with HTTP 503 or HSM error code 0x2F, escalate to operator oncall via https://ops.example.local/alerts and attach /var/log/hsm/last-provision.log\r\n\r\nBatch Notarization (throughput)\r\n-------------------------------\r\ntags: batch,performance\r\n\r\n* For a given batch <batch> submit each row to /api/v2/notarize using API key \"AK_TEST_12345\" and expect an asynchronous signed token returned in the webhook payload\r\n| DocumentID | Owner               | DocType   |\r\n|------------|---------------------|-----------|\r\n| doc-1001   | alice@example.com   | contract  |\r\n| doc-1002   | bob@corp.com        | invoice   |\r\n| doc-1003   | carol@org.net       | nda       |\r\n\r\n* The notarization pipeline should process 1000 documents/minute under test load; any queue latency above 2.5s per item must spawn a scaling action.\r\n\r\nFailure Recovery & Consensus Drift\r\n---------------------------------\r\ntags: resilience,consensus\r\n\r\n* Simulate a network partition that isolates 3/7 validator nodes for 15 minutes and then rejoin them; verify ledger divergence is detected and the auto-reconciliation job replays missing entries to the lagging nodes\r\n* Run the ledger-compare utility and assert the following: ledger_hash_local == ledger_hash_remote (this must be true for all nodes) \u2014 if mismatch, create a recovery job and mark affected documents as 'reconcile-required'\r\n* Export the last 24h of signing operations to /tmp/export/sign_ops.csv and ensure no private keys are present in the export (scan for PEM headers and any token-like strings \"sk_live_\" or \"AKIA\")\r\n",
+      "smellDetails": [
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Split this step so each action is its own step.\nBefore: * Call the HSM fleet manager at \"https://hsm-mgr.example.local/api/v1\" and check that the cluster health endpoint returns 200 OK\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Call the HSM fleet manager at \"https://hsm-mgr.example.local/api/v1\" and check that the cluster health endpoint returns 200 OK",
+          "value": "and"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Call the HSM fleet manager at \"https://hsm-mgr.example.local/api/v1\" and check that the cluster health endpoint returns 200 OK",
+          "value": "check"
+        },
+        {
+          "type": "Repetitive Steps",
+          "severity": "Low",
+          "line": 11,
+          "reason": "Parameterize repetitive steps using data tables or scenario outlines.",
+          "detail": "Verify the key fingerprint \"SHA256:ABCD1234EF...\" appears in the ledger and that the verification endpoint returns the same fingerprint, then schedule an immediate re-sign of any documents currently in 'pending-sign' state older than 72 hours.",
+          "value": "same"
+        },
+        {
+          "type": "Hard-to-Understand Steps",
+          "severity": "Medium",
+          "line": 11,
+          "reason": "Rewrite as a short, single-intent step; break compound clauses into separate steps.",
+          "detail": "Verify the key fingerprint \"SHA256:ABCD1234EF...\" appears in the ledger and that the verification endpoint returns the same fingerprint, then schedule an immediate re-sign of any documents currently in 'pending-sign' state older than 72 hours.",
+          "value": "34 words, many clauses"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 11,
+          "reason": "Split this step so each action is its own step.\nBefore: * Verify the key fingerprint \"SHA256:ABCD1234EF...\" appears in the ledger and that the verification endpoint returns the same fingerprint, then schedule an immediate re-sign of any documents currently in 'pending-sign' state older than 72 hours.\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Verify the key fingerprint \"SHA256:ABCD1234EF...\" appears in the ledger and that the verification endpoint returns the same fingerprint, then schedule an immediate re-sign of any documents currently in 'pending-sign' state older than 72 hours.",
+          "value": "and"
+        },
+        {
+          "type": "Hard-Coded Data (Numeric)",
+          "severity": "Low",
+          "line": 11,
+          "reason": "Parameterize numeric \"72\" via <param> / Examples, unless it is an intentional constant.",
+          "detail": "Verify the key fingerprint \"SHA256:ABCD1234EF...\" appears in the ledger and that the verification endpoint returns the same fingerprint, then schedule an immediate re-sign of any documents currently in 'pending-sign' state older than 72 hours.",
+          "value": "72"
+        },
+        {
+          "type": "Long Step Name",
+          "severity": "Low",
+          "line": 11,
+          "reason": "Break into smaller steps; move incidental detail into data tables/fixtures.",
+          "detail": "Verify the key fingerprint \"SHA256:ABCD1234EF...\" appears in the ledger and that the verification endpoint returns the same fingerprint, then schedule an immediate re-sign of any documents currently in 'pending-sign' state older than 72 hours.",
+          "value": "step length > 120 chars"
+        },
+        {
+          "type": "Conditional Steps",
+          "severity": "Medium",
+          "line": 12,
+          "reason": "Remove conditional logic from steps; create separate scenarios for different conditions.",
+          "detail": "If provisioning fails with HTTP 503 or HSM error code 0x2F, escalate to operator oncall via https://ops.example.local/alerts and attach /var/log/hsm/last-provision.log",
+          "keyword": "If"
+        },
+        {
+          "type": "Hard-to-Understand Steps",
+          "severity": "Medium",
+          "line": 12,
+          "reason": "Rewrite as a short, single-intent step; break compound clauses into separate steps.",
+          "detail": "If provisioning fails with HTTP 503 or HSM error code 0x2F, escalate to operator oncall via https://ops.example.local/alerts and attach /var/log/hsm/last-provision.log",
+          "value": "20 words, many clauses"
+        },
+        {
+          "type": "External Resource Dependency",
+          "severity": "Medium",
+          "line": 12,
+          "reason": "Abstract file paths/URLs behind fixtures or config.",
+          "detail": "If provisioning fails with HTTP 503 or HSM error code 0x2F, escalate to operator oncall via https://ops.example.local/alerts and attach /var/log/hsm/last-provision.log",
+          "resource": "https://ops.example.local/alerts"
+        },
+        {
+          "type": "Long Step Name",
+          "severity": "Low",
+          "line": 12,
+          "reason": "Break into smaller steps; move incidental detail into data tables/fixtures.",
+          "detail": "If provisioning fails with HTTP 503 or HSM error code 0x2F, escalate to operator oncall via https://ops.example.local/alerts and attach /var/log/hsm/last-provision.log",
+          "value": "step length > 120 chars"
+        },
+        {
+          "type": "Steps with External Dependencies",
+          "severity": "Medium",
+          "line": 18,
+          "reason": "Stub/mock external/third-party dependencies so the test is deterministic and self-contained.",
+          "detail": "For a given batch <batch> submit each row to /api/v2/notarize using API key \"AK_TEST_12345\" and expect an asynchronous signed token returned in the webhook payload",
+          "value": "webhook"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 18,
+          "reason": "Split this step so each action is its own step.\nBefore: * For a given batch <batch> submit each row to /api/v2/notarize using API key \"AK_TEST_12345\" and expect an asynchronous signed token returned in the webhook payload\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "For a given batch <batch> submit each row to /api/v2/notarize using API key \"AK_TEST_12345\" and expect an asynchronous signed token returned in the webhook payload",
+          "value": "and"
+        },
+        {
+          "type": "External Resource Dependency",
+          "severity": "Medium",
+          "line": 18,
+          "reason": "Abstract file paths/URLs behind fixtures or config.",
+          "detail": "For a given batch <batch> submit each row to /api/v2/notarize using API key \"AK_TEST_12345\" and expect an asynchronous signed token returned in the webhook payload",
+          "resource": "/api/v2/notarize"
+        },
+        {
+          "type": "Long Step Name",
+          "severity": "Low",
+          "line": 18,
+          "reason": "Break into smaller steps; move incidental detail into data tables/fixtures.",
+          "detail": "For a given batch <batch> submit each row to /api/v2/notarize using API key \"AK_TEST_12345\" and expect an asynchronous signed token returned in the webhook payload",
+          "value": "step length > 120 chars"
+        },
+        {
+          "type": "Hard-Coded Data (Numeric)",
+          "severity": "Low",
+          "line": 25,
+          "reason": "Parameterize numeric \"1000\" via <param> / Examples, unless it is an intentional constant.",
+          "detail": "The notarization pipeline should process 1000 documents/minute under test load; any queue latency above 2.5s per item must spawn a scaling action.",
+          "value": "1000"
+        },
+        {
+          "type": "Long Step Name",
+          "severity": "Low",
+          "line": 25,
+          "reason": "Break into smaller steps; move incidental detail into data tables/fixtures.",
+          "detail": "The notarization pipeline should process 1000 documents/minute under test load; any queue latency above 2.5s per item must spawn a scaling action.",
+          "value": "step length > 120 chars"
+        },
+        {
+          "type": "Hard-to-Understand Steps",
+          "severity": "Medium",
+          "line": 31,
+          "reason": "Rewrite as a short, single-intent step; break compound clauses into separate steps.",
+          "detail": "Simulate a network partition that isolates 3/7 validator nodes for 15 minutes and then rejoin them; verify ledger divergence is detected and the auto-reconciliation job replays missing entries to the lagging nodes",
+          "value": "32 words, many clauses"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 31,
+          "reason": "Split this step so each action is its own step.\nBefore: * Simulate a network partition that isolates 3/7 validator nodes for 15 minutes and then rejoin them; verify ledger divergence is detected and the auto-reconciliation job replays missing entries to the lagging nodes\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Simulate a network partition that isolates 3/7 validator nodes for 15 minutes and then rejoin them; verify ledger divergence is detected and the auto-reconciliation job replays missing entries to the lagging nodes",
+          "value": "and"
+        },
+        {
+          "type": "Hard-Coded Data (Numeric)",
+          "severity": "Low",
+          "line": 31,
+          "reason": "Parameterize numeric \"15\" via <param> / Examples, unless it is an intentional constant.",
+          "detail": "Simulate a network partition that isolates 3/7 validator nodes for 15 minutes and then rejoin them; verify ledger divergence is detected and the auto-reconciliation job replays missing entries to the lagging nodes",
+          "value": "15"
+        },
+        {
+          "type": "Long Step Name",
+          "severity": "Low",
+          "line": 31,
+          "reason": "Break into smaller steps; move incidental detail into data tables/fixtures.",
+          "detail": "Simulate a network partition that isolates 3/7 validator nodes for 15 minutes and then rejoin them; verify ledger divergence is detected and the auto-reconciliation job replays missing entries to the lagging nodes",
+          "value": "step length > 120 chars"
+        },
+        {
+          "type": "Conditional Steps",
+          "severity": "Medium",
+          "line": 32,
+          "reason": "Remove conditional logic from steps; create separate scenarios for different conditions.",
+          "detail": "Run the ledger-compare utility and assert the following: ledger_hash_local == ledger_hash_remote (this must be true for all nodes) \u2014 if mismatch, create a recovery job and mark affected documents as 'reconcile-required'",
+          "keyword": "if"
+        },
+        {
+          "type": "Hard-to-Understand Steps",
+          "severity": "Medium",
+          "line": 32,
+          "reason": "Rewrite as a short, single-intent step; break compound clauses into separate steps.",
+          "detail": "Run the ledger-compare utility and assert the following: ledger_hash_local == ledger_hash_remote (this must be true for all nodes) \u2014 if mismatch, create a recovery job and mark affected documents as 'reconcile-required'",
+          "value": "31 words, many clauses"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 32,
+          "reason": "Split this step so each action is its own step.\nBefore: * Run the ledger-compare utility and assert the following: ledger_hash_local == ledger_hash_remote (this must be true for all nodes) \u2014 if mismatch, create a recovery job and mark affected documents as 'reconcile-required'\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Run the ledger-compare utility and assert the following: ledger_hash_local == ledger_hash_remote (this must be true for all nodes) \u2014 if mismatch, create a recovery job and mark affected documents as 'reconcile-required'",
+          "value": "and"
+        },
+        {
+          "type": "Long Step Name",
+          "severity": "Low",
+          "line": 32,
+          "reason": "Break into smaller steps; move incidental detail into data tables/fixtures.",
+          "detail": "Run the ledger-compare utility and assert the following: ledger_hash_local == ledger_hash_remote (this must be true for all nodes) \u2014 if mismatch, create a recovery job and mark affected documents as 'reconcile-required'",
+          "value": "step length > 120 chars"
+        },
+        {
+          "type": "Hard-to-Understand Steps",
+          "severity": "Medium",
+          "line": 33,
+          "reason": "Rewrite as a short, single-intent step; break compound clauses into separate steps.",
+          "detail": "Export the last 24h of signing operations to /tmp/export/sign_ops.csv and ensure no private keys are present in the export (scan for PEM headers and any token-like strings \"sk_live_\" or \"AKIA\")",
+          "value": "30 words, many clauses"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 33,
+          "reason": "Split this step so each action is its own step.\nBefore: * Export the last 24h of signing operations to /tmp/export/sign_ops.csv and ensure no private keys are present in the export (scan for PEM headers and any token-like strings \"sk_live_\" or \"AKIA\")\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Export the last 24h of signing operations to /tmp/export/sign_ops.csv and ensure no private keys are present in the export (scan for PEM headers and any token-like strings \"sk_live_\" or \"AKIA\")",
+          "value": "and"
+        },
+        {
+          "type": "External Resource Dependency",
+          "severity": "Medium",
+          "line": 33,
+          "reason": "Abstract file paths/URLs behind fixtures or config.",
+          "detail": "Export the last 24h of signing operations to /tmp/export/sign_ops.csv and ensure no private keys are present in the export (scan for PEM headers and any token-like strings \"sk_live_\" or \"AKIA\")",
+          "resource": "/tmp/export/sign_ops.csv"
+        },
+        {
+          "type": "Long Step Name",
+          "severity": "Low",
+          "line": 33,
+          "reason": "Break into smaller steps; move incidental detail into data tables/fixtures.",
+          "detail": "Export the last 24h of signing operations to /tmp/export/sign_ops.csv and ensure no private keys are present in the export (scan for PEM headers and any token-like strings \"sk_live_\" or \"AKIA\")",
+          "value": "step length > 120 chars"
+        },
+        {
+          "type": "Missing Parameter",
+          "severity": "High",
+          "line": 18,
+          "reason": "Step parameters <batch> are not present as columns in the following data table. Add matching columns to the data table, or remove the unused parameter.",
+          "detail": "For a given batch <batch> submit each row to /api/v2/notarize using API key \"AK_TEST_12345\" and expect an asynchronous signed token returned in the webhook payload",
+          "value": "* For a given batch <batch> submit each row to /api/v2/notarize using API key \"AK_TEST_12345\" and expect an asynchronous signed token returned in the webhook payload"
+        }
+      ],
+      "contentHash": "1712c7e5509d62b3",
+      "fileMtime": 1784474000000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\decentralization.spec"
+    },
+    {
+      "name": "example.spec",
+      "status": "FAILED",
+      "message": "4 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "# Specification Examples\r\n\r\n## Summing up\r\n* Summ of \"100\" and \"500\" is \"700\"\r\n\r\n\r\n\r\n## If String contains\r\n* If \"This is a book\" contains \"book\"\r\n \r\n\r\n \r\n\r\n## Test comparison of multiple values\r\n* Test multiple values\r\n\r\n   |num1|num2|\r\n   |----|----|\r\n   |2   |2   |\r\n   |3   |3   |\r\n   |4   |4   |\r\n   |6   |6   |\r\n\r\n## Sample Products\r\n* Sample products to test table\r\n\r\n   |Product |Description             |\r\n   |--------|------------------------|\r\n   |Gauge   |Test automation         |\r\n   |Mingle  |Agile project management|\r\n   |Selenium|A Testing tool          |\r\n   |Python  |Programing Language     |\r\n\r\n## Test divide\r\n* test if \"1\" divide by \"1\" works\r\n \r\n\r\n \r\n## Open a Browser\r\n* Open \"file:///Users/junaidakram/Documents/Gauge_Test_Smells/TestGauge/reports/html-report/specs/example2.html\" this in browser\r\n\r\n## Read Write in a File\r\n\r\n* Write \"This is my book\" in this file \"extra.txt\"\r\n\r\n* Check if this file \"extra.txt\" contains \"my\" \r\n\r\n",
+      "smellDetails": [
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 15,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Test multiple values",
+          "value": "Vague action words"
+        },
+        {
+          "type": "Steps with Ambiguous Keywords",
+          "severity": "Low",
+          "line": 15,
+          "reason": "Replace ambiguous terms with specific, measurable criteria.",
+          "detail": "Test multiple values",
+          "word": "Additional ambiguous language"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 15,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Test multiple values",
+          "value": "Test"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 35,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "test if \"1\" divide by \"1\" works",
+          "value": "test"
+        }
+      ],
+      "contentHash": "ea0c3f1ed38ad5e5",
+      "fileMtime": 1784474000000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\example.spec"
+    },
+    {
+      "name": "ideal.spec",
+      "status": "FAILED",
+      "message": "2 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "# Checkout Flow\r\n===============\r\n\r\nHappy-path checkout using proper Gauge step markers.\r\n\r\n## Checkout \u2014 Happy Path\r\ntags: checkout, smoke\r\n\r\nAuthenticates and completes a normal purchase successfully.\r\n\r\n* Open store page\r\n* Login with username <username> and password <password>\r\n* Add product to cart\r\n* Proceed to checkout\r\n* Submit order\r\n* Verify order confirmation is displayed\r\n",
+      "smellDetails": [
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 11,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Open store page",
+          "value": "Vague action words"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 15,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Submit order",
+          "value": "Near-copy of: \"Submit the order\" in qa_large.spec (and 1 other file(s))"
+        }
+      ],
+      "contentHash": "01830be2c4e9cdac",
+      "fileMtime": 1784474000000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\ideal.spec"
+    },
+    {
+      "name": "qa_large.spec",
+      "status": "FAILED",
+      "message": "17 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "# Large Spec Stress Test\r\n========================\r\n\r\nGenerated for QA performance and volume testing of the smell detector.\r\n\r\n## Batch scenario 1\r\ntags: qa, large\r\n\r\n* Open the store homepage for batch 1\r\n* Log in with username <username> and password <password>\r\n* Add product <product> to the cart\r\n* Verify cart contains <product>\r\n* Proceed to checkout\r\n* Submit the order\r\n* Verify order confirmation is displayed\r\n* Log out the customer\r\n\r\n## Batch scenario 2\r\ntags: qa, large\r\n\r\n* Open the store homepage for batch 2\r\n* Log in with username <username> and password <password>\r\n* Add product <product> to the cart\r\n* Verify cart contains <product>\r\n* Proceed to checkout\r\n* Submit the order\r\n* Verify order confirmation is displayed\r\n* Log out the customer\r\n\r\n## Batch scenario 3\r\ntags: qa, large\r\n\r\n* Open the store homepage for batch 3\r\n* Log in with username <username> and password <password>\r\n* Add product <product> to the cart\r\n* Verify cart contains <product>\r\n* Proceed to checkout\r\n* Submit the order\r\n* Verify order confirmation is displayed\r\n* Log out the customer\r\n\r\n## Batch scenario 4\r\ntags: qa, large\r\n\r\n* Open the store homepage for batch 4\r\n* Log in with username <username> and password <password>\r\n* Add product <product> to the cart\r\n* Verify cart contains <product>\r\n* Proceed to checkout\r\n* Submit the order\r\n* Verify order confirmation is displayed\r\n* Log out the customer\r\n\r\n## Batch scenario 5\r\ntags: qa, large\r\n\r\n* Open the store homepage for batch 5\r\n* Log in with username <username> and password <password>\r\n* Add product <product> to the cart\r\n* Verify cart contains <product>\r\n* Proceed to checkout\r\n* Submit the order\r\n* Verify order confirmation is displayed\r\n* Log out the customer\r\n\r\n## Batch scenario 6\r\ntags: qa, large\r\n\r\n* Open the store homepage for batch 6\r\n* Log in with username <username> and password <password>\r\n* Add product <product> to the cart\r\n* Verify cart contains <product>\r\n* Proceed to checkout\r\n* Submit the order\r\n* Verify order confirmation is displayed\r\n* Log out the customer\r\n\r\n## Batch scenario 7\r\ntags: qa, large\r\n\r\n* Open the store homepage for batch 7\r\n* Log in with username <username> and password <password>\r\n* Add product <product> to the cart\r\n* Verify cart contains <product>\r\n* Proceed to checkout\r\n* Submit the order\r\n* Verify order confirmation is displayed\r\n* Log out the customer\r\n\r\n## Batch scenario 8\r\ntags: qa, large\r\n\r\n* Open the store homepage for batch 8\r\n* Log in with username <username> and password <password>\r\n* Add product <product> to the cart\r\n* Verify cart contains <product>\r\n* Proceed to checkout\r\n* Submit the order\r\n* Verify order confirmation is displayed\r\n* Log out the customer\r\n\r\n## Batch scenario 9\r\ntags: qa, large\r\n\r\n* Open the store homepage for batch 9\r\n* Log in with username <username> and password <password>\r\n* Add product <product> to the cart\r\n* Verify cart contains <product>\r\n* Proceed to checkout\r\n* Submit the order\r\n* Verify order confirmation is displayed\r\n* Log out the customer\r\n\r\n## Batch scenario 10\r\ntags: qa, large\r\n\r\n* Open the store homepage for batch 10\r\n* Log in with username <username> and password <password>\r\n* Add product <product> to the cart\r\n* Verify cart contains <product>\r\n* Proceed to checkout\r\n* Submit the order\r\n* Verify order confirmation is displayed\r\n* Log out the customer\r\n\r\n## Intentionally smelly section\r\ntags: qa, large, smells\r\n\r\n* Maybe open \"https://bulk.example.com/api\" and then typically upload /tmp/bulk/orders.csv depending on load\r\n* Check that approximately some jobs finished etc\r\n\r\n| username | password | product |\r\n|----------|----------|---------|\r\n| user1    | pass1    | Book A  |\r\n| user2    | pass2    | Book B  |\r\n",
+      "smellDetails": [
+        {
+          "type": "Conditional Steps",
+          "severity": "Medium",
+          "line": 129,
+          "reason": "Remove conditional logic from steps; create separate scenarios for different conditions.",
+          "detail": "Maybe open \"https://bulk.example.com/api\" and then typically upload /tmp/bulk/orders.csv depending on load",
+          "keyword": "depending on"
+        },
+        {
+          "type": "Untestable Steps",
+          "severity": "Medium",
+          "line": 129,
+          "reason": "Replace probabilistic language with deterministic, verifiable conditions.",
+          "detail": "Maybe open \"https://bulk.example.com/api\" and then typically upload /tmp/bulk/orders.csv depending on load",
+          "value": "typically"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 129,
+          "reason": "Split this step so each action is its own step.\nBefore: * Maybe open \"https://bulk.example.com/api\" and then typically upload /tmp/bulk/orders.csv depending on load\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Maybe open \"https://bulk.example.com/api\" and then typically upload /tmp/bulk/orders.csv depending on load",
+          "value": "and"
+        },
+        {
+          "type": "Ambiguous Step",
+          "severity": "Medium",
+          "line": 129,
+          "reason": "Replace vague terms with a concrete, testable value.",
+          "detail": "Maybe open \"https://bulk.example.com/api\" and then typically upload /tmp/bulk/orders.csv depending on load",
+          "word": "Maybe"
+        },
+        {
+          "type": "External Resource Dependency",
+          "severity": "Medium",
+          "line": 129,
+          "reason": "Abstract file paths/URLs behind fixtures or config.",
+          "detail": "Maybe open \"https://bulk.example.com/api\" and then typically upload /tmp/bulk/orders.csv depending on load",
+          "resource": "/tmp/bulk/orders.csv"
+        },
+        {
+          "type": "Ambiguous Step",
+          "severity": "Medium",
+          "line": 130,
+          "reason": "Replace vague terms with a concrete, testable value.",
+          "detail": "Check that approximately some jobs finished etc",
+          "word": "some"
+        },
+        {
+          "type": "Overly Large Specification",
+          "severity": "Medium",
+          "line": 0,
+          "reason": "Split into multiple .spec files, one per feature area.",
+          "detail": "82 steps in one file",
+          "value": "82 steps in one file"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 14,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Submit the order",
+          "value": "Near-copy of: \"Submit order\" in ideal.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 26,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Submit the order",
+          "value": "Near-copy of: \"Submit order\" in ideal.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 38,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Submit the order",
+          "value": "Near-copy of: \"Submit order\" in ideal.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 50,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Submit the order",
+          "value": "Near-copy of: \"Submit order\" in ideal.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 62,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Submit the order",
+          "value": "Near-copy of: \"Submit order\" in ideal.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 74,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Submit the order",
+          "value": "Near-copy of: \"Submit order\" in ideal.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 86,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Submit the order",
+          "value": "Near-copy of: \"Submit order\" in ideal.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 98,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Submit the order",
+          "value": "Near-copy of: \"Submit order\" in ideal.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 110,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Submit the order",
+          "value": "Near-copy of: \"Submit order\" in ideal.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 122,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Submit the order",
+          "value": "Near-copy of: \"Submit order\" in ideal.spec"
+        }
+      ],
+      "contentHash": "376daa67f3a22415",
+      "fileMtime": 1784474000000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\qa_large.spec"
+    },
+    {
+      "name": "qa_malformed.spec",
+      "status": "FAILED",
+      "message": "7 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "Malformed Gauge Spec for QA\r\nthis heading has no underline and is not ATX\r\n\r\n*   \r\n* This step is fine but next is weird\r\n***** not a valid gauge step marker really but starts with stars\r\n* Open file at C:\\totally\\broken\\path\\with spaces and \"password\"\r\n* Check results\r\n\r\n| broken table\r\n| a | b\r\nno separator row\r\n\r\nrandom prose that is not a step\r\n",
+      "smellDetails": [
+        {
+          "type": "Empty Step Definitions",
+          "severity": "High",
+          "line": 4,
+          "reason": "Provide a meaningful action or assertion for this step.",
+          "detail": "Empty or nearly empty step",
+          "value": "Empty or nearly empty step"
+        },
+        {
+          "type": "External Resource Dependency",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "Abstract file paths/URLs behind fixtures or config.",
+          "detail": "Open file at C:\\totally\\broken\\path\\with spaces and \"password\"",
+          "resource": "C:\\totally\\broken\\path\\with"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 8,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Check results",
+          "value": "Check"
+        },
+        {
+          "type": "Invalid Gauge Syntax",
+          "severity": "High",
+          "line": 6,
+          "reason": "Line looks like a corrupted step marker; rewrite as a proper '* step text' line.",
+          "detail": "***** not a valid gauge step marker really but starts with stars",
+          "value": "***** not a valid gauge step marker really but starts with stars"
+        },
+        {
+          "type": "Invalid Gauge Syntax",
+          "severity": "High",
+          "line": 1,
+          "reason": "Specification has steps but no heading; add a '# Spec Title' / '## Scenario Title' heading before the steps.",
+          "detail": "Malformed Gauge Spec for QA",
+          "value": "Malformed Gauge Spec for QA"
+        },
+        {
+          "type": "Malformed Table",
+          "severity": "High",
+          "line": 11,
+          "reason": "Table is missing a Markdown separator row (e.g. |---|---|). Insert a separator row directly under the header.",
+          "detail": "| a | b",
+          "value": "| a | b"
+        },
+        {
+          "type": "Inconsistent Columns",
+          "severity": "Medium",
+          "line": 11,
+          "reason": "Row has 2 column(s) but header has 1. Make every row match the header's column count.",
+          "detail": "| a | b",
+          "value": "| a | b"
+        }
+      ],
+      "contentHash": "a57a34cc97b730f9",
+      "fileMtime": 1784474000000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\qa_malformed.spec"
+    },
+    {
+      "name": "qa_multi_smell.spec",
+      "status": "FAILED",
+      "message": "8 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "# Multi Smell Example\r\n=====================\r\n\r\nIntentionally packs several supported smells into one short spec.\r\n\r\n## Checkout with smells\r\ntags: qa, multi-smell\r\n\r\n* Open \"https://shop.example.com/checkout\" and then enter card \"4111-1111-1111-1111\" and also click pay\r\n* Check that payment worked\r\n* If provisioning fails depending on network, escalate via https://ops.example.local/alerts and attach /var/log/payments/last.log\r\n* The system should typically process approximately some orders and often redirect etc\r\n",
+      "smellDetails": [
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 9,
+          "reason": "Split this step so each action is its own step.\nBefore: * Open \"https://shop.example.com/checkout\" and then enter card \"4111-1111-1111-1111\" and also click pay\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Open \"https://shop.example.com/checkout\" and then enter card \"4111-1111-1111-1111\" and also click pay",
+          "value": "and"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 9,
+          "reason": "Abstract UI detail 'click' into behavior intent.",
+          "detail": "Open \"https://shop.example.com/checkout\" and then enter card \"4111-1111-1111-1111\" and also click pay",
+          "value": "click"
+        },
+        {
+          "type": "Conditional Steps",
+          "severity": "Medium",
+          "line": 11,
+          "reason": "Remove conditional logic from steps; create separate scenarios for different conditions.",
+          "detail": "If provisioning fails depending on network, escalate via https://ops.example.local/alerts and attach /var/log/payments/last.log",
+          "keyword": "If"
+        },
+        {
+          "type": "External Resource Dependency",
+          "severity": "Medium",
+          "line": 11,
+          "reason": "Abstract file paths/URLs behind fixtures or config.",
+          "detail": "If provisioning fails depending on network, escalate via https://ops.example.local/alerts and attach /var/log/payments/last.log",
+          "resource": "https://ops.example.local/alerts"
+        },
+        {
+          "type": "Long Step Name",
+          "severity": "Low",
+          "line": 11,
+          "reason": "Break into smaller steps; move incidental detail into data tables/fixtures.",
+          "detail": "If provisioning fails depending on network, escalate via https://ops.example.local/alerts and attach /var/log/payments/last.log",
+          "value": "step length > 120 chars"
+        },
+        {
+          "type": "Untestable Steps",
+          "severity": "Medium",
+          "line": 12,
+          "reason": "Replace probabilistic language with deterministic, verifiable conditions.",
+          "detail": "The system should typically process approximately some orders and often redirect etc",
+          "value": "typically"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 12,
+          "reason": "Split this step so each action is its own step.\nBefore: * The system should typically process approximately some orders and often redirect etc\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "The system should typically process approximately some orders and often redirect etc",
+          "value": "and"
+        },
+        {
+          "type": "Ambiguous Step",
+          "severity": "Medium",
+          "line": 12,
+          "reason": "Replace vague terms with a concrete, testable value.",
+          "detail": "The system should typically process approximately some orders and often redirect etc",
+          "word": "typically"
+        }
+      ],
+      "contentHash": "cc2759c0dc146e8f",
+      "fileMtime": 1784474000000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\qa_multi_smell.spec"
+    },
+    {
+      "name": "qa_new_smells.spec",
+      "status": "FAILED",
+      "message": "21 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "# QA New Smell Detectors\r\n========================\r\n\r\nFixtures for newly added structural and quality smells.\r\n\r\n## Duplicate title A\r\n* Open the page\r\n* Click submit\r\n* Open the page\r\n* Verify the page contains welcome\r\n\r\n## Duplicate title A\r\ntags: smoke, smoke, \r\n* Do something\r\n* \r\n\r\n## test\r\n* Enter data\r\n* Click button\r\n* Continue\r\n* Proceed\r\n* Execute with <a> <b> <c> <d> <e>\r\n* Check result is 100 and email is user@example.com\r\n\r\n## Empty one\r\n\r\n## Many checks\r\n* Verify a is shown\r\n* Verify b is shown\r\n* Verify c is shown\r\n* Verify d is shown\r\n* Verify e equals 1\r\n\r\n## Action only flow\r\n* Open the store homepage\r\n* Add product to cart\r\n* Proceed to checkout\r\n* Submit the order\r\n\r\n## Huge table\r\n* Use rows\r\n   | n |\r\n   |---|\r\n   | 1 |\r\n   | 2 |\r\n   | 3 |\r\n   | 4 |\r\n   | 5 |\r\n   | 6 |\r\n   | 7 |\r\n   | 8 |\r\n   | 9 |\r\n   | 10 |\r\n   | 11 |\r\n   | 12 |\r\n   | 13 |\r\n   | 14 |\r\n   | 15 |\r\n",
+      "smellDetails": [
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 7,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Open the page",
+          "value": "Vague action words"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 8,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click submit",
+          "value": "Click"
+        },
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 9,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Open the page",
+          "value": "Vague action words"
+        },
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 14,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Do something",
+          "value": "Vague action words"
+        },
+        {
+          "type": "Empty Step Definitions",
+          "severity": "High",
+          "line": 15,
+          "reason": "Provide a meaningful action or assertion for this step.",
+          "detail": "Empty or nearly empty step",
+          "value": "Empty or nearly empty step"
+        },
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 18,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Enter data",
+          "value": "Vague action words"
+        },
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 19,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Click button",
+          "value": "Vague action words"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 19,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click button",
+          "value": "Click"
+        },
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 20,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Continue",
+          "value": "Vague action words"
+        },
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 21,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Proceed",
+          "value": "Vague action words"
+        },
+        {
+          "type": "Hard-Coded Data (Numeric)",
+          "severity": "Low",
+          "line": 23,
+          "reason": "Parameterize numeric \"100\" via <param> / Examples, unless it is an intentional constant.",
+          "detail": "Check result is 100 and email is user@example.com",
+          "value": "100"
+        },
+        {
+          "type": "Magic Value (Email)",
+          "severity": "Medium",
+          "line": 23,
+          "reason": "Parameterize the email address via <param> and a data table.",
+          "detail": "Check result is 100 and email is user@example.com",
+          "value": "user@example.com"
+        },
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 41,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Use rows",
+          "value": "Vague action words"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 9,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Open the page",
+          "value": "Repeats the step first seen on line 7"
+        },
+        {
+          "type": "Empty Scenario",
+          "severity": "High",
+          "line": 25,
+          "reason": "Add steps describing the behavior, or remove the empty scenario.",
+          "detail": "Scenario \"Empty one\" has no steps",
+          "value": "Scenario \"Empty one\" has no steps"
+        },
+        {
+          "type": "Assertion Roulette",
+          "severity": "Medium",
+          "line": 27,
+          "reason": "Split into focused scenarios, each verifying one outcome.",
+          "detail": "Scenario \"Many checks\" has 5 assertions",
+          "value": "Scenario \"Many checks\" has 5 assertions"
+        },
+        {
+          "type": "Missing Assertion (Scenario)",
+          "severity": "High",
+          "line": 34,
+          "reason": "Add a step that verifies the expected outcome (equals/contains/should be...).",
+          "detail": "Scenario \"Action only flow\" has 4 steps but no clear verification",
+          "value": "Scenario \"Action only flow\" has 4 steps but no clear verification"
+        },
+        {
+          "type": "Duplicate Tags",
+          "severity": "Low",
+          "line": 13,
+          "reason": "Tag \"smoke\" is listed more than once. Remove the duplicate tag.",
+          "detail": "tags: smoke, smoke,",
+          "value": "tags: smoke, smoke,"
+        },
+        {
+          "type": "Empty Tags",
+          "severity": "Low",
+          "line": 13,
+          "reason": "Tags list contains an empty entry. Remove the trailing/extra comma or add a tag name.",
+          "detail": "tags: smoke, smoke,",
+          "value": "tags: smoke, smoke,"
+        },
+        {
+          "type": "Large Data Table",
+          "severity": "Low",
+          "line": 42,
+          "reason": "Data table has 15 rows (limit 14). Split the data table into smaller, focused examples.",
+          "detail": "| n |",
+          "value": "| n |"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 38,
+          "reason": "Use one wording for this step in every spec (one step implementation), or move it into a Gauge Concept (.cpt).",
+          "detail": "Submit the order",
+          "value": "Near-copy of: \"Submit order\" in ideal.spec"
+        }
+      ],
+      "contentHash": "e2b046ae1249d374",
+      "fileMtime": 1784474000000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\qa_new_smells.spec"
+    },
+    {
+      "name": "qa_single_smell.spec",
+      "status": "FAILED",
+      "message": "3 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "# Single Smell Example\r\n======================\r\n\r\nThis file intentionally contains exactly one supported smell: Ambiguous Language.\r\n\r\n## Search products\r\ntags: qa, single-smell\r\n\r\n* Open the catalog page\r\n* Maybe click the first product in the list\r\n* Verify product title is displayed\r\n",
+      "smellDetails": [
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 9,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Open the catalog page",
+          "value": "Vague action words"
+        },
+        {
+          "type": "Ambiguous Step",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Replace vague terms with a concrete, testable value.",
+          "detail": "Maybe click the first product in the list",
+          "word": "Maybe"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Abstract UI detail 'click' into behavior intent.",
+          "detail": "Maybe click the first product in the list",
+          "value": "click"
+        }
+      ],
+      "contentHash": "05807cd0743a7cd9",
+      "fileMtime": 1784474000000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\qa_single_smell.spec"
+    },
+    {
+      "name": "qa_table_broken.spec",
+      "status": "FAILED",
+      "message": "2 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "# QA Broken Markdown Table\r\n==========================\r\n\r\n## Broken table block\r\n* Use values from table\r\n| broken table\r\n| a | b\r\nno separator row\r\n",
+      "smellDetails": [
+        {
+          "type": "Malformed Table",
+          "severity": "High",
+          "line": 7,
+          "reason": "Table is missing a Markdown separator row (e.g. |---|---|). Insert a separator row directly under the header.",
+          "detail": "| a | b",
+          "value": "| a | b"
+        },
+        {
+          "type": "Inconsistent Columns",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "Row has 2 column(s) but header has 1. Make every row match the header's column count.",
+          "detail": "| a | b",
+          "value": "| a | b"
+        }
+      ],
+      "contentHash": "af34ae7c811c4d7d",
+      "fileMtime": 1784474000000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\qa_table_broken.spec"
+    },
+    {
+      "name": "qa_table_invalid.spec",
+      "status": "FAILED",
+      "message": "8 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "# QA Table Validation Fixtures\r\n==============================\r\n\r\nSpecs used by automated tests for empty cells, type mismatches, and broken tables.\r\n\r\n## Numeric sum with bad text value\r\n* Sum of <a> and <b> is <c>\r\n   | a  | b   | c   |\r\n   |----|-----|-----|\r\n   | we | 500 | 700 |\r\n\r\n## Empty cells\r\n* Sum of <a> and <b> is <c>\r\n   | a | b | c |\r\n   |---|---|---|\r\n   |   |   |   |\r\n\r\n## Wrong column count\r\n* Sum of <a> and <b> is <c>\r\n   | a | b | c |\r\n   |---|---|---|\r\n   | w | e |\r\n",
+      "smellDetails": [
+        {
+          "type": "Inconsistent Data Type",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Expected a numeric value in column \"a\" but found \"we\". Make the column consistently numeric or consistently text.",
+          "detail": "we",
+          "value": "we"
+        },
+        {
+          "type": "Empty Table Cell",
+          "severity": "Medium",
+          "line": 16,
+          "reason": "Empty value in table column \"a\". Fill in the missing value or remove the column.",
+          "detail": "|   |   |   |",
+          "value": "|   |   |   |"
+        },
+        {
+          "type": "Empty Table Cell",
+          "severity": "Medium",
+          "line": 16,
+          "reason": "Empty value in table column \"b\". Fill in the missing value or remove the column.",
+          "detail": "|   |   |   |",
+          "value": "|   |   |   |"
+        },
+        {
+          "type": "Empty Table Cell",
+          "severity": "Medium",
+          "line": 16,
+          "reason": "Empty value in table column \"c\". Fill in the missing value or remove the column.",
+          "detail": "|   |   |   |",
+          "value": "|   |   |   |"
+        },
+        {
+          "type": "Empty Table Cell",
+          "severity": "Medium",
+          "line": 16,
+          "reason": "Table data row is entirely empty. Remove the blank row.",
+          "detail": "|   |   |   |",
+          "value": "|   |   |   |"
+        },
+        {
+          "type": "Inconsistent Columns",
+          "severity": "Medium",
+          "line": 22,
+          "reason": "Row has 2 column(s) but header has 3. Make every row match the header's column count.",
+          "detail": "| w | e |",
+          "value": "| w | e |"
+        },
+        {
+          "type": "Inconsistent Data Type",
+          "severity": "Medium",
+          "line": 22,
+          "reason": "Expected a numeric value in column \"a\" but found \"w\". Make the column consistently numeric or consistently text.",
+          "detail": "w",
+          "value": "w"
+        },
+        {
+          "type": "Inconsistent Data Type",
+          "severity": "Medium",
+          "line": 22,
+          "reason": "Expected a numeric value in column \"b\" but found \"e\". Make the column consistently numeric or consistently text.",
+          "detail": "e",
+          "value": "e"
+        }
+      ],
+      "contentHash": "cfdc7b1c45e604fc",
+      "fileMtime": 1784474000000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\qa_table_invalid.spec"
+    },
+    {
+      "name": "sample_spec_data.csv",
+      "status": "FAILED",
+      "message": "36 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "scenario,tags,step\nUser Registration,\"smoke,registration\",\"Sign up with email \"\"test@example.com\"\" and password \"\"Passw0rd!123\"\"\"\nUser Registration,,Click the register button\nUser Registration,,Verify registration is successful\nUser Registration,,Verify registration is successful\nUser Login,\"smoke,login\",\"Log in with username \"\"admin\"\" and password \"\"admin123\"\"\"\nUser Login,,Click login and then verify the dashboard appears and check the header\nUser Login,,Wait for the page to load for 999 seconds\nUser Login,,Navigate to https://internal.example.com/dashboard\nPassword Reset,,\"If the user forgot the password, send a reset email\"\nPassword Reset,,Should not fail when the email is invalid\nPassword Reset,,Do it\nCheckout Flow,\"smoke,smoke\",Combine <a> <b> <c> <d> <e> <f> into the final total\nCheckout Flow,,This algorithm uses a sophisticated and intricate multi-step calculation process\nCheckout Flow,,Loop through each item and repeat until the cart is empty\nCheckout Flow,,Not helpful\nCheckout Flow,,This approach is deprecated and no longer maintained\nCheckout Flow,,Notify billing@example.com when payment fails\nCheckout Flow,,V\u00e9rifier le paiement du client avec la carte bancaire\nCheckout Flow,,Select the appropriate option from various choices\nCheckout Flow,,Fetch the order record from the database\nCheckout Flow,,The payment usually completes within a few seconds\nCheckout Flow,,Extra  spaces  in  this  step\nCheckout Flow,,Log in with some credentials\nCheckout Flow,,Click submit\nClean Baseline,,Confirm the order total equals the sum of all item prices\nClean Baseline,,Enter the quantity <quantity> for item <sku>\nClean Baseline,,Assert the response status code is 200\n",
+      "smellDetails": [
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 3,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Click the register button",
+          "value": "Vague action words"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 3,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click the register button",
+          "value": "Click"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "Split this step so each action is its own step.\nBefore: * Click login and then verify the dashboard appears and check the header\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Click login and then verify the dashboard appears and check the header",
+          "value": "and"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click login and then verify the dashboard appears and check the header",
+          "value": "Click"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Click login and then verify the dashboard appears and check the header",
+          "value": "check"
+        },
+        {
+          "type": "Insufficient Waits",
+          "severity": "Low",
+          "line": 8,
+          "reason": "Replace the fixed delay with a wait for a condition (an element, a message or a state), handled in the step implementation.",
+          "detail": "Wait for the page to load for 999 seconds",
+          "value": "Wait for the page to load for 999 seconds"
+        },
+        {
+          "type": "Hard-Coded Data (Numeric)",
+          "severity": "Low",
+          "line": 8,
+          "reason": "Parameterize numeric \"999\" via <param> / Examples, unless it is an intentional constant.",
+          "detail": "Wait for the page to load for 999 seconds",
+          "value": "999"
+        },
+        {
+          "type": "External Resource Dependency",
+          "severity": "Medium",
+          "line": 9,
+          "reason": "Abstract file paths/URLs behind fixtures or config.",
+          "detail": "Navigate to https://internal.example.com/dashboard",
+          "resource": "https://internal.example.com/dashboard"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 9,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Navigate to https://internal.example.com/dashboard",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Conditional Steps",
+          "severity": "Medium",
+          "line": 10,
+          "reason": "Remove conditional logic from steps; create separate scenarios for different conditions.",
+          "detail": "If the user forgot the password, send a reset email",
+          "keyword": "If"
+        },
+        {
+          "type": "Steps with Side Effects",
+          "severity": "High",
+          "line": 10,
+          "reason": "Isolate side effects (use test data/teardown) so this step doesn't affect other scenarios.",
+          "detail": "If the user forgot the password, send a reset email",
+          "value": "mutates shared/persistent state"
+        },
+        {
+          "type": "Incorrect Assertions",
+          "severity": "High",
+          "line": 11,
+          "reason": "Write positive assertions that verify expected behavior rather than absence of failure.",
+          "detail": "Should not fail when the email is invalid",
+          "value": "Negative assertion pattern"
+        },
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 12,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Do it",
+          "value": "Vague action words"
+        },
+        {
+          "type": "Excessive Parameters",
+          "severity": "Medium",
+          "line": 13,
+          "reason": "More than 5 parameters makes a step hard to read. Split into multiple steps.",
+          "detail": "Combine <a> <b> <c> <d> <e> <f> into the final total",
+          "value": "6 parameters"
+        },
+        {
+          "type": "Steps with Overly Complex Logic",
+          "severity": "Medium",
+          "line": 14,
+          "reason": "Simplify complex logic or move it to helper methods.",
+          "detail": "This algorithm uses a sophisticated and intricate multi-step calculation process",
+          "value": "algorithm"
+        },
+        {
+          "type": "Steps with Complex Loops",
+          "severity": "Medium",
+          "line": 15,
+          "reason": "Extract complex looping logic into separate helper methods or data-driven scenarios.",
+          "detail": "Loop through each item and repeat until the cart is empty",
+          "value": "Loop"
+        },
+        {
+          "type": "Repetitive Steps",
+          "severity": "Low",
+          "line": 15,
+          "reason": "Parameterize repetitive steps using data tables or scenario outlines.",
+          "detail": "Loop through each item and repeat until the cart is empty",
+          "value": "repeat"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 15,
+          "reason": "Split this step so each action is its own step.\nBefore: * Loop through each item and repeat until the cart is empty\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Loop through each item and repeat until the cart is empty",
+          "value": "and"
+        },
+        {
+          "type": "Misleading Step Definitions",
+          "severity": "Medium",
+          "line": 16,
+          "reason": "Rewrite step to state what should happen positively and clearly.",
+          "detail": "Not helpful",
+          "value": "Contains negation or confusing language"
+        },
+        {
+          "type": "Deprecated Steps",
+          "severity": "Low",
+          "line": 17,
+          "reason": "Update or remove references to deprecated functionality.",
+          "detail": "This approach is deprecated and no longer maintained",
+          "value": "deprecated"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 17,
+          "reason": "Split this step so each action is its own step.\nBefore: * This approach is deprecated and no longer maintained\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "This approach is deprecated and no longer maintained",
+          "value": "and"
+        },
+        {
+          "type": "Magic Value (Email)",
+          "severity": "Medium",
+          "line": 18,
+          "reason": "Parameterize the email address via <param> and a data table.",
+          "detail": "Notify billing@example.com when payment fails",
+          "value": "billing@example.com"
+        },
+        {
+          "type": "Steps with Mixed Languages",
+          "severity": "Low",
+          "line": 19,
+          "reason": "Use consistent language throughout the specification.",
+          "detail": "V\u00e9rifier le paiement du client avec la carte bancaire",
+          "value": "Non-ASCII characters detected"
+        },
+        {
+          "type": "Steps with Ambiguous Keywords",
+          "severity": "Low",
+          "line": 20,
+          "reason": "Replace ambiguous terms with specific, measurable criteria.",
+          "detail": "Select the appropriate option from various choices",
+          "word": "Additional ambiguous language"
+        },
+        {
+          "type": "Steps with External Data Sources",
+          "severity": "Medium",
+          "line": 21,
+          "reason": "Abstract external data sources behind test fixtures or mock data.",
+          "detail": "Fetch the order record from the database",
+          "value": "References external data"
+        },
+        {
+          "type": "Untestable Steps",
+          "severity": "Medium",
+          "line": 22,
+          "reason": "Replace probabilistic language with deterministic, verifiable conditions.",
+          "detail": "The payment usually completes within a few seconds",
+          "value": "usually"
+        },
+        {
+          "type": "Steps with Ambiguous Keywords",
+          "severity": "Low",
+          "line": 22,
+          "reason": "Replace ambiguous terms with specific, measurable criteria.",
+          "detail": "The payment usually completes within a few seconds",
+          "word": "Additional ambiguous language"
+        },
+        {
+          "type": "Steps with Formatting Issues",
+          "severity": "Low",
+          "line": 23,
+          "reason": "Fix spacing and formatting to maintain consistency.",
+          "detail": "Extra  spaces  in  this  step",
+          "value": "Inconsistent spacing/formatting"
+        },
+        {
+          "type": "Ambiguous Step",
+          "severity": "Medium",
+          "line": 24,
+          "reason": "Replace vague terms with a concrete, testable value.",
+          "detail": "Log in with some credentials",
+          "word": "some"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 25,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click submit",
+          "value": "Click"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 20,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Select the appropriate option from various choices",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 24,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Log in with some credentials",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 25,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Click submit",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Duplicate Step (Within Scenario)",
+          "severity": "Medium",
+          "line": 5,
+          "reason": "Remove the repeated step or replace it with a data-table-driven step.",
+          "detail": "Verify registration is successful",
+          "value": "Repeats the step first seen on line 4"
+        },
+        {
+          "type": "Long Scenario (Step Count)",
+          "severity": "Medium",
+          "line": 13,
+          "reason": "Split into smaller, focused scenarios.",
+          "detail": "13 steps (limit 9)",
+          "value": "13 steps (limit 9)"
+        },
+        {
+          "type": "Duplicate Tags",
+          "severity": "Low",
+          "line": 13,
+          "reason": "Tag \"smoke\" is listed more than once. Remove the duplicate tag.",
+          "detail": "tags: smoke,smoke",
+          "value": "tags: smoke,smoke"
+        }
+      ],
+      "contentHash": "69146ba5f764b3d1",
+      "fileMtime": 1784566505000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\sample_spec_data.csv"
+    },
+    {
+      "name": "shopping.spec",
+      "status": "FAILED",
+      "message": "58 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "E-Commerce Shopping Platform\r\n===========================\r\n\r\nProduct Search and Filtering\r\n---------------------------\r\n\r\n* Open the homepage at \"https://shop.example.com\" and click the search textbox then enter product name \"iPhone 15\" and click the search button\r\n* Check that search results are displayed and verify that approximately 25 products are shown on the first page\r\n* Maybe click on some filters like price range or brand and perhaps sort by price or rating depending on what the user prefers\r\n\r\nShopping Cart Management\r\n-----------------------\r\n\r\n* Add product with ID \"PROD_12345\" to cart and enter quantity 3 then navigate to cart page\r\n* Verify cart total equals 299.99 and check that shipping cost is calculated correctly\r\n* Update quantity to 5 items and ensure the total price updates and confirm the cart contents are saved\r\n\r\n| ProductID | Name        | Price  | Quantity | Total   |\r\n|-----------|-------------|--------|----------|---------|\r\n| PROD_001  | Laptop      | 999.00 | 1        | 999.00  |\r\n| PROD_002  | Mouse       | 29.99  | 2        | 59.98   |\r\n| PROD_003  | Keyboard    | 79.50  | 1        | 79.50   |\r\n\r\nCheckout Process\r\n---------------\r\n\r\nGiven the user has items in cart\r\n* Assume the user has a valid payment method\r\n* Precondition: The user is logged into their account\r\n* Navigate to checkout page and fill billing address with \"123 Main St, City, State 12345\" then select payment method \"Credit Card\" and enter card number \"4111-1111-1111-1111\" with expiry \"12/25\" and CVV \"123\"\r\n* Click place order button and verify order confirmation page loads and check that order number is generated and email confirmation is sent to \"customer@email.com\"\r\n* The system should generally process the payment within 5000 milliseconds and typically redirect to success page\r\n\r\nInventory Management\r\n-------------------\r\ntags: admin\r\n\r\n* Login to admin panel at \"/admin/inventory\" using credentials \"admin\" / \"secret123\"\r\n* Click \"Add Product\" button and fill product details form then upload product image from \"C:\\uploads\\product_images\\sample.jpg\" and set stock quantity to 100 units\r\n* Verify product appears in inventory list and ensure stock levels are updated correctly\r\n* Check that low stock alerts are triggered when inventory falls below 10 items and confirm notification emails are sent\r\n\r\nOrder Processing Workflow\r\n-------------------------\r\n\r\n* Process order #ORD_789456 and update status to \"Processing\" then assign to fulfillment team and generate shipping label\r\n* Verify order status is updated in the system and check that customer receives status update email and ensure tracking information is available\r\n* Update inventory levels for ordered items and confirm stock quantities are reduced and validate that backorder logic works correctly for out-of-stock items\r\n* The fulfillment process should typically complete within 2400 seconds and often requires manual verification for orders exceeding 500.00 in value\r\n\r\nCustomer Support Integration\r\n---------------------------\r\n\r\n* Navigate to customer support portal and create new ticket with subject \"Defective Product\" then attach image file located at \"/home/user/downloads/defect_photo.png\"\r\n* Verify ticket is created with ID \"TKT_98765\" and check that auto-response is sent to customer\r\n* Maybe the support agent will respond within 24 hours or perhaps escalate to supervisor depending on the issue severity",
+      "smellDetails": [
+        {
+          "type": "Hard-to-Understand Steps",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "Rewrite as a short, single-intent step; break compound clauses into separate steps.",
+          "detail": "Open the homepage at \"https://shop.example.com\" and click the search textbox then enter product name \"iPhone 15\" and click the search button",
+          "value": "21 words, many clauses"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "Split this step so each action is its own step.\nBefore: * Open the homepage at \"https://shop.example.com\" and click the search textbox then enter product name \"iPhone 15\" and click the search button\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Open the homepage at \"https://shop.example.com\" and click the search textbox then enter product name \"iPhone 15\" and click the search button",
+          "value": "and"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 7,
+          "reason": "Abstract UI detail 'click' into behavior intent.",
+          "detail": "Open the homepage at \"https://shop.example.com\" and click the search textbox then enter product name \"iPhone 15\" and click the search button",
+          "value": "click"
+        },
+        {
+          "type": "Hard-to-Understand Steps",
+          "severity": "Medium",
+          "line": 8,
+          "reason": "Rewrite as a short, single-intent step; break compound clauses into separate steps.",
+          "detail": "Check that search results are displayed and verify that approximately 25 products are shown on the first page",
+          "value": "18 words, many clauses"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 8,
+          "reason": "Split this step so each action is its own step.\nBefore: * Check that search results are displayed and verify that approximately 25 products are shown on the first page\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Check that search results are displayed and verify that approximately 25 products are shown on the first page",
+          "value": "and"
+        },
+        {
+          "type": "Hard-Coded Data (Numeric)",
+          "severity": "Low",
+          "line": 8,
+          "reason": "Parameterize numeric \"25\" via <param> / Examples, unless it is an intentional constant.",
+          "detail": "Check that search results are displayed and verify that approximately 25 products are shown on the first page",
+          "value": "25"
+        },
+        {
+          "type": "Conditional Steps",
+          "severity": "Medium",
+          "line": 9,
+          "reason": "Remove conditional logic from steps; create separate scenarios for different conditions.",
+          "detail": "Maybe click on some filters like price range or brand and perhaps sort by price or rating depending on what the user prefers",
+          "keyword": "depending on"
+        },
+        {
+          "type": "Hard-to-Understand Steps",
+          "severity": "Medium",
+          "line": 9,
+          "reason": "Rewrite as a short, single-intent step; break compound clauses into separate steps.",
+          "detail": "Maybe click on some filters like price range or brand and perhaps sort by price or rating depending on what the user prefers",
+          "value": "23 words, many clauses"
+        },
+        {
+          "type": "Ambiguous Step",
+          "severity": "Medium",
+          "line": 9,
+          "reason": "Replace vague terms with a concrete, testable value.",
+          "detail": "Maybe click on some filters like price range or brand and perhaps sort by price or rating depending on what the user prefers",
+          "word": "Maybe"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 9,
+          "reason": "Abstract UI detail 'click' into behavior intent.",
+          "detail": "Maybe click on some filters like price range or brand and perhaps sort by price or rating depending on what the user prefers",
+          "value": "click"
+        },
+        {
+          "type": "Long Step Name",
+          "severity": "Low",
+          "line": 9,
+          "reason": "Break into smaller steps; move incidental detail into data tables/fixtures.",
+          "detail": "Maybe click on some filters like price range or brand and perhaps sort by price or rating depending on what the user prefers",
+          "value": "step length > 120 chars"
+        },
+        {
+          "type": "Steps with Missing Assertions",
+          "severity": "Medium",
+          "line": 9,
+          "reason": "Add a step after this action that verifies its result (e.g. a confirmation message, a new state or a value).",
+          "detail": "Maybe click on some filters like price range or brand and perhaps sort by price or rating depending on what the user prefers",
+          "value": "no check after this action"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 14,
+          "reason": "Split this step so each action is its own step.\nBefore: * Add product with ID \"PROD_12345\" to cart and enter quantity 3 then navigate to cart page\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Add product with ID \"PROD_12345\" to cart and enter quantity 3 then navigate to cart page",
+          "value": "and"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 15,
+          "reason": "Split this step so each action is its own step.\nBefore: * Verify cart total equals 299.99 and check that shipping cost is calculated correctly\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Verify cart total equals 299.99 and check that shipping cost is calculated correctly",
+          "value": "and"
+        },
+        {
+          "type": "Hard-Coded Data (Numeric)",
+          "severity": "Low",
+          "line": 15,
+          "reason": "Parameterize numeric \"299.99\" via <param> / Examples, unless it is an intentional constant.",
+          "detail": "Verify cart total equals 299.99 and check that shipping cost is calculated correctly",
+          "value": "299.99"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 15,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Verify cart total equals 299.99 and check that shipping cost is calculated correctly",
+          "value": "check"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 16,
+          "reason": "Split this step so each action is its own step.\nBefore: * Update quantity to 5 items and ensure the total price updates and confirm the cart contents are saved\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Update quantity to 5 items and ensure the total price updates and confirm the cart contents are saved",
+          "value": "and"
+        },
+        {
+          "type": "Redundant Preconditions",
+          "severity": "Low",
+          "line": 24,
+          "reason": "Consolidate preconditions under a single setup step; use additional '* ' lines for details.",
+          "detail": "More than one setup step (Given/Assume/Precondition)",
+          "value": "More than one setup step (Given/Assume/Precondition)"
+        },
+        {
+          "type": "Hard-to-Understand Steps",
+          "severity": "Medium",
+          "line": 30,
+          "reason": "Rewrite as a short, single-intent step; break compound clauses into separate steps.",
+          "detail": "Navigate to checkout page and fill billing address with \"123 Main St, City, State 12345\" then select payment method \"Credit Card\" and enter card number \"4111-1111-1111-1111\" with expiry \"12/25\" and CVV \"123\"",
+          "value": "32 words, many clauses"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 30,
+          "reason": "Split this step so each action is its own step.\nBefore: * Navigate to checkout page and fill billing address with \"123 Main St, City, State 12345\" then select payment method \"Credit Card\" and enter card number \"4111-1111-1111-1111\" with expiry \"12/25\" and CVV \"123\"\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Navigate to checkout page and fill billing address with \"123 Main St, City, State 12345\" then select payment method \"Credit Card\" and enter card number \"4111-1111-1111-1111\" with expiry \"12/25\" and CVV \"123\"",
+          "value": "and"
+        },
+        {
+          "type": "Long Step Name",
+          "severity": "Low",
+          "line": 30,
+          "reason": "Break into smaller steps; move incidental detail into data tables/fixtures.",
+          "detail": "Navigate to checkout page and fill billing address with \"123 Main St, City, State 12345\" then select payment method \"Credit Card\" and enter card number \"4111-1111-1111-1111\" with expiry \"12/25\" and CVV \"123\"",
+          "value": "step length > 120 chars"
+        },
+        {
+          "type": "Hard-to-Understand Steps",
+          "severity": "Medium",
+          "line": 31,
+          "reason": "Rewrite as a short, single-intent step; break compound clauses into separate steps.",
+          "detail": "Click place order button and verify order confirmation page loads and check that order number is generated and email confirmation is sent to \"customer@email.com\"",
+          "value": "24 words, many clauses"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 31,
+          "reason": "Split this step so each action is its own step.\nBefore: * Click place order button and verify order confirmation page loads and check that order number is generated and email confirmation is sent to \"customer@email.com\"\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Click place order button and verify order confirmation page loads and check that order number is generated and email confirmation is sent to \"customer@email.com\"",
+          "value": "and"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 31,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click place order button and verify order confirmation page loads and check that order number is generated and email confirmation is sent to \"customer@email.com\"",
+          "value": "Click"
+        },
+        {
+          "type": "Long Step Name",
+          "severity": "Low",
+          "line": 31,
+          "reason": "Break into smaller steps; move incidental detail into data tables/fixtures.",
+          "detail": "Click place order button and verify order confirmation page loads and check that order number is generated and email confirmation is sent to \"customer@email.com\"",
+          "value": "step length > 120 chars"
+        },
+        {
+          "type": "Untestable Steps",
+          "severity": "Medium",
+          "line": 32,
+          "reason": "Replace probabilistic language with deterministic, verifiable conditions.",
+          "detail": "The system should generally process the payment within 5000 milliseconds and typically redirect to success page",
+          "value": "typically"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 32,
+          "reason": "Split this step so each action is its own step.\nBefore: * The system should generally process the payment within 5000 milliseconds and typically redirect to success page\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "The system should generally process the payment within 5000 milliseconds and typically redirect to success page",
+          "value": "and"
+        },
+        {
+          "type": "Ambiguous Step",
+          "severity": "Medium",
+          "line": 32,
+          "reason": "Replace vague terms with a concrete, testable value.",
+          "detail": "The system should generally process the payment within 5000 milliseconds and typically redirect to success page",
+          "word": "generally"
+        },
+        {
+          "type": "Hard-Coded Data (Numeric)",
+          "severity": "Low",
+          "line": 32,
+          "reason": "Parameterize numeric \"5000\" via <param> / Examples, unless it is an intentional constant.",
+          "detail": "The system should generally process the payment within 5000 milliseconds and typically redirect to success page",
+          "value": "5000"
+        },
+        {
+          "type": "Hard-to-Understand Steps",
+          "severity": "Medium",
+          "line": 39,
+          "reason": "Rewrite as a short, single-intent step; break compound clauses into separate steps.",
+          "detail": "Click \"Add Product\" button and fill product details form then upload product image from \"C:\\uploads\\product_images\\sample.jpg\" and set stock quantity to 100 units",
+          "value": "22 words, many clauses"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 39,
+          "reason": "Split this step so each action is its own step.\nBefore: * Click \"Add Product\" button and fill product details form then upload product image from \"C:\\uploads\\product_images\\sample.jpg\" and set stock quantity to 100 units\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Click \"Add Product\" button and fill product details form then upload product image from \"C:\\uploads\\product_images\\sample.jpg\" and set stock quantity to 100 units",
+          "value": "and"
+        },
+        {
+          "type": "Hard-Coded Data (Numeric)",
+          "severity": "Low",
+          "line": 39,
+          "reason": "Parameterize numeric \"100\" via <param> / Examples, unless it is an intentional constant.",
+          "detail": "Click \"Add Product\" button and fill product details form then upload product image from \"C:\\uploads\\product_images\\sample.jpg\" and set stock quantity to 100 units",
+          "value": "100"
+        },
+        {
+          "type": "UI Element Dependency",
+          "severity": "Medium",
+          "line": 39,
+          "reason": "Abstract UI detail 'Click' into behavior intent.",
+          "detail": "Click \"Add Product\" button and fill product details form then upload product image from \"C:\\uploads\\product_images\\sample.jpg\" and set stock quantity to 100 units",
+          "value": "Click"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 40,
+          "reason": "Split this step so each action is its own step.\nBefore: * Verify product appears in inventory list and ensure stock levels are updated correctly\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Verify product appears in inventory list and ensure stock levels are updated correctly",
+          "value": "and"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 40,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Verify product appears in inventory list and ensure stock levels are updated correctly",
+          "value": "ensure"
+        },
+        {
+          "type": "Hard-to-Understand Steps",
+          "severity": "Medium",
+          "line": 41,
+          "reason": "Rewrite as a short, single-intent step; break compound clauses into separate steps.",
+          "detail": "Check that low stock alerts are triggered when inventory falls below 10 items and confirm notification emails are sent",
+          "value": "19 words, many clauses"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 41,
+          "reason": "Split this step so each action is its own step.\nBefore: * Check that low stock alerts are triggered when inventory falls below 10 items and confirm notification emails are sent\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Check that low stock alerts are triggered when inventory falls below 10 items and confirm notification emails are sent",
+          "value": "and"
+        },
+        {
+          "type": "Hard-to-Understand Steps",
+          "severity": "Medium",
+          "line": 46,
+          "reason": "Rewrite as a short, single-intent step; break compound clauses into separate steps.",
+          "detail": "Process order #ORD_789456 and update status to \"Processing\" then assign to fulfillment team and generate shipping label",
+          "value": "17 words, many clauses"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 46,
+          "reason": "Split this step so each action is its own step.\nBefore: * Process order #ORD_789456 and update status to \"Processing\" then assign to fulfillment team and generate shipping label\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Process order #ORD_789456 and update status to \"Processing\" then assign to fulfillment team and generate shipping label",
+          "value": "and"
+        },
+        {
+          "type": "Hard-Coded Data",
+          "severity": "High",
+          "line": 46,
+          "reason": "\"#ORD_789456\" is written into the step text. Pass it as a Gauge argument (\"#ORD_789456\") or a <parameter> fed from a data table, so the step can be reused.",
+          "detail": "Process order #ORD_789456 and update status to \"Processing\" then assign to fulfillment team and generate shipping label",
+          "value": "#ORD_789456"
+        },
+        {
+          "type": "Hard-to-Understand Steps",
+          "severity": "Medium",
+          "line": 47,
+          "reason": "Rewrite as a short, single-intent step; break compound clauses into separate steps.",
+          "detail": "Verify order status is updated in the system and check that customer receives status update email and ensure tracking information is available",
+          "value": "22 words, many clauses"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 47,
+          "reason": "Split this step so each action is its own step.\nBefore: * Verify order status is updated in the system and check that customer receives status update email and ensure tracking information is available\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Verify order status is updated in the system and check that customer receives status update email and ensure tracking information is available",
+          "value": "and"
+        },
+        {
+          "type": "Long Step Name",
+          "severity": "Low",
+          "line": 47,
+          "reason": "Break into smaller steps; move incidental detail into data tables/fixtures.",
+          "detail": "Verify order status is updated in the system and check that customer receives status update email and ensure tracking information is available",
+          "value": "step length > 120 chars"
+        },
+        {
+          "type": "Hard-to-Understand Steps",
+          "severity": "Medium",
+          "line": 48,
+          "reason": "Rewrite as a short, single-intent step; break compound clauses into separate steps.",
+          "detail": "Update inventory levels for ordered items and confirm stock quantities are reduced and validate that backorder logic works correctly for out-of-stock items",
+          "value": "22 words, many clauses"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 48,
+          "reason": "Split this step so each action is its own step.\nBefore: * Update inventory levels for ordered items and confirm stock quantities are reduced and validate that backorder logic works correctly for out-of-stock items\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Update inventory levels for ordered items and confirm stock quantities are reduced and validate that backorder logic works correctly for out-of-stock items",
+          "value": "and"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 48,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Update inventory levels for ordered items and confirm stock quantities are reduced and validate that backorder logic works correctly for out-of-stock items",
+          "value": "validate"
+        },
+        {
+          "type": "Long Step Name",
+          "severity": "Low",
+          "line": 48,
+          "reason": "Break into smaller steps; move incidental detail into data tables/fixtures.",
+          "detail": "Update inventory levels for ordered items and confirm stock quantities are reduced and validate that backorder logic works correctly for out-of-stock items",
+          "value": "step length > 120 chars"
+        },
+        {
+          "type": "Untestable Steps",
+          "severity": "Medium",
+          "line": 49,
+          "reason": "Replace probabilistic language with deterministic, verifiable conditions.",
+          "detail": "The fulfillment process should typically complete within 2400 seconds and often requires manual verification for orders exceeding 500.00 in value",
+          "value": "typically"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 49,
+          "reason": "Split this step so each action is its own step.\nBefore: * The fulfillment process should typically complete within 2400 seconds and often requires manual verification for orders exceeding 500.00 in value\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "The fulfillment process should typically complete within 2400 seconds and often requires manual verification for orders exceeding 500.00 in value",
+          "value": "and"
+        },
+        {
+          "type": "Ambiguous Step",
+          "severity": "Medium",
+          "line": 49,
+          "reason": "Replace vague terms with a concrete, testable value.",
+          "detail": "The fulfillment process should typically complete within 2400 seconds and often requires manual verification for orders exceeding 500.00 in value",
+          "word": "typically"
+        },
+        {
+          "type": "Hard-Coded Data (Numeric)",
+          "severity": "Low",
+          "line": 49,
+          "reason": "Parameterize numeric \"2400\" via <param> / Examples, unless it is an intentional constant.",
+          "detail": "The fulfillment process should typically complete within 2400 seconds and often requires manual verification for orders exceeding 500.00 in value",
+          "value": "2400"
+        },
+        {
+          "type": "Hard-Coded Data (Numeric)",
+          "severity": "Low",
+          "line": 49,
+          "reason": "Parameterize numeric \"500.00\" via <param> / Examples, unless it is an intentional constant.",
+          "detail": "The fulfillment process should typically complete within 2400 seconds and often requires manual verification for orders exceeding 500.00 in value",
+          "value": "500.00"
+        },
+        {
+          "type": "Long Step Name",
+          "severity": "Low",
+          "line": 49,
+          "reason": "Break into smaller steps; move incidental detail into data tables/fixtures.",
+          "detail": "The fulfillment process should typically complete within 2400 seconds and often requires manual verification for orders exceeding 500.00 in value",
+          "value": "step length > 120 chars"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 54,
+          "reason": "Split this step so each action is its own step.\nBefore: * Navigate to customer support portal and create new ticket with subject \"Defective Product\" then attach image file located at \"/home/user/downloads/defect_photo.png\"\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Navigate to customer support portal and create new ticket with subject \"Defective Product\" then attach image file located at \"/home/user/downloads/defect_photo.png\"",
+          "value": "and"
+        },
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 55,
+          "reason": "Split this step so each action is its own step.\nBefore: * Verify ticket is created with ID \"TKT_98765\" and check that auto-response is sent to customer\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Verify ticket is created with ID \"TKT_98765\" and check that auto-response is sent to customer",
+          "value": "and"
+        },
+        {
+          "type": "Conditional Steps",
+          "severity": "Medium",
+          "line": 56,
+          "reason": "Remove conditional logic from steps; create separate scenarios for different conditions.",
+          "detail": "Maybe the support agent will respond within 24 hours or perhaps escalate to supervisor depending on the issue severity",
+          "keyword": "depending on"
+        },
+        {
+          "type": "Ambiguous Step",
+          "severity": "Medium",
+          "line": 56,
+          "reason": "Replace vague terms with a concrete, testable value.",
+          "detail": "Maybe the support agent will respond within 24 hours or perhaps escalate to supervisor depending on the issue severity",
+          "word": "Maybe"
+        },
+        {
+          "type": "Hard-Coded Data (Numeric)",
+          "severity": "Low",
+          "line": 56,
+          "reason": "Parameterize numeric \"24\" via <param> / Examples, unless it is an intentional constant.",
+          "detail": "Maybe the support agent will respond within 24 hours or perhaps escalate to supervisor depending on the issue severity",
+          "value": "24"
+        }
+      ],
+      "contentHash": "ef7989cc0ee3b9ea",
+      "fileMtime": 1784474000000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\shopping.spec"
+    },
+    {
+      "name": "smell-free.spec",
+      "status": "FAILED",
+      "message": "4 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "# Clean Specification Examples\r\n==============================\r\n\r\nClean Gauge examples using parameters and well-formed data tables.\r\n\r\n## Summing up\r\n* Sum of <a> and <b> is <c>\r\n   | a   | b   | c   |\r\n   |-----|-----|-----|\r\n   | 100 | 500 | 700 |\r\n\r\n## If String contains\r\n* If \"<haystack>\" contains \"<needle>\"\r\n   | haystack       | needle |\r\n   |----------------|--------|\r\n   | This is a book | book   |\r\n\r\n## Test comparison of multiple values\r\n* Test multiple values\r\n   | num1 | num2 |\r\n   |------|------|\r\n   | 2    | 2    |\r\n   | 3    | 3    |\r\n   | 4    | 4    |\r\n   | 6    | 6    |\r\n\r\n## Sample Products\r\n* Sample products to test table\r\n   | Product  | Description              |\r\n   |----------|--------------------------|\r\n   | Gauge    | Test automation          |\r\n   | Mingle   | Agile project management |\r\n   | Selenium | A Testing tool           |\r\n   | Python   | Programming Language     |\r\n\r\n## Test divide\r\n* Test if \"<x>\" divide by \"<y>\" works\r\n   | x | y |\r\n   |---|---|\r\n   | 1 | 1 |\r\n\r\n## Open a Browser\r\n* Open \"<url>\" this in browser\r\n   | url              |\r\n   |------------------|\r\n   | <application_url> |\r\n\r\n## Read Write in a File\r\n* Write \"<text>\" in this file \"<filename>\"\r\n   | text            | filename  |\r\n   |-----------------|-----------|\r\n   | This is my book | extra.txt |\r\n\r\n* Check if this file \"<filename>\" contains \"<substring>\"\r\n   | filename  | substring |\r\n   |-----------|-----------|\r\n   | extra.txt | my        |\r\n",
+      "smellDetails": [
+        {
+          "type": "Non-descriptive Step Names",
+          "severity": "Low",
+          "line": 19,
+          "reason": "Use specific, descriptive verbs that clearly indicate the action being performed.",
+          "detail": "Test multiple values",
+          "value": "Vague action words"
+        },
+        {
+          "type": "Steps with Ambiguous Keywords",
+          "severity": "Low",
+          "line": 19,
+          "reason": "Replace ambiguous terms with specific, measurable criteria.",
+          "detail": "Test multiple values",
+          "word": "Additional ambiguous language"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 19,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Test multiple values",
+          "value": "Test"
+        },
+        {
+          "type": "Unclear Assertions",
+          "severity": "Medium",
+          "line": 37,
+          "reason": "State explicit, observable result: subject + condition + measurable value.",
+          "detail": "Test if \"<x>\" divide by \"<y>\" works",
+          "value": "Test"
+        }
+      ],
+      "contentHash": "0e132118de38bdc3",
+      "fileMtime": 1784474000000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\smell-free.spec"
+    },
+    {
+      "name": "CustomerLogout.spec",
+      "status": "PASSED",
+      "message": "No smells detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "Customer Log out\r\n================\r\n\r\n     |name|email               |password|\r\n     |----|--------------------|--------|\r\n     |John18|john18.doe@example.com|password|\r\n     |Jane18|jane18.doe@example.com|password|\r\n\r\n* Go to active admin store\r\n\r\nCustomer must be able to log out\r\n--------------------------------\r\n* Sign up as <name> with email <email> and <password>\r\n* Log out",
+      "smellDetails": [],
+      "contentHash": "f976c06028f3750e",
+      "fileMtime": 1784481989000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\CustomerLogout.spec"
+    },
+    {
+      "name": "CustomerSignup.spec",
+      "status": "PASSED",
+      "message": "No smells detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "Customer sign-up\n================\n\n* Go to active admin store\n\nCustomer Sign-up\n----------------\ntags: sign-up, customer\n\n* Sign up a new customer with name \"Jann18\" email \"jann18.doe@example.com\" and \"password\"\n* Check if the user \"Jann18\" is logged in\n* See items available for purchase.\n* Log out",
+      "smellDetails": [],
+      "contentHash": "f7a422f83aa81c7e",
+      "fileMtime": 1574974696000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\CustomerSignup.spec"
+    },
+    {
+      "name": "calculator.spec",
+      "status": "PASSED",
+      "message": "No smells detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "# Number Calculator\n\nSelf-contained arithmetic example that maps cleanly to step_impl/calculator.py.\n\nThe data table sits directly under the spec heading so Gauge resolves the step\nparameters as dynamic values from its columns. A table written after a step is\ninstead passed to that step as one table argument, which changes the step\nsignature and stops it matching the @step definition.\n\nSubtraction lives in calculator_subtract.spec: a Gauge data table is\nspec-level, so it applies to every scenario in the file, and no single row can\nsatisfy both addition and subtraction of the same three columns.\n\n   | a  | b  | result |\n   |----|----|--------|\n   | 3  | 5  | 8      |\n   | 10 | 20 | 30     |\n\n## Add two numbers\ntags: math, smoke\n* Add <a> and <b> to get <result>\n",
+      "smellDetails": [],
+      "contentHash": "db492bf54a5c5704",
+      "fileMtime": 1790004804298543104,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\calculator.spec"
+    },
+    {
+      "name": "calculator_subtract.spec",
+      "status": "PASSED",
+      "message": "No smells detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "# Number Calculator - Subtraction\n\nCompanion to calculator.spec, mapping to subtract() in step_impl/calculator.py.\n\nSubtraction needs its own spec file because a Gauge data table is spec-level: it\ndrives every scenario in the file. One (a, b, result) row cannot satisfy both\n\"a + b = result\" and \"a - b = result\", so addition and subtraction each get a\nspec of their own with the table placed directly under the heading.\n\n   | a  | b | result |\n   |----|---|--------|\n   | 10 | 4 | 6      |\n\n## Subtract two numbers\ntags: math\n* Subtract <b> from <a> to get <result>\n",
+      "smellDetails": [],
+      "contentHash": "fbf0e17e63c9241a",
+      "fileMtime": 1790004810253671424,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\calculator_subtract.spec"
+    },
+    {
+      "name": "qa_clean.spec",
+      "status": "PASSED",
+      "message": "No smells detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "# Clean Login Flow\r\n=================\r\n\r\nA parameterized happy-path login with no test smells.\r\n\r\n## Successful login\r\ntags: smoke, clean\r\n\r\n* Open the store homepage\r\n* Log in with username <username> and password <password>\r\n* Verify welcome message contains <username>\r\n* Log out the customer\r\n\r\n| username | password   |\r\n|----------|------------|\r\n| alice    | secret123  |\r\n\r\n",
+      "smellDetails": [],
+      "contentHash": "ac9a28b3ae124689",
+      "fileMtime": 1784579225000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\qa_clean.spec"
+    },
+    {
+      "name": "qa_empty.spec",
+      "status": "PASSED",
+      "message": "No smells detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "",
+      "smellDetails": [],
+      "contentHash": "e3b0c44298fc1c14",
+      "fileMtime": 1784474000000000000,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\qa_empty.spec"
+    },
+    {
+      "name": "vowels.spec",
+      "status": "PASSED",
+      "message": "No smells detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-18T01:57:18.874207",
+      "endTime": "2026-11-18T01:57:18.874207",
+      "specContent": "# Vowel Counting\n\nSelf-contained example that maps cleanly to step_impl/vowel_counter.py.\n\nThe data table below sits directly under the spec heading. That placement is\nwhat makes Gauge resolve the step parameters as dynamic values from the table.\nA table written after a step is instead handed to that step as one table\nargument, which changes the step signature and stops it matching the @step\ndefinition, breaking both \"gauge run\" and go-to-definition in the editor.\n\n   | word   | count | vowels |\n   |--------|-------|--------|\n   | gauge  | 3     | aeiou  |\n   | mingle | 2     | aeiou  |\n   | rhythm | 0     | aeiou  |\n\n## Count vowels in a single word\ntags: vowels, smoke\n* The word <word> has <count> vowels\n\n## Vowels in the English language\ntags: vowels\n* The vowels in English are <vowels>\n",
+      "smellDetails": [],
+      "contentHash": "6d94dd1c7124b6c1",
+      "fileMtime": 1790004797060158464,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\specs\\vowels.spec"
+    }
+  ]
+}

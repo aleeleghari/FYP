@@ -1,0 +1,531 @@
+{
+  "generated": "2026-11-15 03:22",
+  "status": "final",
+  "steps_in_study": 400,
+  "labelled_by_both": 400,
+  "unlabelled": 0,
+  "disagreements": 235,
+  "unresolved": 0,
+  "agreement": {
+    "overall_kappa": 0.5247,
+    "overall_label": "moderate",
+    "exact_set_agreement": 0.4575,
+    "per_type": {
+      "Hard-Coded Data": {
+        "kappa": 0.261,
+        "a": 62,
+        "b": 220
+      },
+      "Hard-Coded Data (Numeric)": {
+        "kappa": 0.3884,
+        "a": 11,
+        "b": 42
+      },
+      "Hard-Coded Named Entity": {
+        "kappa": 0.9617,
+        "a": 14,
+        "b": 13
+      },
+      "Ambiguous Step": {
+        "kappa": 0.6641,
+        "a": 3,
+        "b": 3
+      },
+      "Steps with Ambiguous Keywords": {
+        "kappa": 0.0,
+        "a": 0,
+        "b": 1
+      },
+      "Conditional Steps": {
+        "kappa": 0.3283,
+        "a": 3,
+        "b": 3
+      },
+      "Multiple Actions per Step": {
+        "kappa": 0.6391,
+        "a": 24,
+        "b": 42
+      },
+      "Hard-to-Understand Steps": {
+        "kappa": 0.3827,
+        "a": 7,
+        "b": 28
+      },
+      "Unnecessary Negations": {
+        "kappa": 0.0,
+        "a": 0,
+        "b": 4
+      },
+      "Non-descriptive Step Names": {
+        "kappa": 0.7615,
+        "a": 14,
+        "b": 12
+      },
+      "Steps with Mixed Languages": {
+        "kappa": 0.0,
+        "a": 0,
+        "b": 1
+      },
+      "Steps with Formatting Issues": {
+        "kappa": -0.0025,
+        "a": 1,
+        "b": 1
+      },
+      "Long Step Name": {
+        "kappa": 0.8975,
+        "a": 11,
+        "b": 9
+      },
+      "Unclear Setup Steps": {
+        "kappa": 1.0,
+        "a": 1,
+        "b": 1
+      },
+      "Untestable Steps": {
+        "kappa": 1.0,
+        "a": 2,
+        "b": 2
+      },
+      "Unclear Assertions": {
+        "kappa": 0.1908,
+        "a": 8,
+        "b": 29
+      },
+      "Steps with UI Assertions": {
+        "kappa": 0.0,
+        "a": 1,
+        "b": 0
+      },
+      "UI Element Dependency": {
+        "kappa": 0.7748,
+        "a": 29,
+        "b": 44
+      },
+      "Unmaintainable Steps": {
+        "kappa": 0.4981,
+        "a": 3,
+        "b": 1
+      },
+      "Steps with External Data Sources": {
+        "kappa": -0.0025,
+        "a": 1,
+        "b": 1
+      },
+      "Steps with External Dependencies": {
+        "kappa": 0.6644,
+        "a": 4,
+        "b": 2
+      },
+      "Steps with Side Effects": {
+        "kappa": 0.4975,
+        "a": 2,
+        "b": 2
+      },
+      "Steps with Overly Complex Logic": {
+        "kappa": 0.0,
+        "a": 0,
+        "b": 1
+      },
+      "Steps with Complex Loops": {
+        "kappa": 1.0,
+        "a": 1,
+        "b": 1
+      },
+      "Invalid Gauge Syntax": {
+        "kappa": 0.0,
+        "a": 0,
+        "b": 1
+      }
+    },
+    "mapping_kappa": 0.8328,
+    "mapping_items": 140
+  },
+  "tool": {
+    "all": {
+      "per_type": {
+        "Hard-Coded Data": {
+          "tp": 65,
+          "fp": 46,
+          "fn": 5,
+          "precision": 0.5856,
+          "recall": 0.9286,
+          "f1": 0.7182
+        },
+        "Hard-Coded Data (Numeric)": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 5,
+          "precision": 0.875,
+          "recall": 0.5833,
+          "f1": 0.7
+        },
+        "Hard-Coded Named Entity": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 6,
+          "precision": 1.0,
+          "recall": 0.5714,
+          "f1": 0.7273
+        },
+        "Ambiguous Step": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Steps with Ambiguous Keywords": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Conditional Steps": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8
+        },
+        "Multiple Actions per Step": {
+          "tp": 20,
+          "fp": 14,
+          "fn": 4,
+          "precision": 0.5882,
+          "recall": 0.8333,
+          "f1": 0.6897
+        },
+        "Hard-to-Understand Steps": {
+          "tp": 6,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6667
+        },
+        "Unnecessary Negations": {
+          "tp": 0,
+          "fp": 7,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Misleading Step Definitions": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Non-descriptive Step Names": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 10,
+          "precision": 1.0,
+          "recall": 0.1667,
+          "f1": 0.2857
+        },
+        "Steps with Mixed Languages": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Steps with Formatting Issues": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Verbose Step Definitions": {
+          "tp": 0,
+          "fp": 8,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Long Step Name": {
+          "tp": 11,
+          "fp": 13,
+          "fn": 0,
+          "precision": 0.4583,
+          "recall": 1.0,
+          "f1": 0.6286
+        },
+        "Unclear Setup Steps": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Untestable Steps": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Unclear Assertions": {
+          "tp": 0,
+          "fp": 37,
+          "fn": 7,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Steps with UI Assertions": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "UI Element Dependency": {
+          "tp": 23,
+          "fp": 1,
+          "fn": 18,
+          "precision": 0.9583,
+          "recall": 0.561,
+          "f1": 0.7077
+        },
+        "Unmaintainable Steps": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Steps with External Data Sources": {
+          "tp": 1,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.1429,
+          "recall": 1.0,
+          "f1": 0.25
+        },
+        "Steps with External Dependencies": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        "Steps with Side Effects": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Complicated Step Definitions": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Steps with Complex Loops": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "micro": {
+        "tp": 150,
+        "fp": 144,
+        "fn": 71,
+        "precision": 0.5102,
+        "recall": 0.6787,
+        "f1": 0.5825
+      },
+      "macro_f1": 0.3298,
+      "n_items": 400
+    },
+    "real_projects_only": {
+      "per_type": {
+        "Hard-Coded Data": {
+          "tp": 48,
+          "fp": 45,
+          "fn": 1,
+          "precision": 0.5161,
+          "recall": 0.9796,
+          "f1": 0.6761
+        },
+        "Hard-Coded Data (Numeric)": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Hard-Coded Named Entity": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        "Steps with Ambiguous Keywords": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Multiple Actions per Step": {
+          "tp": 4,
+          "fp": 13,
+          "fn": 2,
+          "precision": 0.2353,
+          "recall": 0.6667,
+          "f1": 0.3478
+        },
+        "Unnecessary Negations": {
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Misleading Step Definitions": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Non-descriptive Step Names": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Steps with Mixed Languages": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Steps with Formatting Issues": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Long Step Name": {
+          "tp": 1,
+          "fp": 11,
+          "fn": 0,
+          "precision": 0.0833,
+          "recall": 1.0,
+          "f1": 0.1538
+        },
+        "Unclear Assertions": {
+          "tp": 0,
+          "fp": 35,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Steps with UI Assertions": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "UI Element Dependency": {
+          "tp": 20,
+          "fp": 1,
+          "fn": 18,
+          "precision": 0.9524,
+          "recall": 0.5263,
+          "f1": 0.678
+        },
+        "Unmaintainable Steps": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Steps with External Data Sources": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Steps with External Dependencies": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "micro": {
+        "tp": 79,
+        "fp": 118,
+        "fn": 39,
+        "precision": 0.401,
+        "recall": 0.6695,
+        "f1": 0.5016
+      },
+      "macro_f1": 0.1533,
+      "n_items": 278
+    },
+    "mapping": {
+      "tfidf": {
+        "accuracy": 0.75,
+        "n": 140
+      },
+      "combined": {
+        "accuracy": 0.6786,
+        "n": 140
+      },
+      "sbert": {
+        "accuracy": 0.7357,
+        "n": 140
+      }
+    }
+  }
+}

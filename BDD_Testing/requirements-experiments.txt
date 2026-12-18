@@ -1,0 +1,14 @@
+# Optional extras — NOT needed to run the tool.
+#
+# Installs Sentence-BERT, which enables:
+#   * the "Deep (sentence meaning)" mode on the dashboard's Traceability page
+#   * --representation sbert in run_on_project.py
+#   * the Sentence-BERT row of experiments/paraphrase/run_paraphrase.py
+#
+#     python -m pip install -r requirements-experiments.txt
+#
+# Pulls in PyTorch (CPU, several hundred MB). The first use downloads the
+# all-MiniLM-L6-v2 model (~90 MB) into the Hugging Face cache; later runs are
+# offline. Without this package everything else works and the Deep mode is
+# simply not offered.
+sentence-transformers==6.3.0

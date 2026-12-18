@@ -1,0 +1,745 @@
+﻿method,level,step,accepted,predicted,best_score,top1_correct
+exact,identity,Go to the store website,Go to the store website | Go to active admin store,Go to the store website,1.0000,1
+exact,light,Go to the shop website,Go to the store website | Go to active admin store,Go to the store website,0.0000,0
+exact,moderate,Open the store's web site,Go to the store website | Go to active admin store,Go to the store website,0.0000,0
+exact,heavy,Navigate to the online shop homepage,Go to the store website | Go to active admin store,Go to the store website,0.0000,0
+exact,identity,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,1.0000,1
+exact,light,Add <x> to <y> and get <sum>,Add <a> and <b> to get <result>,Go to the store website,0.0000,0
+exact,moderate,Adding <a> and <b> gives <result>,Add <a> and <b> to get <result>,Go to the store website,0.0000,0
+exact,heavy,The sum of <a> plus <b> equals <total>,Add <a> and <b> to get <result>,Go to the store website,0.0000,0
+exact,identity,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,1.0000,1
+exact,light,Subtract <b> from <a> to obtain <result>,Subtract <b> from <a> to get <result>,Go to the store website,0.0000,0
+exact,moderate,Take <b> away from <a> giving <result>,Subtract <b> from <a> to get <result>,Go to the store website,0.0000,0
+exact,heavy,<a> minus <b> equals <difference>,Subtract <b> from <a> to get <result>,Go to the store website,0.0000,0
+exact,identity,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,1.0000,1
+exact,light,Multiply <a> by <b> to get <result>,Multiply <a> and <b> to get <result>,Go to the store website,0.0000,0
+exact,moderate,Multiplying <a> and <b> yields <product>,Multiply <a> and <b> to get <result>,Go to the store website,0.0000,0
+exact,heavy,The product of <a> times <b> is <result>,Multiply <a> and <b> to get <result>,Go to the store website,0.0000,0
+exact,identity,Give an option to Log In,Give an option to Log In,Give an option to Log In,1.0000,1
+exact,light,Give the option to log in,Give an option to Log In,Go to the store website,0.0000,0
+exact,moderate,Offer a login option,Give an option to Log In,Go to the store website,0.0000,0
+exact,heavy,A sign-in link should be available,Give an option to Log In,Go to the store website,0.0000,0
+exact,identity,Show the log in status for user <name>,Show the log in status for user <name> | Check if the user <name> is logged in,Show the log in status for user <name>,1.0000,1
+exact,light,Show the login status for user <name>,Show the log in status for user <name> | Check if the user <name> is logged in,Go to the store website,0.0000,0
+exact,moderate,Display whether user <name> is logged in,Show the log in status for user <name> | Check if the user <name> is logged in,Go to the store website,0.0000,0
+exact,heavy,The welcome banner names <name> as the signed-in account,Show the log in status for user <name> | Check if the user <name> is logged in,Go to the store website,0.0000,0
+exact,identity,Login as name <name> and <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Login as name <name> and <password>,1.0000,1
+exact,light,Log in as name <name> with <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Go to the store website,0.0000,0
+exact,moderate,Login using name <name> and password <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Go to the store website,0.0000,0
+exact,heavy,Authenticate as <name> using the secret <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Go to the store website,0.0000,0
+exact,identity,Log out the customer,Log out the customer | Log out,Log out the customer,1.0000,1
+exact,light,Log the customer out,Log out the customer | Log out,Go to the store website,0.0000,0
+exact,moderate,The customer logs out,Log out the customer | Log out,Go to the store website,0.0000,0
+exact,heavy,Sign the shopper off,Log out the customer | Log out,Go to the store website,0.0000,0
+exact,identity,Clear previous login,Clear previous login,Clear previous login,1.0000,1
+exact,light,Clear any previous login,Clear previous login,Go to the store website,0.0000,0
+exact,moderate,Remove the earlier login session,Clear previous login,Go to the store website,0.0000,0
+exact,heavy,Make sure nobody is still signed in from before,Clear previous login,Go to the store website,0.0000,0
+exact,identity,Give an option to Log Out,Give an option to Log Out,Give an option to Log Out,1.0000,1
+exact,light,Give an option to log out,Give an option to Log Out,Give an option to Log Out,1.0000,1
+exact,moderate,Offer a logout option,Give an option to Log Out,Go to the store website,0.0000,0
+exact,heavy,A sign-out link should be visible,Give an option to Log Out,Go to the store website,0.0000,0
+exact,identity,Add item <item> to the cart.,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,1.0000,1
+exact,light,Add item <item> to cart,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Go to the store website,0.0000,0
+exact,moderate,Put the item <item> in the shopping cart,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Go to the store website,0.0000,0
+exact,heavy,Place <product> into the basket,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Go to the store website,0.0000,0
+exact,identity,Checkout now,Checkout now | Checkout,Checkout now,1.0000,1
+exact,light,Check out now,Checkout now | Checkout,Go to the store website,0.0000,0
+exact,moderate,Proceed to checkout immediately,Checkout now | Checkout,Go to the store website,0.0000,0
+exact,heavy,Complete the purchase,Checkout now | Checkout,Go to the store website,0.0000,0
+exact,identity,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,1.0000,1
+exact,light,The cart now contains <n> items,Cart now contains <itemCount> number of items,Go to the store website,0.0000,0
+exact,moderate,Cart holds <itemCount> items,Cart now contains <itemCount> number of items,Go to the store website,0.0000,0
+exact,heavy,There should be <count> products in the basket,Cart now contains <itemCount> number of items,Go to the store website,0.0000,0
+exact,identity,Sign up as <name> with email <email> and <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,1.0000,1
+exact,light,Sign up as <name> with email <email> and password <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Go to the store website,0.0000,0
+exact,moderate,Register as <name> using email <email> and <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Go to the store website,0.0000,0
+exact,heavy,Create an account for <user> with address <mail> and secret <pwd>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Go to the store website,0.0000,0
+exact,identity,See items available for purchase.,See items available for purchase.,See items available for purchase.,1.0000,1
+exact,light,See the items available for purchase,See items available for purchase.,Go to the store website,0.0000,0
+exact,moderate,View products that can be bought,See items available for purchase.,Go to the store website,0.0000,0
+exact,heavy,The catalogue lists goods for sale,See items available for purchase.,Go to the store website,0.0000,0
+exact,identity,The word <word> has <count> vowels,The word <word> has <count> vowels,The word <word> has <count> vowels,1.0000,1
+exact,light,The word <word> contains <count> vowels,The word <word> has <count> vowels,Go to the store website,0.0000,0
+exact,moderate,Word <w> has <n> vowel letters,The word <word> has <count> vowels,Go to the store website,0.0000,0
+exact,heavy,"Counting a, e, i, o, u in <word> gives <count>",The word <word> has <count> vowels,Go to the store website,0.0000,0
+exact,identity,The vowels in English are <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,1.0000,1
+exact,light,English vowels are <vowels>,The vowels in English are <vowels>,Go to the store website,0.0000,0
+exact,moderate,The English vowels are listed as <vowels>,The vowels in English are <vowels>,Go to the store website,0.0000,0
+exact,heavy,The set of vowel letters in English is <vowels>,The vowels in English are <vowels>,Go to the store website,0.0000,0
+exact,identity,Show a message <message> <linkText>,Show a message <message> <linkText>,Show a message <message> <linkText>,1.0000,1
+exact,light,Show the message <message> <link>,Show a message <message> <linkText>,Go to the store website,0.0000,0
+exact,moderate,Display a message <message> with link <linkText>,Show a message <message> <linkText>,Go to the store website,0.0000,0
+exact,heavy,A notice reading <message> appears next to <linkText>,Show a message <message> <linkText>,Go to the store website,0.0000,0
+exact,identity,Check if the user <name> is logged in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,1.0000,1
+exact,light,Check whether user <name> is logged in,Check if the user <name> is logged in | Show the log in status for user <name>,Go to the store website,0.0000,0
+exact,moderate,Verify the user <name> is signed in,Check if the user <name> is logged in | Show the log in status for user <name>,Go to the store website,0.0000,0
+exact,heavy,Confirm <name> currently has an active session,Check if the user <name> is logged in | Show the log in status for user <name>,Go to the store website,0.0000,0
+exact,identity,Log out,Log out | Log out the customer,Log out,1.0000,1
+exact,light,Logout,Log out | Log out the customer,Go to the store website,0.0000,0
+exact,moderate,Log off,Log out | Log out the customer,Go to the store website,0.0000,0
+exact,heavy,End the session,Log out | Log out the customer,Go to the store website,0.0000,0
+exact,identity,Log in with customer name <name> and <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,1.0000,1
+exact,light,Log in with customer name <name> and password <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Go to the store website,0.0000,0
+exact,moderate,Sign in with customer <name> and <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Go to the store website,0.0000,0
+exact,heavy,Enter the shop as shopper <name> using <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Go to the store website,0.0000,0
+exact,identity,Sign up a new customer with name <name> email <email> and <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,1.0000,1
+exact,light,Sign up a new customer named <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Go to the store website,0.0000,0
+exact,moderate,"Register a new customer <name>, email <email>, password <password>",Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Go to the store website,0.0000,0
+exact,heavy,Create a fresh shopper account for <name> at <email> protected by <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Go to the store website,0.0000,0
+exact,identity,Go to active admin store,Go to active admin store | Go to the store website,Go to active admin store,1.0000,1
+exact,light,Go to the active admin store,Go to active admin store | Go to the store website,Go to the store website,0.0000,0
+exact,moderate,Open the Active Admin shop,Go to active admin store | Go to the store website,Go to the store website,0.0000,0
+exact,heavy,Visit the admin demo storefront,Go to active admin store | Go to the store website,Go to the store website,0.0000,0
+exact,identity,Checkout,Checkout | Checkout now,Checkout,1.0000,1
+exact,light,Check out,Checkout | Checkout now,Go to the store website,0.0000,0
+exact,moderate,Do the checkout,Checkout | Checkout now,Go to the store website,0.0000,0
+exact,heavy,Finish paying for the order,Checkout | Checkout now,Go to the store website,0.0000,0
+exact,identity,Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),1.0000,1
+exact,light,Add <item> and the cart will contain <n> items,Add <item> and the cart will now contain <itemCount> item(s),Go to the store website,0.0000,0
+exact,moderate,After adding <item> the cart should hold <itemCount> items,Add <item> and the cart will now contain <itemCount> item(s),Go to the store website,0.0000,0
+exact,heavy,Putting <product> in the basket raises its size to <count>,Add <item> and the cart will now contain <itemCount> item(s),Go to the store website,0.0000,0
+exact,identity,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,1.0000,1
+exact,light,Place an order for <item>; the cart should contain <n> items,Place order for <item>. The cart should now contain <itemcount> items,Go to the store website,0.0000,0
+exact,moderate,Order <item> and expect <count> items in the cart,Place order for <item>. The cart should now contain <itemcount> items,Go to the store website,0.0000,0
+exact,heavy,Buy <book> and the basket then has <qty> entries,Place order for <item>. The cart should now contain <itemcount> items,Go to the store website,0.0000,0
+exact,negative,Upload a profile picture,(orphan),Go to the store website,0.0000,
+exact,negative,Reset the password using the email link,(orphan),Go to the store website,0.0000,
+exact,negative,Download the monthly invoice as PDF,(orphan),Go to the store website,0.0000,
+exact,negative,Change the language to French,(orphan),Go to the store website,0.0000,
+exact,negative,The weather forecast shows rain,(orphan),Go to the store website,0.0000,
+exact,negative,Rate the product five stars,(orphan),Go to the store website,0.0000,
+exact,negative,Apply the discount code <code>,(orphan),Go to the store website,0.0000,
+exact,negative,Export the report to Excel,(orphan),Go to the store website,0.0000,
+exact,negative,Enable two-factor authentication,(orphan),Go to the store website,0.0000,
+exact,negative,Delete the shipping address,(orphan),Go to the store website,0.0000,
+exact,negative,Translate the page into Spanish,(orphan),Go to the store website,0.0000,
+exact,negative,Schedule a delivery for tomorrow,(orphan),Go to the store website,0.0000,
+exact,negative,The chart displays monthly revenue,(orphan),Go to the store website,0.0000,
+exact,negative,Divide <a> by <b> to get <result>,(orphan),Go to the store website,0.0000,
+exact,negative,The sentence <s> has <n> consonants,(orphan),Go to the store website,0.0000,
+exact,negative,Print the receipt,(orphan),Go to the store website,0.0000,
+exact,negative,Subscribe to the newsletter,(orphan),Go to the store website,0.0000,
+exact,negative,Archive old orders,(orphan),Go to the store website,0.0000,
+exact,negative,Compare two products side by side,(orphan),Go to the store website,0.0000,
+exact,negative,Contact customer support by chat,(orphan),Go to the store website,0.0000,
+edit,identity,Go to the store website,Go to the store website | Go to active admin store,Go to the store website,1.0000,1
+edit,light,Go to the shop website,Go to the store website | Go to active admin store,Go to the store website,0.8889,1
+edit,moderate,Open the store's web site,Go to the store website | Go to active admin store,Go to the store website,0.7917,1
+edit,heavy,Navigate to the online shop homepage,Go to the store website | Go to active admin store,Go to the store website,0.4746,1
+edit,identity,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,1.0000,1
+edit,light,Add <x> to <y> and get <sum>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,0.7143,1
+edit,moderate,Adding <a> and <b> gives <result>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,0.6667,1
+edit,heavy,The sum of <a> plus <b> equals <total>,Add <a> and <b> to get <result>,The word <word> has <count> vowels,0.4878,0
+edit,identity,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,1.0000,1
+edit,light,Subtract <b> from <a> to obtain <result>,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,0.8372,1
+edit,moderate,Take <b> away from <a> giving <result>,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,0.4390,1
+edit,heavy,<a> minus <b> equals <difference>,Subtract <b> from <a> to get <result>,Sign up as <name> with email <email> and <password>,0.4324,0
+edit,identity,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,1.0000,1
+edit,light,Multiply <a> by <b> to get <result>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,0.8649,1
+edit,moderate,Multiplying <a> and <b> yields <product>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,0.6829,1
+edit,heavy,The product of <a> times <b> is <result>,Multiply <a> and <b> to get <result>,The word <word> has <count> vowels,0.4762,0
+edit,identity,Give an option to Log In,Give an option to Log In,Give an option to Log In,1.0000,1
+edit,light,Give the option to log in,Give an option to Log In,Give an option to Log In,0.8980,1
+edit,moderate,Offer a login option,Give an option to Log In,Give an option to Log In,0.5000,1
+edit,heavy,A sign-in link should be available,Give an option to Log In,Sign up as <name> with email <email> and <password>,0.4068,0
+edit,identity,Show the log in status for user <name>,Show the log in status for user <name> | Check if the user <name> is logged in,Show the log in status for user <name>,1.0000,1
+edit,light,Show the login status for user <name>,Show the log in status for user <name> | Check if the user <name> is logged in,Show the log in status for user <name>,0.9836,1
+edit,moderate,Display whether user <name> is logged in,Show the log in status for user <name> | Check if the user <name> is logged in,Check if the user <name> is logged in,0.7302,1
+edit,heavy,The welcome banner names <name> as the signed-in account,Show the log in status for user <name> | Check if the user <name> is logged in,Log in with customer name <name> and <password>,0.4359,0
+edit,identity,Login as name <name> and <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Login as name <name> and <password>,1.0000,1
+edit,light,Log in as name <name> with <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Login as name <name> and <password>,0.7778,1
+edit,moderate,Login using name <name> and password <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Login as name <name> and <password>,0.6957,1
+edit,heavy,Authenticate as <name> using the secret <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Add item <item> to the cart.,0.5000,0
+edit,identity,Log out the customer,Log out the customer | Log out,Log out the customer,1.0000,1
+edit,light,Log the customer out,Log out the customer | Log out,Log out the customer,0.8000,1
+edit,moderate,The customer logs out,Log out the customer | Log out,Log out the customer,0.5854,1
+edit,heavy,Sign the shopper off,Log out the customer | Log out,Log out the customer,0.5000,1
+edit,identity,Clear previous login,Clear previous login,Clear previous login,1.0000,1
+edit,light,Clear any previous login,Clear previous login,Clear previous login,0.9091,1
+edit,moderate,Remove the earlier login session,Clear previous login,Check if the user <name> is logged in,0.4516,0
+edit,heavy,Make sure nobody is still signed in from before,Clear previous login,Check if the user <name> is logged in,0.4156,0
+edit,identity,Give an option to Log Out,Give an option to Log Out,Give an option to Log Out,1.0000,1
+edit,light,Give an option to log out,Give an option to Log Out,Give an option to Log Out,1.0000,1
+edit,moderate,Offer a logout option,Give an option to Log Out,Give an option to Log In,0.4444,0
+edit,heavy,A sign-out link should be visible,Give an option to Log Out,Log out the customer,0.3774,0
+edit,identity,Add item <item> to the cart.,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,1.0000,1
+edit,light,Add item <item> to cart,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,0.8889,1
+edit,moderate,Put the item <item> in the shopping cart,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,0.5660,1
+edit,heavy,Place <product> into the basket,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,0.5854,1
+edit,identity,Checkout now,Checkout now | Checkout,Checkout now,1.0000,1
+edit,light,Check out now,Checkout now | Checkout,Checkout now,0.9600,1
+edit,moderate,Proceed to checkout immediately,Checkout now | Checkout,Go to the store website,0.4444,0
+edit,heavy,Complete the purchase,Checkout now | Checkout,See items available for purchase.,0.4906,0
+edit,identity,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,1.0000,1
+edit,light,The cart now contains <n> items,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,0.7667,1
+edit,moderate,Cart holds <itemCount> items,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,0.5306,1
+edit,heavy,There should be <count> products in the basket,Cart now contains <itemCount> number of items,Place order for <item>. The cart should now contain <itemcount> items,0.4828,0
+edit,identity,Sign up as <name> with email <email> and <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,1.0000,1
+edit,light,Sign up as <name> with email <email> and password <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,0.8475,1
+edit,moderate,Register as <name> using email <email> and <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,0.6154,1
+edit,heavy,Create an account for <user> with address <mail> and secret <pwd>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,0.4368,1
+edit,identity,See items available for purchase.,See items available for purchase.,See items available for purchase.,1.0000,1
+edit,light,See the items available for purchase,See items available for purchase.,See items available for purchase.,0.9412,1
+edit,moderate,View products that can be bought,See items available for purchase.,Add item <item> to the cart.,0.4231,0
+edit,heavy,The catalogue lists goods for sale,See items available for purchase.,Show the log in status for user <name>,0.5846,0
+edit,identity,The word <word> has <count> vowels,The word <word> has <count> vowels,The word <word> has <count> vowels,1.0000,1
+edit,light,The word <word> contains <count> vowels,The word <word> has <count> vowels,The word <word> has <count> vowels,0.8372,1
+edit,moderate,Word <w> has <n> vowel letters,The word <word> has <count> vowels,The word <word> has <count> vowels,0.7317,1
+edit,heavy,"Counting a, e, i, o, u in <word> gives <count>",The word <word> has <count> vowels,Multiply <a> and <b> to get <result>,0.4000,0
+edit,identity,The vowels in English are <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,1.0000,1
+edit,light,English vowels are <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,0.5116,1
+edit,moderate,The English vowels are listed as <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,0.5263,1
+edit,heavy,The set of vowel letters in English is <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,0.6984,1
+edit,identity,Show a message <message> <linkText>,Show a message <message> <linkText>,Show a message <message> <linkText>,1.0000,1
+edit,light,Show the message <message> <link>,Show a message <message> <linkText>,Show a message <message> <linkText>,0.8667,1
+edit,moderate,Display a message <message> with link <linkText>,Show a message <message> <linkText>,Show a message <message> <linkText>,0.5366,1
+edit,heavy,A notice reading <message> appears next to <linkText>,Show a message <message> <linkText>,Login as name <name> and <password>,0.4082,0
+edit,identity,Check if the user <name> is logged in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,1.0000,1
+edit,light,Check whether user <name> is logged in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,0.8852,1
+edit,moderate,Verify the user <name> is signed in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,0.7586,1
+edit,heavy,Confirm <name> currently has an active session,Check if the user <name> is logged in | Show the log in status for user <name>,Go to active admin store,0.4127,0
+edit,identity,Log out,Log out | Log out the customer,Log out,1.0000,1
+edit,light,Logout,Log out | Log out the customer,Log out,0.9231,1
+edit,moderate,Log off,Log out | Log out the customer,Log out,0.7143,1
+edit,heavy,End the session,Log out | Log out the customer,Check if the user <name> is logged in,0.4889,0
+edit,identity,Log in with customer name <name> and <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,1.0000,1
+edit,light,Log in with customer name <name> and password <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,0.8657,1
+edit,moderate,Sign in with customer <name> and <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,0.8148,1
+edit,heavy,Enter the shop as shopper <name> using <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Show the log in status for user <name>,0.4516,0
+edit,identity,Sign up a new customer with name <name> email <email> and <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,1.0000,1
+edit,light,Sign up a new customer named <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,0.8706,1
+edit,moderate,"Register a new customer <name>, email <email>, password <password>",Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,0.6190,1
+edit,heavy,Create a fresh shopper account for <name> at <email> protected by <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Place order for <item>. The cart should now contain <itemcount> items,0.3434,0
+edit,identity,Go to active admin store,Go to active admin store | Go to the store website,Go to active admin store,1.0000,1
+edit,light,Go to the active admin store,Go to active admin store | Go to the store website,Go to active admin store,0.9231,1
+edit,moderate,Open the Active Admin shop,Go to active admin store | Go to the store website,Go to active admin store,0.7600,1
+edit,heavy,Visit the admin demo storefront,Go to active admin store | Go to the store website,Go to active admin store,0.5455,1
+edit,identity,Checkout,Checkout | Checkout now,Checkout,1.0000,1
+edit,light,Check out,Checkout | Checkout now,Checkout,0.9412,1
+edit,moderate,Do the checkout,Checkout | Checkout now,Checkout,0.6957,1
+edit,heavy,Finish paying for the order,Checkout | Checkout now,Log out the customer,0.4681,0
+edit,identity,Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),1.0000,1
+edit,light,Add <item> and the cart will contain <n> items,Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),0.9211,1
+edit,moderate,After adding <item> the cart should hold <itemCount> items,Add <item> and the cart will now contain <itemCount> item(s),Place order for <item>. The cart should now contain <itemcount> items,0.6364,0
+edit,heavy,Putting <product> in the basket raises its size to <count>,Add <item> and the cart will now contain <itemCount> item(s),Check if the user <name> is logged in,0.4286,0
+edit,identity,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,1.0000,1
+edit,light,Place an order for <item>; the cart should contain <n> items,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,0.9091,1
+edit,moderate,Order <item> and expect <count> items in the cart,Place order for <item>. The cart should now contain <itemcount> items,Add item <item> to the cart.,0.6296,0
+edit,heavy,Buy <book> and the basket then has <qty> entries,Place order for <item>. The cart should now contain <itemcount> items,Add <item> and the cart will now contain <itemCount> item(s),0.4211,0
+edit,negative,Upload a profile picture,(orphan),Add <a> and <b> to get <result>,0.4211,
+edit,negative,Reset the password using the email link,(orphan),Go to the store website,0.4516,
+edit,negative,Download the monthly invoice as PDF,(orphan),Show the log in status for user <name>,0.4848,
+edit,negative,Change the language to French,(orphan),Check if the user <name> is logged in,0.4746,
+edit,negative,The weather forecast shows rain,(orphan),Place order for <item>. The cart should now contain <itemcount> items,0.5250,
+edit,negative,Rate the product five stars,(orphan),Show the log in status for user <name>,0.4828,
+edit,negative,Apply the discount code <code>,(orphan),Checkout now,0.4571,
+edit,negative,Export the report to Excel,(orphan),Go to the store website,0.4490,
+edit,negative,Enable two-factor authentication,(orphan),Add item <item> to the cart.,0.4231,
+edit,negative,Delete the shipping address,(orphan),Add item <item> to the cart.,0.4255,
+edit,negative,Translate the page into Spanish,(orphan),The vowels in English are <vowels>,0.4643,
+edit,negative,Schedule a delivery for tomorrow,(orphan),Give an option to Log Out,0.3860,
+edit,negative,The chart displays monthly revenue,(orphan),Add <item> and the cart will now contain <itemCount> item(s),0.4533,
+edit,negative,Divide <a> by <b> to get <result>,(orphan),Add <a> and <b> to get <result>,0.6667,
+edit,negative,The sentence <s> has <n> consonants,(orphan),The word <word> has <count> vowels,0.4783,
+edit,negative,Print the receipt,(orphan),Go to the store website,0.5500,
+edit,negative,Subscribe to the newsletter,(orphan),Go to the store website,0.5200,
+edit,negative,Archive old orders,(orphan),Go to active admin store,0.5238,
+edit,negative,Compare two products side by side,(orphan),Clear previous login,0.4151,
+edit,negative,Contact customer support by chat,(orphan),Log in with customer name <name> and <password>,0.4918,
+tfidf,identity,Go to the store website,Go to the store website | Go to active admin store,Go to the store website,1.0000,1
+tfidf,light,Go to the shop website,Go to the store website | Go to active admin store,Go to the store website,0.2824,1
+tfidf,moderate,Open the store's web site,Go to the store website | Go to active admin store,Go to the store website,0.0950,1
+tfidf,heavy,Navigate to the online shop homepage,Go to the store website | Go to active admin store,Go to the store website,0.0000,0
+tfidf,identity,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,1.0000,1
+tfidf,light,Add <x> to <y> and get <sum>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,1.0000,1
+tfidf,moderate,Adding <a> and <b> gives <result>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,0.0638,1
+tfidf,heavy,The sum of <a> plus <b> equals <total>,Add <a> and <b> to get <result>,Go to the store website,0.0000,0
+tfidf,identity,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,1.0000,1
+tfidf,light,Subtract <b> from <a> to obtain <result>,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,0.3147,1
+tfidf,moderate,Take <b> away from <a> giving <result>,Subtract <b> from <a> to get <result>,Go to the store website,0.0000,0
+tfidf,heavy,<a> minus <b> equals <difference>,Subtract <b> from <a> to get <result>,Go to the store website,0.0000,0
+tfidf,identity,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,1.0000,1
+tfidf,light,Multiply <a> by <b> to get <result>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,0.4239,1
+tfidf,moderate,Multiplying <a> and <b> yields <product>,Multiply <a> and <b> to get <result>,Add <a> and <b> to get <result>,0.0620,0
+tfidf,heavy,The product of <a> times <b> is <result>,Multiply <a> and <b> to get <result>,Go to the store website,0.0000,0
+tfidf,identity,Give an option to Log In,Give an option to Log In,Give an option to Log In,1.0000,1
+tfidf,light,Give the option to log in,Give an option to Log In,Give an option to Log In,1.0000,1
+tfidf,moderate,Offer a login option,Give an option to Log In,Login as name <name> and <password>,0.1178,0
+tfidf,heavy,A sign-in link should be available,Give an option to Log In,See items available for purchase.,0.1022,0
+tfidf,identity,Show the log in status for user <name>,Show the log in status for user <name> | Check if the user <name> is logged in,Show the log in status for user <name>,1.0000,1
+tfidf,light,Show the login status for user <name>,Show the log in status for user <name> | Check if the user <name> is logged in,Show the log in status for user <name>,0.3437,1
+tfidf,moderate,Display whether user <name> is logged in,Show the log in status for user <name> | Check if the user <name> is logged in,Check if the user <name> is logged in,0.3396,1
+tfidf,heavy,The welcome banner names <name> as the signed-in account,Show the log in status for user <name> | Check if the user <name> is logged in,Go to the store website,0.0000,0
+tfidf,identity,Login as name <name> and <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Login as name <name> and <password>,1.0000,1
+tfidf,light,Log in as name <name> with <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Log in with customer name <name> and <password>,0.3520,1
+tfidf,moderate,Login using name <name> and password <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Login as name <name> and <password>,0.3279,1
+tfidf,heavy,Authenticate as <name> using the secret <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Go to the store website,0.0000,0
+tfidf,identity,Log out the customer,Log out the customer | Log out,Log out the customer,1.0000,1
+tfidf,light,Log the customer out,Log out the customer | Log out,Log out the customer,0.3006,1
+tfidf,moderate,The customer logs out,Log out the customer | Log out,Log out the customer,0.1398,1
+tfidf,heavy,Sign the shopper off,Log out the customer | Log out,Sign up as <name> with email <email> and <password>,0.0901,0
+tfidf,identity,Clear previous login,Clear previous login,Clear previous login,1.0000,1
+tfidf,light,Clear any previous login,Clear previous login,Clear previous login,0.4685,1
+tfidf,moderate,Remove the earlier login session,Clear previous login,Login as name <name> and <password>,0.0904,0
+tfidf,heavy,Make sure nobody is still signed in from before,Clear previous login,Go to the store website,0.0000,0
+tfidf,identity,Give an option to Log Out,Give an option to Log Out,Give an option to Log Out,1.0000,1
+tfidf,light,Give an option to log out,Give an option to Log Out,Give an option to Log Out,1.0000,1
+tfidf,moderate,Offer a logout option,Give an option to Log Out,Give an option to Log In,0.1021,0
+tfidf,heavy,A sign-out link should be visible,Give an option to Log Out,Log out,0.1446,0
+tfidf,identity,Add item <item> to the cart.,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,1.0000,1
+tfidf,light,Add item <item> to cart,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,1.0000,1
+tfidf,moderate,Put the item <item> in the shopping cart,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,0.1739,1
+tfidf,heavy,Place <product> into the basket,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Place order for <item>. The cart should now contain <itemcount> items,0.1429,0
+tfidf,identity,Checkout now,Checkout now | Checkout,Checkout now,1.0000,1
+tfidf,light,Check out now,Checkout now | Checkout,Log out,0.1900,0
+tfidf,moderate,Proceed to checkout immediately,Checkout now | Checkout,Checkout,0.3236,1
+tfidf,heavy,Complete the purchase,Checkout now | Checkout,See items available for purchase.,0.1665,0
+tfidf,identity,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,1.0000,1
+tfidf,light,The cart now contains <n> items,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,0.5660,1
+tfidf,moderate,Cart holds <itemCount> items,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,0.1214,1
+tfidf,heavy,There should be <count> products in the basket,Cart now contains <itemCount> number of items,Go to the store website,0.0000,0
+tfidf,identity,Sign up as <name> with email <email> and <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,1.0000,1
+tfidf,light,Sign up as <name> with email <email> and password <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,0.8276,1
+tfidf,moderate,Register as <name> using email <email> and <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,0.2197,1
+tfidf,heavy,Create an account for <user> with address <mail> and secret <pwd>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Add <a> and <b> to get <result>,0.0437,0
+tfidf,identity,See items available for purchase.,See items available for purchase.,See items available for purchase.,1.0000,1
+tfidf,light,See the items available for purchase,See items available for purchase.,See items available for purchase.,1.0000,1
+tfidf,moderate,View products that can be bought,See items available for purchase.,Go to the store website,0.0000,0
+tfidf,heavy,The catalogue lists goods for sale,See items available for purchase.,Go to the store website,0.0000,0
+tfidf,identity,The word <word> has <count> vowels,The word <word> has <count> vowels,The word <word> has <count> vowels,1.0000,1
+tfidf,light,The word <word> contains <count> vowels,The word <word> has <count> vowels,The word <word> has <count> vowels,0.2686,1
+tfidf,moderate,Word <w> has <n> vowel letters,The word <word> has <count> vowels,The word <word> has <count> vowels,0.3556,1
+tfidf,heavy,"Counting a, e, i, o, u in <word> gives <count>",The word <word> has <count> vowels,Go to the store website,0.0000,0
+tfidf,identity,The vowels in English are <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,1.0000,1
+tfidf,light,English vowels are <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,0.5796,1
+tfidf,moderate,The English vowels are listed as <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,0.3683,1
+tfidf,heavy,The set of vowel letters in English is <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,0.1545,1
+tfidf,identity,Show a message <message> <linkText>,Show a message <message> <linkText>,Show a message <message> <linkText>,1.0000,1
+tfidf,light,Show the message <message> <link>,Show a message <message> <linkText>,Show a message <message> <linkText>,1.0000,1
+tfidf,moderate,Display a message <message> with link <linkText>,Show a message <message> <linkText>,Show a message <message> <linkText>,0.2106,1
+tfidf,heavy,A notice reading <message> appears next to <linkText>,Show a message <message> <linkText>,Go to the store website,0.0000,0
+tfidf,identity,Check if the user <name> is logged in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,1.0000,1
+tfidf,light,Check whether user <name> is logged in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,0.4602,1
+tfidf,moderate,Verify the user <name> is signed in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,0.1091,1
+tfidf,heavy,Confirm <name> currently has an active session,Check if the user <name> is logged in | Show the log in status for user <name>,The word <word> has <count> vowels,0.0853,0
+tfidf,identity,Log out,Log out | Log out the customer,Log out,1.0000,1
+tfidf,light,Logout,Log out | Log out the customer,Go to the store website,0.0000,0
+tfidf,moderate,Log off,Log out | Log out the customer,Log out,0.1944,1
+tfidf,heavy,End the session,Log out | Log out the customer,Go to the store website,0.0000,0
+tfidf,identity,Log in with customer name <name> and <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,1.0000,1
+tfidf,light,Log in with customer name <name> and password <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,0.8636,1
+tfidf,moderate,Sign in with customer <name> and <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,0.2815,1
+tfidf,heavy,Enter the shop as shopper <name> using <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Go to the store website,0.0000,0
+tfidf,identity,Sign up a new customer with name <name> email <email> and <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,1.0000,1
+tfidf,light,Sign up a new customer named <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,0.5704,1
+tfidf,moderate,"Register a new customer <name>, email <email>, password <password>",Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,0.2136,1
+tfidf,heavy,Create a fresh shopper account for <name> at <email> protected by <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Go to the store website,0.0000,0
+tfidf,identity,Go to active admin store,Go to active admin store | Go to the store website,Go to active admin store,1.0000,1
+tfidf,light,Go to the active admin store,Go to active admin store | Go to the store website,Go to active admin store,1.0000,1
+tfidf,moderate,Open the Active Admin shop,Go to active admin store | Go to the store website,Go to active admin store,0.2869,1
+tfidf,heavy,Visit the admin demo storefront,Go to active admin store | Go to the store website,Go to active admin store,0.0865,1
+tfidf,identity,Checkout,Checkout | Checkout now,Checkout,1.0000,1
+tfidf,light,Check out,Checkout | Checkout now,Log out,0.2860,0
+tfidf,moderate,Do the checkout,Checkout | Checkout now,Checkout,0.4756,1
+tfidf,heavy,Finish paying for the order,Checkout | Checkout now,Place order for <item>. The cart should now contain <itemcount> items,0.0852,0
+tfidf,identity,Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),1.0000,1
+tfidf,light,Add <item> and the cart will contain <n> items,Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),0.4503,1
+tfidf,moderate,After adding <item> the cart should hold <itemCount> items,Add <item> and the cart will now contain <itemCount> item(s),Cart now contains <itemCount> number of items,0.0813,0
+tfidf,heavy,Putting <product> in the basket raises its size to <count>,Add <item> and the cart will now contain <itemCount> item(s),Go to the store website,0.0000,0
+tfidf,identity,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,1.0000,1
+tfidf,light,Place an order for <item>; the cart should contain <n> items,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,0.6249,1
+tfidf,moderate,Order <item> and expect <count> items in the cart,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,0.1437,1
+tfidf,heavy,Buy <book> and the basket then has <qty> entries,Place order for <item>. The cart should now contain <itemcount> items,The word <word> has <count> vowels,0.0769,0
+tfidf,negative,Upload a profile picture,(orphan),Go to the store website,0.0000,
+tfidf,negative,Reset the password using the email link,(orphan),Sign up as <name> with email <email> and <password>,0.0666,
+tfidf,negative,Download the monthly invoice as PDF,(orphan),Go to the store website,0.0000,
+tfidf,negative,Change the language to French,(orphan),Go to the store website,0.0000,
+tfidf,negative,The weather forecast shows rain,(orphan),Go to the store website,0.0000,
+tfidf,negative,Rate the product five stars,(orphan),Go to the store website,0.0000,
+tfidf,negative,Apply the discount code <code>,(orphan),Go to the store website,0.0000,
+tfidf,negative,Export the report to Excel,(orphan),Go to the store website,0.0000,
+tfidf,negative,Enable two-factor authentication,(orphan),Go to the store website,0.0000,
+tfidf,negative,Delete the shipping address,(orphan),Go to the store website,0.0000,
+tfidf,negative,Translate the page into Spanish,(orphan),Go to the store website,0.0000,
+tfidf,negative,Schedule a delivery for tomorrow,(orphan),Go to the store website,0.0000,
+tfidf,negative,The chart displays monthly revenue,(orphan),Go to the store website,0.0000,
+tfidf,negative,Divide <a> by <b> to get <result>,(orphan),Subtract <b> from <a> to get <result>,0.2132,
+tfidf,negative,The sentence <s> has <n> consonants,(orphan),The word <word> has <count> vowels,0.1196,
+tfidf,negative,Print the receipt,(orphan),Go to the store website,0.0000,
+tfidf,negative,Subscribe to the newsletter,(orphan),Go to the store website,0.0000,
+tfidf,negative,Archive old orders,(orphan),Go to the store website,0.0000,
+tfidf,negative,Compare two products side by side,(orphan),Go to the store website,0.0000,
+tfidf,negative,Contact customer support by chat,(orphan),Log out the customer,0.0748,
+embedding,identity,Go to the store website,Go to the store website | Go to active admin store,Go to the store website,1.0000,1
+embedding,light,Go to the shop website,Go to the store website | Go to active admin store,Go to the store website,1.0000,1
+embedding,moderate,Open the store's web site,Go to the store website | Go to active admin store,Go to the store website,0.7673,1
+embedding,heavy,Navigate to the online shop homepage,Go to the store website | Go to active admin store,Go to the store website,0.7416,1
+embedding,identity,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,1.0000,1
+embedding,light,Add <x> to <y> and get <sum>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,1.0000,1
+embedding,moderate,Adding <a> and <b> gives <result>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,1.0000,1
+embedding,heavy,The sum of <a> plus <b> equals <total>,Add <a> and <b> to get <result>,Cart now contains <itemCount> number of items,0.7882,0
+embedding,identity,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,1.0000,1
+embedding,light,Subtract <b> from <a> to obtain <result>,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,0.8976,1
+embedding,moderate,Take <b> away from <a> giving <result>,Subtract <b> from <a> to get <result>,Sign up as <name> with email <email> and <password>,0.6031,0
+embedding,heavy,<a> minus <b> equals <difference>,Subtract <b> from <a> to get <result>,Cart now contains <itemCount> number of items,0.8251,0
+embedding,identity,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,1.0000,1
+embedding,light,Multiply <a> by <b> to get <result>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,0.7769,1
+embedding,moderate,Multiplying <a> and <b> yields <product>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,0.7865,1
+embedding,heavy,The product of <a> times <b> is <result>,Multiply <a> and <b> to get <result>,Give an option to Log Out,0.6738,0
+embedding,identity,Give an option to Log In,Give an option to Log In,Give an option to Log In,1.0000,1
+embedding,light,Give the option to log in,Give an option to Log In,Give an option to Log In,1.0000,1
+embedding,moderate,Offer a login option,Give an option to Log In,Clear previous login,0.7067,0
+embedding,heavy,A sign-in link should be available,Give an option to Log In,Give an option to Log In,0.8474,1
+embedding,identity,Show the log in status for user <name>,Show the log in status for user <name> | Check if the user <name> is logged in,Show the log in status for user <name>,1.0000,1
+embedding,light,Show the login status for user <name>,Show the log in status for user <name> | Check if the user <name> is logged in,Show the log in status for user <name>,0.7435,1
+embedding,moderate,Display whether user <name> is logged in,Show the log in status for user <name> | Check if the user <name> is logged in,Show the log in status for user <name>,0.8883,1
+embedding,heavy,The welcome banner names <name> as the signed-in account,Show the log in status for user <name> | Check if the user <name> is logged in,Sign up a new customer with name <name> email <email> and <password>,0.8040,0
+embedding,identity,Login as name <name> and <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Login as name <name> and <password>,1.0000,1
+embedding,light,Log in as name <name> with <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Give an option to Log In,0.9096,0
+embedding,moderate,Login using name <name> and password <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Login as name <name> and <password>,0.9658,1
+embedding,heavy,Authenticate as <name> using the secret <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Sign up as <name> with email <email> and <password>,0.4286,0
+embedding,identity,Log out the customer,Log out the customer | Log out,Log out the customer,1.0000,1
+embedding,light,Log the customer out,Log out the customer | Log out,Log out the customer,1.0000,1
+embedding,moderate,The customer logs out,Log out the customer | Log out,Log out the customer,1.0000,1
+embedding,heavy,Sign the shopper off,Log out the customer | Log out,Sign up a new customer with name <name> email <email> and <password>,0.5971,0
+embedding,identity,Clear previous login,Clear previous login,Clear previous login,1.0000,1
+embedding,light,Clear any previous login,Clear previous login,Clear previous login,1.0000,1
+embedding,moderate,Remove the earlier login session,Clear previous login,Clear previous login,0.6994,1
+embedding,heavy,Make sure nobody is still signed in from before,Clear previous login,Give an option to Log In,0.8046,0
+embedding,identity,Give an option to Log Out,Give an option to Log Out,Give an option to Log Out,1.0000,1
+embedding,light,Give an option to log out,Give an option to Log Out,Give an option to Log Out,1.0000,1
+embedding,moderate,Offer a logout option,Give an option to Log Out,See items available for purchase.,0.5829,0
+embedding,heavy,A sign-out link should be visible,Give an option to Log Out,Sign up as <name> with email <email> and <password>,0.7474,0
+embedding,identity,Add item <item> to the cart.,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,1.0000,1
+embedding,light,Add item <item> to cart,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,1.0000,1
+embedding,moderate,Put the item <item> in the shopping cart,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),See items available for purchase.,0.9656,0
+embedding,heavy,Place <product> into the basket,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Sign up a new customer with name <name> email <email> and <password>,0.5189,0
+embedding,identity,Checkout now,Checkout now | Checkout,Checkout now,1.0000,1
+embedding,light,Check out now,Checkout now | Checkout,Give an option to Log Out,0.7290,0
+embedding,moderate,Proceed to checkout immediately,Checkout now | Checkout,Checkout now,0.6189,1
+embedding,heavy,Complete the purchase,Checkout now | Checkout,See items available for purchase.,0.8208,0
+embedding,identity,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,1.0000,1
+embedding,light,The cart now contains <n> items,Cart now contains <itemCount> number of items,Place order for <item>. The cart should now contain <itemcount> items,0.9784,0
+embedding,moderate,Cart holds <itemCount> items,Cart now contains <itemCount> number of items,Place order for <item>. The cart should now contain <itemcount> items,0.9313,0
+embedding,heavy,There should be <count> products in the basket,Cart now contains <itemCount> number of items,Sign up a new customer with name <name> email <email> and <password>,0.4536,0
+embedding,identity,Sign up as <name> with email <email> and <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,1.0000,1
+embedding,light,Sign up as <name> with email <email> and password <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,0.9377,1
+embedding,moderate,Register as <name> using email <email> and <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,0.8751,1
+embedding,heavy,Create an account for <user> with address <mail> and secret <pwd>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,0.7933,1
+embedding,identity,See items available for purchase.,See items available for purchase.,See items available for purchase.,1.0000,1
+embedding,light,See the items available for purchase,See items available for purchase.,See items available for purchase.,1.0000,1
+embedding,moderate,View products that can be bought,See items available for purchase.,Go to active admin store,0.8252,0
+embedding,heavy,The catalogue lists goods for sale,See items available for purchase.,Log out,0.6856,0
+embedding,identity,The word <word> has <count> vowels,The word <word> has <count> vowels,The word <word> has <count> vowels,1.0000,1
+embedding,light,The word <word> contains <count> vowels,The word <word> has <count> vowels,The word <word> has <count> vowels,0.8818,1
+embedding,moderate,Word <w> has <n> vowel letters,The word <word> has <count> vowels,The word <word> has <count> vowels,0.9118,1
+embedding,heavy,"Counting a, e, i, o, u in <word> gives <count>",The word <word> has <count> vowels,Log out,0.3978,0
+embedding,identity,The vowels in English are <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,1.0000,1
+embedding,light,English vowels are <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,1.0000,1
+embedding,moderate,The English vowels are listed as <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,0.8963,1
+embedding,heavy,The set of vowel letters in English is <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,0.8316,1
+embedding,identity,Show a message <message> <linkText>,Show a message <message> <linkText>,Show a message <message> <linkText>,1.0000,1
+embedding,light,Show the message <message> <link>,Show a message <message> <linkText>,Show a message <message> <linkText>,1.0000,1
+embedding,moderate,Display a message <message> with link <linkText>,Show a message <message> <linkText>,Show a message <message> <linkText>,0.7996,1
+embedding,heavy,A notice reading <message> appears next to <linkText>,Show a message <message> <linkText>,Clear previous login,0.5355,0
+embedding,identity,Check if the user <name> is logged in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,1.0000,1
+embedding,light,Check whether user <name> is logged in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,1.0000,1
+embedding,moderate,Verify the user <name> is signed in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,0.8574,1
+embedding,heavy,Confirm <name> currently has an active session,Check if the user <name> is logged in | Show the log in status for user <name>,Log in with customer name <name> and <password>,0.6480,0
+embedding,identity,Log out,Log out | Log out the customer,Log out,1.0000,1
+embedding,light,Logout,Log out | Log out the customer,Checkout now,0.1454,0
+embedding,moderate,Log off,Log out | Log out the customer,Log out,0.8220,1
+embedding,heavy,End the session,Log out | Log out the customer,Log out the customer,0.6304,1
+embedding,identity,Log in with customer name <name> and <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,1.0000,1
+embedding,light,Log in with customer name <name> and password <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,0.9276,1
+embedding,moderate,Sign in with customer <name> and <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,0.9002,1
+embedding,heavy,Enter the shop as shopper <name> using <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Go to active admin store,0.6739,0
+embedding,identity,Sign up a new customer with name <name> email <email> and <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,1.0000,1
+embedding,light,Sign up a new customer named <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,1.0000,1
+embedding,moderate,"Register a new customer <name>, email <email>, password <password>",Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,0.8405,1
+embedding,heavy,Create a fresh shopper account for <name> at <email> protected by <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,0.6481,1
+embedding,identity,Go to active admin store,Go to active admin store | Go to the store website,Go to active admin store,1.0000,1
+embedding,light,Go to the active admin store,Go to active admin store | Go to the store website,Go to active admin store,1.0000,1
+embedding,moderate,Open the Active Admin shop,Go to active admin store | Go to the store website,Go to active admin store,0.9245,1
+embedding,heavy,Visit the admin demo storefront,Go to active admin store | Go to the store website,Go to active admin store,0.6168,1
+embedding,identity,Checkout,Checkout | Checkout now,Checkout,1.0000,1
+embedding,light,Check out,Checkout | Checkout now,Give an option to Log Out,0.7290,0
+embedding,moderate,Do the checkout,Checkout | Checkout now,Checkout,1.0000,1
+embedding,heavy,Finish paying for the order,Checkout | Checkout now,Place order for <item>. The cart should now contain <itemcount> items,0.8187,0
+embedding,identity,Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),1.0000,1
+embedding,light,Add <item> and the cart will contain <n> items,Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),0.9649,1
+embedding,moderate,After adding <item> the cart should hold <itemCount> items,Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,0.9572,0
+embedding,heavy,Putting <product> in the basket raises its size to <count>,Add <item> and the cart will now contain <itemCount> item(s),Give an option to Log In,0.7022,0
+embedding,identity,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,1.0000,1
+embedding,light,Place an order for <item>; the cart should contain <n> items,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,1.0000,1
+embedding,moderate,Order <item> and expect <count> items in the cart,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,0.9195,1
+embedding,heavy,Buy <book> and the basket then has <qty> entries,Place order for <item>. The cart should now contain <itemcount> items,Sign up as <name> with email <email> and <password>,0.7919,0
+embedding,negative,Upload a profile picture,(orphan),Log out the customer,0.4755,
+embedding,negative,Reset the password using the email link,(orphan),Clear previous login,0.7181,
+embedding,negative,Download the monthly invoice as PDF,(orphan),Check if the user <name> is logged in,0.4864,
+embedding,negative,Change the language to French,(orphan),The vowels in English are <vowels>,0.8936,
+embedding,negative,The weather forecast shows rain,(orphan),Multiply <a> and <b> to get <result>,0.4686,
+embedding,negative,Rate the product five stars,(orphan),Sign up a new customer with name <name> email <email> and <password>,0.5945,
+embedding,negative,Apply the discount code <code>,(orphan),See items available for purchase.,0.7325,
+embedding,negative,Export the report to Excel,(orphan),Check if the user <name> is logged in,0.5938,
+embedding,negative,Enable two-factor authentication,(orphan),Show the log in status for user <name>,0.6352,
+embedding,negative,Delete the shipping address,(orphan),Sign up a new customer with name <name> email <email> and <password>,0.7686,
+embedding,negative,Translate the page into Spanish,(orphan),The vowels in English are <vowels>,0.7886,
+embedding,negative,Schedule a delivery for tomorrow,(orphan),Give an option to Log In,0.6875,
+embedding,negative,The chart displays monthly revenue,(orphan),Check if the user <name> is logged in,0.7173,
+embedding,negative,Divide <a> by <b> to get <result>,(orphan),The word <word> has <count> vowels,0.4323,
+embedding,negative,The sentence <s> has <n> consonants,(orphan),The word <word> has <count> vowels,0.7606,
+embedding,negative,Print the receipt,(orphan),Check if the user <name> is logged in,0.5806,
+embedding,negative,Subscribe to the newsletter,(orphan),Sign up a new customer with name <name> email <email> and <password>,0.4561,
+embedding,negative,Archive old orders,(orphan),Place order for <item>. The cart should now contain <itemcount> items,0.7529,
+embedding,negative,Compare two products side by side,(orphan),Clear previous login,0.6044,
+embedding,negative,Contact customer support by chat,(orphan),Sign up a new customer with name <name> email <email> and <password>,0.7596,
+combined,identity,Go to the store website,Go to the store website | Go to active admin store,Go to the store website,1.0000,1
+combined,light,Go to the shop website,Go to the store website | Go to active admin store,Go to the store website,0.7118,1
+combined,moderate,Open the store's web site,Go to the store website | Go to active admin store,Go to the store website,0.5287,1
+combined,heavy,Navigate to the online shop homepage,Go to the store website | Go to active admin store,Go to the store website,0.4593,1
+combined,identity,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,1.0000,1
+combined,light,Add <x> to <y> and get <sum>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,0.9999,1
+combined,moderate,Adding <a> and <b> gives <result>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,0.9948,1
+combined,heavy,The sum of <a> plus <b> equals <total>,Add <a> and <b> to get <result>,Cart now contains <itemCount> number of items,0.4720,0
+combined,identity,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,1.0000,1
+combined,light,Subtract <b> from <a> to obtain <result>,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,0.7539,1
+combined,moderate,Take <b> away from <a> giving <result>,Subtract <b> from <a> to get <result>,Log out,0.3901,0
+combined,heavy,<a> minus <b> equals <difference>,Subtract <b> from <a> to get <result>,Cart now contains <itemCount> number of items,0.4675,0
+combined,identity,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,1.0000,1
+combined,light,Multiply <a> by <b> to get <result>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,0.7356,1
+combined,moderate,Multiplying <a> and <b> yields <product>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,0.4170,1
+combined,heavy,The product of <a> times <b> is <result>,Multiply <a> and <b> to get <result>,Sign up a new customer with name <name> email <email> and <password>,0.3333,0
+combined,identity,Give an option to Log In,Give an option to Log In,Give an option to Log In,1.0000,1
+combined,light,Give the option to log in,Give an option to Log In,Give an option to Log In,1.0000,1
+combined,moderate,Offer a login option,Give an option to Log In,Give an option to Log Out,0.4749,0
+combined,heavy,A sign-in link should be available,Give an option to Log In,Give an option to Log In,0.5271,1
+combined,identity,Show the log in status for user <name>,Show the log in status for user <name> | Check if the user <name> is logged in,Show the log in status for user <name>,1.0000,1
+combined,light,Show the login status for user <name>,Show the log in status for user <name> | Check if the user <name> is logged in,Show the log in status for user <name>,0.6356,1
+combined,moderate,Display whether user <name> is logged in,Show the log in status for user <name> | Check if the user <name> is logged in,Check if the user <name> is logged in,0.7528,1
+combined,heavy,The welcome banner names <name> as the signed-in account,Show the log in status for user <name> | Check if the user <name> is logged in,Sign up a new customer with name <name> email <email> and <password>,0.5090,0
+combined,identity,Login as name <name> and <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Login as name <name> and <password>,1.0000,1
+combined,light,Log in as name <name> with <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Give an option to Log In,0.7740,0
+combined,moderate,Login using name <name> and password <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Login as name <name> and <password>,0.7546,1
+combined,heavy,Authenticate as <name> using the secret <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Sign up as <name> with email <email> and <password>,0.3208,0
+combined,identity,Log out the customer,Log out the customer | Log out,Log out the customer,1.0000,1
+combined,light,Log the customer out,Log out the customer | Log out,Log out the customer,0.6991,1
+combined,moderate,The customer logs out,Log out the customer | Log out,Log out the customer,0.7711,1
+combined,heavy,Sign the shopper off,Log out the customer | Log out,Sign up a new customer with name <name> email <email> and <password>,0.4318,0
+combined,identity,Clear previous login,Clear previous login,Clear previous login,1.0000,1
+combined,light,Clear any previous login,Clear previous login,Clear previous login,0.9943,1
+combined,moderate,Remove the earlier login session,Clear previous login,Clear previous login,0.3847,1
+combined,heavy,Make sure nobody is still signed in from before,Clear previous login,Sign up as <name> with email <email> and <password>,0.5178,0
+combined,identity,Give an option to Log Out,Give an option to Log Out,Give an option to Log Out,1.0000,1
+combined,light,Give an option to log out,Give an option to Log Out,Give an option to Log Out,0.9970,1
+combined,moderate,Offer a logout option,Give an option to Log Out,Give an option to Log In,0.4070,0
+combined,heavy,A sign-out link should be visible,Give an option to Log Out,Sign up as <name> with email <email> and <password>,0.4787,0
+combined,identity,Add item <item> to the cart.,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,1.0000,1
+combined,light,Add item <item> to cart,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,0.9969,1
+combined,moderate,Put the item <item> in the shopping cart,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),See items available for purchase.,0.5841,0
+combined,heavy,Place <product> into the basket,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Place order for <item>. The cart should now contain <itemcount> items,0.4275,0
+combined,identity,Checkout now,Checkout now | Checkout,Checkout now,1.0000,1
+combined,light,Check out now,Checkout now | Checkout,Log out,0.5470,0
+combined,moderate,Proceed to checkout immediately,Checkout now | Checkout,Checkout now,0.4374,1
+combined,heavy,Complete the purchase,Checkout now | Checkout,See items available for purchase.,0.5744,0
+combined,identity,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,1.0000,1
+combined,light,The cart now contains <n> items,Cart now contains <itemCount> number of items,Place order for <item>. The cart should now contain <itemcount> items,0.8262,0
+combined,moderate,Cart holds <itemCount> items,Cart now contains <itemCount> number of items,Place order for <item>. The cart should now contain <itemcount> items,0.5916,0
+combined,heavy,There should be <count> products in the basket,Cart now contains <itemCount> number of items,Sign up a new customer with name <name> email <email> and <password>,0.2365,0
+combined,identity,Sign up as <name> with email <email> and <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,1.0000,1
+combined,light,Sign up as <name> with email <email> and password <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,0.8988,1
+combined,moderate,Register as <name> using email <email> and <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,0.6328,1
+combined,heavy,Create an account for <user> with address <mail> and secret <pwd>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,0.4959,1
+combined,identity,See items available for purchase.,See items available for purchase.,See items available for purchase.,1.0000,1
+combined,light,See the items available for purchase,See items available for purchase.,See items available for purchase.,0.9981,1
+combined,moderate,View products that can be bought,See items available for purchase.,Go to active admin store,0.4855,0
+combined,heavy,The catalogue lists goods for sale,See items available for purchase.,Log out the customer,0.4325,0
+combined,identity,The word <word> has <count> vowels,The word <word> has <count> vowels,The word <word> has <count> vowels,1.0000,1
+combined,light,The word <word> contains <count> vowels,The word <word> has <count> vowels,The word <word> has <count> vowels,0.6917,1
+combined,moderate,Word <w> has <n> vowel letters,The word <word> has <count> vowels,The word <word> has <count> vowels,0.8051,1
+combined,heavy,"Counting a, e, i, o, u in <word> gives <count>",The word <word> has <count> vowels,Sign up a new customer with name <name> email <email> and <password>,0.3030,0
+combined,identity,The vowels in English are <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,1.0000,1
+combined,light,English vowels are <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,0.7755,1
+combined,moderate,The English vowels are listed as <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,0.5989,1
+combined,heavy,The set of vowel letters in English is <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,0.5716,1
+combined,identity,Show a message <message> <linkText>,Show a message <message> <linkText>,Show a message <message> <linkText>,1.0000,1
+combined,light,Show the message <message> <link>,Show a message <message> <linkText>,Show a message <message> <linkText>,1.0000,1
+combined,moderate,Display a message <message> with link <linkText>,Show a message <message> <linkText>,Show a message <message> <linkText>,0.6380,1
+combined,heavy,A notice reading <message> appears next to <linkText>,Show a message <message> <linkText>,Go to the store website,0.3682,0
+combined,identity,Check if the user <name> is logged in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,1.0000,1
+combined,light,Check whether user <name> is logged in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,0.9985,1
+combined,moderate,Verify the user <name> is signed in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,0.5696,1
+combined,heavy,Confirm <name> currently has an active session,Check if the user <name> is logged in | Show the log in status for user <name>,Go to active admin store,0.4568,0
+combined,identity,Log out,Log out | Log out the customer,Log out,1.0000,1
+combined,light,Logout,Log out | Log out the customer,Show a message <message> <linkText>,0.1964,0
+combined,moderate,Log off,Log out | Log out the customer,Log out,0.5768,1
+combined,heavy,End the session,Log out | Log out the customer,Log out the customer,0.4090,1
+combined,identity,Log in with customer name <name> and <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,1.0000,1
+combined,light,Log in with customer name <name> and password <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,0.8870,1
+combined,moderate,Sign in with customer <name> and <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,0.8013,1
+combined,heavy,Enter the shop as shopper <name> using <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Go to active admin store,0.4245,0
+combined,identity,Sign up a new customer with name <name> email <email> and <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,1.0000,1
+combined,light,Sign up a new customer named <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,0.9986,1
+combined,moderate,"Register a new customer <name>, email <email>, password <password>",Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,0.6733,1
+combined,heavy,Create a fresh shopper account for <name> at <email> protected by <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,0.4221,1
+combined,identity,Go to active admin store,Go to active admin store | Go to the store website,Go to active admin store,1.0000,1
+combined,light,Go to the active admin store,Go to active admin store | Go to the store website,Go to active admin store,0.9981,1
+combined,moderate,Open the Active Admin shop,Go to active admin store | Go to the store website,Go to active admin store,0.6752,1
+combined,heavy,Visit the admin demo storefront,Go to active admin store | Go to the store website,Go to active admin store,0.4516,1
+combined,identity,Checkout,Checkout | Checkout now,Checkout,1.0000,1
+combined,light,Check out,Checkout | Checkout now,Log out,0.5597,0
+combined,moderate,Do the checkout,Checkout | Checkout now,Checkout now,0.9169,1
+combined,heavy,Finish paying for the order,Checkout | Checkout now,Place order for <item>. The cart should now contain <itemcount> items,0.5330,0
+combined,identity,Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),1.0000,1
+combined,light,Add <item> and the cart will contain <n> items,Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),0.9839,1
+combined,moderate,After adding <item> the cart should hold <itemCount> items,Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,0.6547,0
+combined,heavy,Putting <product> in the basket raises its size to <count>,Add <item> and the cart will now contain <itemCount> item(s),Give an option to Log In,0.4693,0
+combined,identity,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,1.0000,1
+combined,light,Place an order for <item>; the cart should contain <n> items,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,0.9986,1
+combined,moderate,Order <item> and expect <count> items in the cart,Place order for <item>. The cart should now contain <itemcount> items,Add item <item> to the cart.,0.6042,0
+combined,heavy,Buy <book> and the basket then has <qty> entries,Place order for <item>. The cart should now contain <itemcount> items,Sign up as <name> with email <email> and <password>,0.4844,0
+combined,negative,Upload a profile picture,(orphan),Log out the customer,0.3429,
+combined,negative,Reset the password using the email link,(orphan),Sign up as <name> with email <email> and <password>,0.3921,
+combined,negative,Download the monthly invoice as PDF,(orphan),Sign up a new customer with name <name> email <email> and <password>,0.3469,
+combined,negative,Change the language to French,(orphan),The word <word> has <count> vowels,0.4436,
+combined,negative,The weather forecast shows rain,(orphan),Log in with customer name <name> and <password>,0.3209,
+combined,negative,Rate the product five stars,(orphan),Sign up a new customer with name <name> email <email> and <password>,0.3912,
+combined,negative,Apply the discount code <code>,(orphan),See items available for purchase.,0.4525,
+combined,negative,Export the report to Excel,(orphan),Check if the user <name> is logged in,0.3897,
+combined,negative,Enable two-factor authentication,(orphan),Show the log in status for user <name>,0.4115,
+combined,negative,Delete the shipping address,(orphan),Sign up a new customer with name <name> email <email> and <password>,0.4678,
+combined,negative,Translate the page into Spanish,(orphan),The vowels in English are <vowels>,0.3823,
+combined,negative,Schedule a delivery for tomorrow,(orphan),Give an option to Log In,0.4325,
+combined,negative,The chart displays monthly revenue,(orphan),Check if the user <name> is logged in,0.4409,
+combined,negative,Divide <a> by <b> to get <result>,(orphan),The word <word> has <count> vowels,0.3066,
+combined,negative,The sentence <s> has <n> consonants,(orphan),The word <word> has <count> vowels,0.4734,
+combined,negative,Print the receipt,(orphan),Check if the user <name> is logged in,0.3836,
+combined,negative,Subscribe to the newsletter,(orphan),Sign up a new customer with name <name> email <email> and <password>,0.2454,
+combined,negative,Archive old orders,(orphan),Place order for <item>. The cart should now contain <itemcount> items,0.3982,
+combined,negative,Compare two products side by side,(orphan),Go to active admin store,0.3800,
+combined,negative,Contact customer support by chat,(orphan),Sign up a new customer with name <name> email <email> and <password>,0.4039,
+sbert,identity,Go to the store website,Go to the store website | Go to active admin store,Go to the store website,1.0000,1
+sbert,light,Go to the shop website,Go to the store website | Go to active admin store,Go to the store website,0.8636,1
+sbert,moderate,Open the store's web site,Go to the store website | Go to active admin store,Go to the store website,0.5150,1
+sbert,heavy,Navigate to the online shop homepage,Go to the store website | Go to active admin store,See items available for purchase.,0.4267,0
+sbert,identity,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,1.0000,1
+sbert,light,Add <x> to <y> and get <sum>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,0.9318,1
+sbert,moderate,Adding <a> and <b> gives <result>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,0.7590,1
+sbert,heavy,The sum of <a> plus <b> equals <total>,Add <a> and <b> to get <result>,Add <a> and <b> to get <result>,0.4153,1
+sbert,identity,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,1.0000,1
+sbert,light,Subtract <b> from <a> to obtain <result>,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,0.9144,1
+sbert,moderate,Take <b> away from <a> giving <result>,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,0.2689,1
+sbert,heavy,<a> minus <b> equals <difference>,Subtract <b> from <a> to get <result>,Subtract <b> from <a> to get <result>,0.4354,1
+sbert,identity,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,1.0000,1
+sbert,light,Multiply <a> by <b> to get <result>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,0.9507,1
+sbert,moderate,Multiplying <a> and <b> yields <product>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,0.6905,1
+sbert,heavy,The product of <a> times <b> is <result>,Multiply <a> and <b> to get <result>,Multiply <a> and <b> to get <result>,0.3808,1
+sbert,identity,Give an option to Log In,Give an option to Log In,Give an option to Log In,1.0000,1
+sbert,light,Give the option to log in,Give an option to Log In,Give an option to Log In,0.9774,1
+sbert,moderate,Offer a login option,Give an option to Log In,Give an option to Log In,0.8667,1
+sbert,heavy,A sign-in link should be available,Give an option to Log In,Give an option to Log In,0.5612,1
+sbert,identity,Show the log in status for user <name>,Show the log in status for user <name> | Check if the user <name> is logged in,Show the log in status for user <name>,1.0000,1
+sbert,light,Show the login status for user <name>,Show the log in status for user <name> | Check if the user <name> is logged in,Show the log in status for user <name>,0.9535,1
+sbert,moderate,Display whether user <name> is logged in,Show the log in status for user <name> | Check if the user <name> is logged in,Check if the user <name> is logged in,0.9183,1
+sbert,heavy,The welcome banner names <name> as the signed-in account,Show the log in status for user <name> | Check if the user <name> is logged in,Login as name <name> and <password>,0.5184,0
+sbert,identity,Login as name <name> and <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Login as name <name> and <password>,1.0000,1
+sbert,light,Log in as name <name> with <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Login as name <name> and <password>,0.9477,1
+sbert,moderate,Login using name <name> and password <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Login as name <name> and <password>,0.8583,1
+sbert,heavy,Authenticate as <name> using the secret <password>,Login as name <name> and <password> | Log in with customer name <name> and <password>,Give an option to Log In,0.3842,0
+sbert,identity,Log out the customer,Log out the customer | Log out,Log out the customer,1.0000,1
+sbert,light,Log the customer out,Log out the customer | Log out,Log out the customer,0.9610,1
+sbert,moderate,The customer logs out,Log out the customer | Log out,Log out the customer,0.8557,1
+sbert,heavy,Sign the shopper off,Log out the customer | Log out,Log out the customer,0.5193,1
+sbert,identity,Clear previous login,Clear previous login,Clear previous login,1.0000,1
+sbert,light,Clear any previous login,Clear previous login,Clear previous login,0.9816,1
+sbert,moderate,Remove the earlier login session,Clear previous login,Clear previous login,0.7708,1
+sbert,heavy,Make sure nobody is still signed in from before,Clear previous login,Clear previous login,0.4668,1
+sbert,identity,Give an option to Log Out,Give an option to Log Out,Give an option to Log Out,1.0000,1
+sbert,light,Give an option to log out,Give an option to Log Out,Give an option to Log Out,1.0000,1
+sbert,moderate,Offer a logout option,Give an option to Log Out,Give an option to Log Out,0.8726,1
+sbert,heavy,A sign-out link should be visible,Give an option to Log Out,Give an option to Log Out,0.5830,1
+sbert,identity,Add item <item> to the cart.,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,1.0000,1
+sbert,light,Add item <item> to cart,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,0.8909,1
+sbert,moderate,Put the item <item> in the shopping cart,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,0.8285,1
+sbert,heavy,Place <product> into the basket,Add item <item> to the cart. | Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,0.4110,1
+sbert,identity,Checkout now,Checkout now | Checkout,Checkout now,1.0000,1
+sbert,light,Check out now,Checkout now | Checkout,Checkout now,0.6033,1
+sbert,moderate,Proceed to checkout immediately,Checkout now | Checkout,Checkout now,0.6581,1
+sbert,heavy,Complete the purchase,Checkout now | Checkout,See items available for purchase.,0.5799,0
+sbert,identity,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,1.0000,1
+sbert,light,The cart now contains <n> items,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,0.8252,1
+sbert,moderate,Cart holds <itemCount> items,Cart now contains <itemCount> number of items,Cart now contains <itemCount> number of items,0.7266,1
+sbert,heavy,There should be <count> products in the basket,Cart now contains <itemCount> number of items,See items available for purchase.,0.5024,0
+sbert,identity,Sign up as <name> with email <email> and <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,1.0000,1
+sbert,light,Sign up as <name> with email <email> and password <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,0.8909,1
+sbert,moderate,Register as <name> using email <email> and <password>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,0.7817,1
+sbert,heavy,Create an account for <user> with address <mail> and secret <pwd>,Sign up as <name> with email <email> and <password> | Sign up a new customer with name <name> email <email> and <password>,Sign up as <name> with email <email> and <password>,0.4176,1
+sbert,identity,See items available for purchase.,See items available for purchase.,See items available for purchase.,1.0000,1
+sbert,light,See the items available for purchase,See items available for purchase.,See items available for purchase.,0.9362,1
+sbert,moderate,View products that can be bought,See items available for purchase.,See items available for purchase.,0.7063,1
+sbert,heavy,The catalogue lists goods for sale,See items available for purchase.,See items available for purchase.,0.6972,1
+sbert,identity,The word <word> has <count> vowels,The word <word> has <count> vowels,The word <word> has <count> vowels,1.0000,1
+sbert,light,The word <word> contains <count> vowels,The word <word> has <count> vowels,The word <word> has <count> vowels,0.9096,1
+sbert,moderate,Word <w> has <n> vowel letters,The word <word> has <count> vowels,The word <word> has <count> vowels,0.8901,1
+sbert,heavy,"Counting a, e, i, o, u in <word> gives <count>",The word <word> has <count> vowels,The word <word> has <count> vowels,0.3279,1
+sbert,identity,The vowels in English are <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,1.0000,1
+sbert,light,English vowels are <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,0.9720,1
+sbert,moderate,The English vowels are listed as <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,0.8765,1
+sbert,heavy,The set of vowel letters in English is <vowels>,The vowels in English are <vowels>,The vowels in English are <vowels>,0.8337,1
+sbert,identity,Show a message <message> <linkText>,Show a message <message> <linkText>,Show a message <message> <linkText>,1.0000,1
+sbert,light,Show the message <message> <link>,Show a message <message> <linkText>,Show a message <message> <linkText>,0.9602,1
+sbert,moderate,Display a message <message> with link <linkText>,Show a message <message> <linkText>,Show a message <message> <linkText>,0.7468,1
+sbert,heavy,A notice reading <message> appears next to <linkText>,Show a message <message> <linkText>,Show a message <message> <linkText>,0.4087,1
+sbert,identity,Check if the user <name> is logged in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,1.0000,1
+sbert,light,Check whether user <name> is logged in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,0.9915,1
+sbert,moderate,Verify the user <name> is signed in,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,0.7870,1
+sbert,heavy,Confirm <name> currently has an active session,Check if the user <name> is logged in | Show the log in status for user <name>,Check if the user <name> is logged in,0.4953,1
+sbert,identity,Log out,Log out | Log out the customer,Log out,1.0000,1
+sbert,light,Logout,Log out | Log out the customer,Log out,0.8683,1
+sbert,moderate,Log off,Log out | Log out the customer,Log out,0.9092,1
+sbert,heavy,End the session,Log out | Log out the customer,Log out,0.5273,1
+sbert,identity,Log in with customer name <name> and <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,1.0000,1
+sbert,light,Log in with customer name <name> and password <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,0.9085,1
+sbert,moderate,Sign in with customer <name> and <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Log in with customer name <name> and <password>,0.7772,1
+sbert,heavy,Enter the shop as shopper <name> using <password>,Log in with customer name <name> and <password> | Login as name <name> and <password>,Add item <item> to the cart.,0.4111,0
+sbert,identity,Sign up a new customer with name <name> email <email> and <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,1.0000,1
+sbert,light,Sign up a new customer named <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,0.9859,1
+sbert,moderate,"Register a new customer <name>, email <email>, password <password>",Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Sign up a new customer with name <name> email <email> and <password>,0.7150,1
+sbert,heavy,Create a fresh shopper account for <name> at <email> protected by <password>,Sign up a new customer with name <name> email <email> and <password> | Sign up as <name> with email <email> and <password>,Go to active admin store,0.3487,0
+sbert,identity,Go to active admin store,Go to active admin store | Go to the store website,Go to active admin store,1.0000,1
+sbert,light,Go to the active admin store,Go to active admin store | Go to the store website,Go to active admin store,0.9617,1
+sbert,moderate,Open the Active Admin shop,Go to active admin store | Go to the store website,Go to active admin store,0.8872,1
+sbert,heavy,Visit the admin demo storefront,Go to active admin store | Go to the store website,Go to active admin store,0.6746,1
+sbert,identity,Checkout,Checkout | Checkout now,Checkout,1.0000,1
+sbert,light,Check out,Checkout | Checkout now,Checkout,0.4411,1
+sbert,moderate,Do the checkout,Checkout | Checkout now,Checkout,0.7789,1
+sbert,heavy,Finish paying for the order,Checkout | Checkout now,Checkout,0.4309,1
+sbert,identity,Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),1.0000,1
+sbert,light,Add <item> and the cart will contain <n> items,Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),0.9175,1
+sbert,moderate,After adding <item> the cart should hold <itemCount> items,Add <item> and the cart will now contain <itemCount> item(s),Add <item> and the cart will now contain <itemCount> item(s),0.7719,1
+sbert,heavy,Putting <product> in the basket raises its size to <count>,Add <item> and the cart will now contain <itemCount> item(s),Add item <item> to the cart.,0.3393,0
+sbert,identity,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,1.0000,1
+sbert,light,Place an order for <item>; the cart should contain <n> items,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,0.8955,1
+sbert,moderate,Order <item> and expect <count> items in the cart,Place order for <item>. The cart should now contain <itemcount> items,Place order for <item>. The cart should now contain <itemcount> items,0.6462,1
+sbert,heavy,Buy <book> and the basket then has <qty> entries,Place order for <item>. The cart should now contain <itemcount> items,See items available for purchase.,0.5848,0
+sbert,negative,Upload a profile picture,(orphan),Login as name <name> and <password>,0.2257,
+sbert,negative,Reset the password using the email link,(orphan),Sign up as <name> with email <email> and <password>,0.4190,
+sbert,negative,Download the monthly invoice as PDF,(orphan),See items available for purchase.,0.1917,
+sbert,negative,Change the language to French,(orphan),The vowels in English are <vowels>,0.2688,
+sbert,negative,The weather forecast shows rain,(orphan),The word <word> has <count> vowels,0.1395,
+sbert,negative,Rate the product five stars,(orphan),Multiply <a> and <b> to get <result>,0.2766,
+sbert,negative,Apply the discount code <code>,(orphan),Subtract <b> from <a> to get <result>,0.2856,
+sbert,negative,Export the report to Excel,(orphan),Multiply <a> and <b> to get <result>,0.1054,
+sbert,negative,Enable two-factor authentication,(orphan),Give an option to Log In,0.3896,
+sbert,negative,Delete the shipping address,(orphan),Log out the customer,0.3624,
+sbert,negative,Translate the page into Spanish,(orphan),Show a message <message> <linkText>,0.2047,
+sbert,negative,Schedule a delivery for tomorrow,(orphan),Place order for <item>. The cart should now contain <itemcount> items,0.3472,
+sbert,negative,The chart displays monthly revenue,(orphan),See items available for purchase.,0.2869,
+sbert,negative,Divide <a> by <b> to get <result>,(orphan),Multiply <a> and <b> to get <result>,0.7121,
+sbert,negative,The sentence <s> has <n> consonants,(orphan),The word <word> has <count> vowels,0.6283,
+sbert,negative,Print the receipt,(orphan),Show a message <message> <linkText>,0.3745,
+sbert,negative,Subscribe to the newsletter,(orphan),Sign up as <name> with email <email> and <password>,0.3570,
+sbert,negative,Archive old orders,(orphan),Place order for <item>. The cart should now contain <itemcount> items,0.3916,
+sbert,negative,Compare two products side by side,(orphan),See items available for purchase.,0.2613,
+sbert,negative,Contact customer support by chat,(orphan),Log out the customer,0.5494,

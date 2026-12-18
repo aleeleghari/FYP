@@ -1,0 +1,37 @@
+file,scenario,line,step_text,smell,matched_text,exact_fix
+CustomerLogout.spec,Customer Log out,6,name: John18 | email: john18.doe@example.com | password: password,Hard-Coded Data (Table),john18.doe@example.com,"Column ""email"" holds a literal credential-like value (""john18.doe@example.com""). Reference it via a fixture/environment variable instead of committing it to the spec."
+CustomerLogout.spec,Customer Log out,6,name: John18 | email: john18.doe@example.com | password: password,Magic Value (Email),john18.doe@example.com,"Column ""email"" has a hard-coded email address. Parameterize or use a test-fixture generator."
+CustomerLogout.spec,Customer Log out,6,name: John18 | email: john18.doe@example.com | password: password,Hard-Coded Data (Table),password,"Column ""password"" holds a literal credential-like value (""password""). Reference it via a fixture/environment variable instead of committing it to the spec."
+CustomerLogout.spec,Customer Log out,7,name: Jane18 | email: jane18.doe@example.com | password: password,Hard-Coded Data (Table),jane18.doe@example.com,"Column ""email"" holds a literal credential-like value (""jane18.doe@example.com""). Reference it via a fixture/environment variable instead of committing it to the spec."
+CustomerLogout.spec,Customer Log out,7,name: Jane18 | email: jane18.doe@example.com | password: password,Magic Value (Email),jane18.doe@example.com,"Column ""email"" has a hard-coded email address. Parameterize or use a test-fixture generator."
+CustomerLogout.spec,Customer Log out,7,name: Jane18 | email: jane18.doe@example.com | password: password,Hard-Coded Data (Table),password,"Column ""password"" holds a literal credential-like value (""password""). Reference it via a fixture/environment variable instead of committing it to the spec."
+CustomerSignup.spec,Customer Sign-up,10,"Sign up a new customer with name ""Jann18"" email ""jann18.doe@example.com"" and ""password""",Hard-Coded Data,Jann18,"Parameterize ""Jann18"" via <param> and a data table."
+CustomerSignup.spec,Customer Sign-up,10,"Sign up a new customer with name ""Jann18"" email ""jann18.doe@example.com"" and ""password""",Hard-Coded Data,jann18.doe@example.com,"Parameterize ""jann18.doe@example.com"" via <param> and a data table."
+CustomerSignup.spec,Customer Sign-up,10,"Sign up a new customer with name ""Jann18"" email ""jann18.doe@example.com"" and ""password""",Hard-Coded Data,password,"Parameterize ""password"" via <param> and a data table."
+CustomerSignup.spec,Customer Sign-up,11,"Check if the user ""Jann18"" is logged in",Conditional Steps,if,Remove conditional logic from steps; create separate scenarios for different conditions.
+CustomerSignup.spec,Customer Sign-up,11,"Check if the user ""Jann18"" is logged in",Hard-Coded Data,Jann18,"Parameterize ""Jann18"" via <param> and a data table."
+CustomerSignup.spec,Customer Sign-up,6,,Duplicate Scenario,Duplicates the scenario titled on line 1,Rename or merge this scenario so titles are unique within the file.
+PlaceOrder.spec,Buy a book,10,"Log in with customer name ""ScroogeMcduck"" and ""password""",Hard-Coded Data,ScroogeMcduck,"Parameterize ""ScroogeMcduck"" via <param> and a data table."
+PlaceOrder.spec,Buy a book,10,"Log in with customer name ""ScroogeMcduck"" and ""password""",Hard-Coded Data,password,"Parameterize ""password"" via <param> and a data table."
+PlaceOrder.spec,Buy a book,11,"Place order for ""Beginning Ruby: From Novice to Professional"". The cart should now contain ""1"" items",Hard-Coded Data,Beginning Ruby: From Novice to Professional,"Parameterize ""Beginning Ruby: From Novice to Professional"" via <param> and a data table."
+PlaceOrder.spec,Buy a book,11,"Place order for ""Beginning Ruby: From Novice to Professional"". The cart should now contain ""1"" items",Hard-Coded Data,1,"Parameterize ""1"" via <param> and a data table."
+PlaceOrder.spec,Cart retains items until order is placed,18,"Log in with customer name ""ScroogeMcduck"" and ""password""",Hard-Coded Data,ScroogeMcduck,"Parameterize ""ScroogeMcduck"" via <param> and a data table."
+PlaceOrder.spec,Cart retains items until order is placed,18,"Log in with customer name ""ScroogeMcduck"" and ""password""",Hard-Coded Data,password,"Parameterize ""password"" via <param> and a data table."
+PlaceOrder.spec,Cart retains items until order is placed,19,"Add ""Beginning Ruby: From Novice to Professional"" and the cart will now contain ""1"" item(s)",Multiple Actions per Step,and,"Split this step so each action is its own step.
+Before: * Add ""Beginning Ruby: From Novice to Professional"" and the cart will now contain ""1"" item(s)
+After:
+  * [first action]
+  * [second action]"
+PlaceOrder.spec,Cart retains items until order is placed,19,"Add ""Beginning Ruby: From Novice to Professional"" and the cart will now contain ""1"" item(s)",Hard-Coded Data,Beginning Ruby: From Novice to Professional,"Parameterize ""Beginning Ruby: From Novice to Professional"" via <param> and a data table."
+PlaceOrder.spec,Cart retains items until order is placed,19,"Add ""Beginning Ruby: From Novice to Professional"" and the cart will now contain ""1"" item(s)",Hard-Coded Data,1,"Parameterize ""1"" via <param> and a data table."
+PlaceOrder.spec,Cart retains items until order is placed,22,"Log in with customer name ""ScroogeMcduck"" and ""password""",Hard-Coded Data,ScroogeMcduck,"Parameterize ""ScroogeMcduck"" via <param> and a data table."
+PlaceOrder.spec,Cart retains items until order is placed,22,"Log in with customer name ""ScroogeMcduck"" and ""password""",Hard-Coded Data,password,"Parameterize ""password"" via <param> and a data table."
+PlaceOrder.spec,Cart retains items until order is placed,23,"Add ""The Well-Grounded Rubyist"" and the cart will now contain ""2"" item(s)",Multiple Actions per Step,and,"Split this step so each action is its own step.
+Before: * Add ""The Well-Grounded Rubyist"" and the cart will now contain ""2"" item(s)
+After:
+  * [first action]
+  * [second action]"
+PlaceOrder.spec,Cart retains items until order is placed,23,"Add ""The Well-Grounded Rubyist"" and the cart will now contain ""2"" item(s)",Hard-Coded Data,The Well-Grounded Rubyist,"Parameterize ""The Well-Grounded Rubyist"" via <param> and a data table."
+PlaceOrder.spec,Cart retains items until order is placed,23,"Add ""The Well-Grounded Rubyist"" and the cart will now contain ""2"" item(s)",Hard-Coded Data,2,"Parameterize ""2"" via <param> and a data table."
+PlaceOrder.spec,Cart retains items until order is placed,22,"Log in with customer name ""ScroogeMcduck"" and ""password""",Duplicate Step (Within Scenario),Repeats the step first seen on line 18,Remove the repeated step or replace it with a data-table-driven step.
+PlaceOrder.spec,Cart retains items until order is placed,24,Log out,Duplicate Step (Within Scenario),Repeats the step first seen on line 20,Remove the repeated step or replace it with a data-table-driven step.

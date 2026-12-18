@@ -1,0 +1,177 @@
+{
+  "timestamp": "2026-11-19T12:13:46.807488",
+  "statistics": {
+    "total": 2,
+    "passed": 0,
+    "failed": 2,
+    "error": 0,
+    "pass_rate": 0.0,
+    "execution_time": "0s"
+  },
+  "tests": [
+    {
+      "name": "data_store.spec",
+      "status": "FAILED",
+      "message": "13 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-19T12:13:46.806101",
+      "endTime": "2026-11-19T12:13:46.806101",
+      "specContent": "Data Store\n==========\n\ntags: java, csharp, dotnet, ruby, python, js\n\n* Initialize a project named \"data_store\" without example spec\n\nScenario data store refreshes after every scenario run\n------------------------------------------------------\n\n* Create a specification \"newSpec\" with the following contexts \n\n   |step text    |implementation        |\n   |-------------|----------------------|\n   |First context|\"inside first context\"|\n\n* Create a scenario \"newScenario\" in specification \"newSpec\" with steps to read and write to datastore \n\n   |step text                   |key       |value                         |datastore type|\n   |----------------------------|----------|------------------------------|--------------|\n   |Store in scenario datastore |gauge_test|Some temporary datastore value|Scenario      |\n   |Read from scenario datastore|gauge_test|                              |Scenario      |\n\n* Execute the current project and ensure success\n* Console should contain \"Some temporary datastore value\"\n\n* Statistics generated should have \n\n   |Statistics name|executed|passed|failed|skipped|\n   |---------------|--------|------|------|-------|\n   |Specifications |1       |1     |0     |0      |\n   |Scenarios      |1       |1     |0     |0      |\n\n* Console should contain \"Successfully generated html-report to =>\"\n\n* verify statistics in html with \n\n   |totalCount|passCount|failCount|skippedCount|\n   |----------|---------|---------|------------|\n   |1         |1        |0        |0           |\n\nSpec data store persists data between scenario runs\n---------------------------------------------------\n\n* Create a specification \"newSpec\" with the following contexts \n\n   |step text    |implementation        |\n   |-------------|----------------------|\n   |First context|\"inside first context\"|\n\n* Add tags \"hadjka\" to specification \"newspec\"\n* Create a scenario \"writeScenario\" in specification \"newSpec\" with step to write to datastore \n\n   |step text              |key       |value                         |datastore type|\n   |-----------------------|----------|------------------------------|--------------|\n   |Store in spec datastore|gauge_test|Some temporary datastore value|Spec          |\n\n* Create a scenario \"readScenario\" in specification \"newSpec\" with step to read from datastore \n\n   |step text          |key       |value|datastore type|\n   |-------------------|----------|-----|--------------|\n   |Read spec datastore|gauge_test|     |Spec          |\n\n* Execute the current project and ensure success\n* Console should contain \"Some temporary datastore value\"\n\n* Statistics generated should have \n\n   |Statistics name|executed|passed|failed|skipped|\n   |---------------|--------|------|------|-------|\n   |Specifications |1       |1     |0     |0      |\n   |Scenarios      |2       |2     |0     |0      |\n\n* Console should contain \"Successfully generated html-report to =>\"\n\n* verify statistics in html with \n\n   |totalCount|passCount|failCount|skippedCount|\n   |----------|---------|---------|------------|\n   |1         |1        |0        |0           |\n\nSuite data store persists data between spec runs\n------------------------------------------------\n\n* Create a specification \"first write spec\" with the following contexts \n\n   |step text    |implementation        |\n   |-------------|----------------------|\n   |First context|\"inside first context\"|\n\n* Create a scenario \"write scenario\" in specification \"first write spec\" with step to write to datastore \n\n   |step text               |key       |value                         |datastore type|\n   |------------------------|----------|------------------------------|--------------|\n   |Store in suite datastore|gauge_test|Some temporary datastore value|Suite         |\n\n* Create a specification \"second read spec\" with the following contexts \n\n   |step text     |implementation         |\n   |--------------|-----------------------|\n   |Second context|\"inside second context\"|\n\n* Create a scenario \"read Scenario\" in specification \"second read spec\" with step to read from datastore \n\n   |step text           |key       |value|datastore type|\n   |--------------------|----------|-----|--------------|\n   |Read suite datastore|gauge_test|     |Suite         |\n\n* Execute the following specs in order and ensure success \n\n   |Spec name       |\n   |----------------|\n   |first write spec|\n   |second read spec|\n\n* Console should contain \"Some temporary datastore value\"\n\n* Statistics generated should have \n\n   |Statistics name|executed|passed|failed|skipped|\n   |---------------|--------|------|------|-------|\n   |Specifications |2       |2     |0     |0      |\n   |Scenarios      |2       |2     |0     |0      |\n\n* Console should contain \"Successfully generated html-report to =>\"\n\n* verify statistics in html with \n\n   |totalCount|passCount|failCount|skippedCount|\n   |----------|---------|---------|------------|\n   |2         |2        |0        |0           |\n",
+      "smellDetails": [
+        {
+          "type": "Multiple Actions per Step",
+          "severity": "Medium",
+          "line": 17,
+          "reason": "Split this step so each action is its own step.\nBefore: * Create a scenario \"newScenario\" in specification \"newSpec\" with steps to read and write to datastore\nAfter:\n  * [first action]\n  * [second action]",
+          "detail": "Create a scenario \"newScenario\" in specification \"newSpec\" with steps to read and write to datastore",
+          "value": "and"
+        },
+        {
+          "type": "Ambiguous Step (Table Row)",
+          "severity": "Medium",
+          "line": 21,
+          "reason": "Replace vague 'Some' with a concrete, testable value in the table.",
+          "detail": "step text: Store in scenario datastore | key: gauge_test | value: Some temporary datastore value | datastore type: Scenario",
+          "word": "Some"
+        },
+        {
+          "type": "Ambiguous Step (Table Row)",
+          "severity": "Medium",
+          "line": 56,
+          "reason": "Replace vague 'Some' with a concrete, testable value in the table.",
+          "detail": "step text: Store in spec datastore | key: gauge_test | value: Some temporary datastore value | datastore type: Spec",
+          "word": "Some"
+        },
+        {
+          "type": "Ambiguous Step (Table Row)",
+          "severity": "Medium",
+          "line": 95,
+          "reason": "Replace vague 'Some' with a concrete, testable value in the table.",
+          "detail": "step text: Store in suite datastore | key: gauge_test | value: Some temporary datastore value | datastore type: Suite",
+          "word": "Some"
+        },
+        {
+          "type": "Assertion Roulette",
+          "severity": "Medium",
+          "line": 8,
+          "reason": "Split into focused scenarios, each verifying one outcome.",
+          "detail": "Scenario \"Scenario data store refreshes after every scenario run\" has 5 assertions",
+          "value": "Scenario \"Scenario data store refreshes after every scenario run\" has 5 assertions"
+        },
+        {
+          "type": "Assertion Roulette",
+          "severity": "Medium",
+          "line": 42,
+          "reason": "Split into focused scenarios, each verifying one outcome.",
+          "detail": "Scenario \"Spec data store persists data between scenario runs\" has 5 assertions",
+          "value": "Scenario \"Spec data store persists data between scenario runs\" has 5 assertions"
+        },
+        {
+          "type": "Assertion Roulette",
+          "severity": "Medium",
+          "line": 82,
+          "reason": "Split into focused scenarios, each verifying one outcome.",
+          "detail": "Scenario \"Suite data store persists data between spec runs\" has 5 assertions",
+          "value": "Scenario \"Suite data store persists data between spec runs\" has 5 assertions"
+        },
+        {
+          "type": "Empty Table Cell",
+          "severity": "Medium",
+          "line": 22,
+          "reason": "Empty value in table column \"value\". Fill in the missing value or remove the column.",
+          "detail": "|Read from scenario datastore|gauge_test|                              |Scenario      |",
+          "value": "|Read from scenario datastore|gauge_test|                              |Scenario      |"
+        },
+        {
+          "type": "Empty Table Cell",
+          "severity": "Medium",
+          "line": 62,
+          "reason": "Empty value in table column \"value\". Fill in the missing value or remove the column.",
+          "detail": "|Read spec datastore|gauge_test|     |Spec          |",
+          "value": "|Read spec datastore|gauge_test|     |Spec          |"
+        },
+        {
+          "type": "Empty Table Cell",
+          "severity": "Medium",
+          "line": 107,
+          "reason": "Empty value in table column \"value\". Fill in the missing value or remove the column.",
+          "detail": "|Read suite datastore|gauge_test|     |Suite         |",
+          "value": "|Read suite datastore|gauge_test|     |Suite         |"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 25,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Console should contain \"Some temporary datastore value\"",
+          "value": "Steps on lines 25-36 (4 steps) are repeated in parallel_execution.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 65,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Console should contain \"Some temporary datastore value\"",
+          "value": "Steps on lines 65-76 (4 steps) are repeated in parallel_execution.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 116,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Console should contain \"Some temporary datastore value\"",
+          "value": "Steps on lines 116-127 (4 steps) are repeated in parallel_execution.spec"
+        }
+      ],
+      "contentHash": "1fd60a1eaae125b8",
+      "fileMtime": 1795071988481088512,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\uploads\\20261119-120628-f46a64\\files\\data_store.spec"
+    },
+    {
+      "name": "parallel_execution.spec",
+      "status": "FAILED",
+      "message": "4 smell(s) detected",
+      "duration": "0.00s",
+      "startTime": "2026-11-19T12:13:46.806101",
+      "endTime": "2026-11-19T12:13:46.806101",
+      "specContent": "Parallel Execution\n==================\n\ntags: java, csharp, dotnet, ruby, python, js\n\n* Initialize a project named \"parallel_exec\" without example spec\n* Create a scenario \"Scenario 11\" in specification \"Spec 1\" with the following steps with implementation \n\n   |step text        |implementation               |\n   |-----------------|-----------------------------|\n   |First step spec 1|\"inside first step in spec 1\"|\n\n* Create a scenario \"Scenario 21\" in specification \"Spec 2\" with the following steps with implementation \n\n   |step text        |implementation               |\n   |-----------------|-----------------------------|\n   |First step spec 2|\"inside first step in spec 2\"|\n\n* Create a scenario \"Scenario 31\" in specification \"Spec 3\" with the following steps with implementation \n\n   |step text        |implementation               |\n   |-----------------|-----------------------------|\n   |First step spec 3|\"inside first step in spec 3\"|\n\n* Create a scenario \"Scenario 41\" in specification \"Spec 4\" with the following steps with implementation \n\n   |step text        |implementation               |\n   |-----------------|-----------------------------|\n   |First step spec 4|\"inside first step in spec 4\"|\n\n* Create a scenario \"Scenario 51\" in specification \"Spec 5\" with the following steps with implementation \n\n   |step text        |implementation               |\n   |-----------------|-----------------------------|\n   |First step spec 5|\"inside first step in spec 5\"|\n\n* Create a scenario \"Scenario 61\" in specification \"Spec 6\" with the following steps with implementation \n\n   |step text        |implementation               |\n   |-----------------|-----------------------------|\n   |First step spec 6|\"inside first step in spec 6\"|\n\nExecute specs parallelly\n------------------------\n\n* Execute the current project in parallel and ensure success\n\n* Statistics generated should have \n\n   |Statistics name|executed|passed|failed|skipped|\n   |---------------|--------|------|------|-------|\n   |Specifications |6       |6     |0     |0      |\n   |Scenarios      |6       |6     |0     |0      |\n\n* Console should contain \"Successfully generated html-report to =>\"\n\n* verify statistics in html with \n\n   |totalCount|passCount|failCount|skippedCount|\n   |----------|---------|---------|------------|\n   |6         |6        |0        |0           |\n\nExecute specs parallelly in n streams\n-------------------------------------\n\n* Execute the current project in parallel in \"2\" streams and ensure success\n* Console should contain \"Executing in 2 parallel streams\"\n\n* Statistics generated should have \n\n   |Statistics name|executed|passed|failed|skipped|\n   |---------------|--------|------|------|-------|\n   |Specifications |6       |6     |0     |0      |\n   |Scenarios      |6       |6     |0     |0      |\n\n* Console should contain \"Successfully generated html-report to =>\"\n\n* verify statistics in html with \n\n   |totalCount|passCount|failCount|skippedCount|\n   |----------|---------|---------|------------|\n   |6         |6        |0        |0           |\n",
+      "smellDetails": [
+        {
+          "type": "Assertion Roulette",
+          "severity": "Medium",
+          "line": 43,
+          "reason": "Split into focused scenarios, each verifying one outcome.",
+          "detail": "Scenario \"Execute specs parallelly\" has 4 assertions",
+          "value": "Scenario \"Execute specs parallelly\" has 4 assertions"
+        },
+        {
+          "type": "Assertion Roulette",
+          "severity": "Medium",
+          "line": 63,
+          "reason": "Split into focused scenarios, each verifying one outcome.",
+          "detail": "Scenario \"Execute specs parallelly in n streams\" has 5 assertions",
+          "value": "Scenario \"Execute specs parallelly in n streams\" has 5 assertions"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 48,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Statistics generated should have",
+          "value": "Steps on lines 48-57 (3 steps) are repeated in data_store.spec"
+        },
+        {
+          "type": "Duplicate Step (Cross-File)",
+          "severity": "Medium",
+          "line": 67,
+          "reason": "Move this repeated sequence of steps into one Gauge Concept (.cpt) and call the concept from each spec.",
+          "detail": "Console should contain \"Executing in 2 parallel streams\"",
+          "value": "Steps on lines 67-78 (4 steps) are repeated in data_store.spec"
+        }
+      ],
+      "contentHash": "c067c8afa58673fa",
+      "fileMtime": 1795071988481088512,
+      "filePath": "E:\\BDD_Testing (2)\\BDD_Testing\\uploads\\20261119-120628-f46a64\\files\\parallel_execution.spec"
+    }
+  ]
+}

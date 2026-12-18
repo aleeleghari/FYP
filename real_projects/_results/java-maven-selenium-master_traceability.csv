@@ -1,0 +1,18 @@
+﻿Spec File,Scenario,Segment,Step Line,Step Text,Keyword,Mapped Implementation,Impl Function,Impl File,Similarity,Confidence,Status
+CustomerLogout.spec,(context),User Action,8,Go to active admin store,,Go to active admin store,(concept),GoToStoreWebsite.cpt,1.0,0.6205,MAPPED
+CustomerLogout.spec,Customer must be able to log out,User Action,11,Sign up as <name> with email <email> and <password>,,Sign up as <customer> with email <customer@example.com> and <password>,registerCustomerWith,CustomerSignup.java,1.0,0.3345,MAPPED
+CustomerLogout.spec,Customer must be able to log out,User Action,12,Log out,,Log out,(concept),Authentication.cpt,1.0,0.2447,MAPPED
+CustomerSignup.spec,(context),User Action,3,Go to active admin store,,Go to active admin store,(concept),GoToStoreWebsite.cpt,1.0,0.6205,MAPPED
+CustomerSignup.spec,Customer Sign-up,User Action,9,"Sign up a new customer with name ""Jann"" email ""jann.doe@example.com"" and ""password""",,Sign up a new customer with name <name> email <email> and <password>,(concept),CustomerSignup.cpt,1.0,0.3345,MAPPED
+CustomerSignup.spec,Customer Sign-up,System Response,10,"Check if the user ""Jann"" is logged in",,Check if the user <name> is logged in,(concept),Authentication.cpt,1.0,0.2895,MAPPED
+CustomerSignup.spec,Customer Sign-up,User Action,11,See items available for purchase.,,See items available for purchase.,seeItemsAvailableForPurchase,CustomerSignup.java,1.0,0.5336,MAPPED
+PlaceOrder.spec,(context),User Action,3,Go to active admin store,,Go to active admin store,(concept),GoToStoreWebsite.cpt,1.0,0.6205,MAPPED
+PlaceOrder.spec,Buy a book,User Action,9,"Log in with customer name ""ScroogeMcduck"" and ""password""",,Log in with customer name <name> and <password>,(concept),Authentication.cpt,1.0,0.1937,MAPPED
+PlaceOrder.spec,Buy a book,System Response,10,"Place order for ""Beginning Ruby: From Novice to Professional"". The cart should now contain ""1"" items",,Place order for <item>. The cart should now contain <itemcount> items,(concept),PlaceOrder.cpt,1.0,0.2873,MAPPED
+PlaceOrder.spec,Buy a book,User Action,11,Log out,,Log out,(concept),Authentication.cpt,1.0,0.2447,MAPPED
+PlaceOrder.spec,Cart retains items until order is placed,User Action,17,"Log in with customer name ""ScroogeMcduck"" and ""password""",,Log in with customer name <name> and <password>,(concept),Authentication.cpt,1.0,0.1937,MAPPED
+PlaceOrder.spec,Cart retains items until order is placed,User Action,18,"Add ""Beginning Ruby: From Novice to Professional"" and the cart will now contain ""1"" item(s)",,Add <item> and the cart will now contain <itemCount> item(s),(concept),PlaceOrder.cpt,1.0,0.1894,MAPPED
+PlaceOrder.spec,Cart retains items until order is placed,User Action,19,Log out,,Log out,(concept),Authentication.cpt,1.0,0.2447,MAPPED
+PlaceOrder.spec,Cart retains items until order is placed,User Action,21,"Log in with customer name ""ScroogeMcduck"" and ""password""",,Log in with customer name <name> and <password>,(concept),Authentication.cpt,1.0,0.1937,MAPPED
+PlaceOrder.spec,Cart retains items until order is placed,User Action,22,"Add ""The Well-Grounded Rubyist"" and the cart will now contain ""2"" item(s)",,Add <item> and the cart will now contain <itemCount> item(s),(concept),PlaceOrder.cpt,1.0,0.1894,MAPPED
+PlaceOrder.spec,Cart retains items until order is placed,User Action,23,Log out,,Log out,(concept),Authentication.cpt,1.0,0.2447,MAPPED

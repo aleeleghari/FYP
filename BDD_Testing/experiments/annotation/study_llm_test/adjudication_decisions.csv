@@ -1,0 +1,231 @@
+id,final_codes,final_impl,reason
+T0001,none,,quoted values are Gauge parameters; standard framework step
+T0002,none,,non-English text is inside quoted test data
+T0003,none,,standard framework setup step; not convoluted
+T0004,none,,quoted values are Gauge parameters
+T0005,none,,setup step followed by table; adequate in context
+T0008,S23,,names Text Box widget; quoted value is a parameter
+T0009,none,,standard framework setup step
+T0010,none,,quoted text is a parameter
+T0011,none,,setup step followed by table; adequate in context
+T0013,none,,quoted label is a parameter
+T0014,S23,,names Text Box widget; quoted value is a parameter
+T0015,none,,quoted expected output is a parameter
+T0016,none,,quoted values are Gauge parameters
+T0017,none,,single prompt-handling action; quoted data are parameters
+T0018,S02,,unparameterised batch number baked into step text
+T0020,S23,,names Input Field widget; quoted value is a parameter
+T0023,none,,quoted project name is a parameter
+T0027,none,,quoted value is a parameter
+T0028,none,,quoted value is a parameter
+T0030,none,,tag expression is quoted data; single action
+T0032,none,,quoted label is a parameter
+T0034,none,,standard framework setup step
+T0035,none,,standard framework setup step
+T0039,S12,,step text conveys no concrete action
+T0040,none,,number is inside quoted expected output
+T0042,none,,quoted value is a parameter
+T0043,S23,,names Text Box widget; quoted value is a parameter
+T0044,none,,parses as valid Gauge step
+T0047,S23,,names Text Box widget; quoted value is a parameter
+T0049,S23,,names textArea widget; quoted value is a parameter
+T0050,none,,quoted label is a parameter
+T0051,none,,quoted directory name is a parameter
+T0053,none,,place name is quoted test data
+T0055,none,,standard framework setup step
+T0057,none,,quoted label is a parameter
+T0058,S25,,css locator in step; locator smell covers it
+T0060,none,,standard framework setup step
+T0063,S05,,vague 'maybe'; product click expresses intent not widget
+T0064,none,,numbers are quoted parameters
+T0066,none,,quoted spec name is a parameter
+T0067,none,,standard framework setup step
+T0068,none,,numbers are quoted parameters
+T0070,none,,absence check is the real intent
+T0071,S01;S08,,book title is not a person/org/place; count is a parameter
+T0073,none,,quoted spec name is a parameter
+T0074,S20,,expected value unclear; verb itself is specific
+T0075,none,,standard framework setup step
+T0079,none,,quoted label is a parameter
+T0080,none,,quoted JSON is a parameter
+T0082,none,,quoted key is a parameter
+T0085,none,,quoted values are Gauge parameters
+T0086,none,,quoted values are Gauge parameters
+T0087,none,,quoted expected output is a parameter
+T0090,none,,number is inside quoted expected output
+T0091,none,,quoted expected output is a parameter
+T0092,none,,quoted label is a parameter; no widget type named
+T0093,none,,quoted expected output is a parameter
+T0094,none,,quoted concept name is a parameter
+T0096,none,,quoted expected output is a parameter
+T0097,none,,single alert-handling action
+T0098,none,,quoted text is a parameter
+T0099,none,,quoted text is a parameter
+T0100,none,,quoted values are Gauge parameters
+T0102,none,,standard framework setup step
+T0103,none,,quoted values are Gauge parameters
+T0105,none,,quoted value is a parameter
+T0107,S08;S23,,select plus verify; quoted values are parameters
+T0113,S05;S07;S08;S09;S16,,vague; depends-on branching; filter and sort chained; long
+T0114,none,,quoted values are Gauge parameters
+T0115,S01;S07;S08;S27,,'depending on' is conditional not vague wording
+T0119,none,,single alert-handling action
+T0120,none,,pixel count is a quoted parameter
+T0122,none,,quoted label is a parameter
+T0123,S01;S08;S09;S16;S28,,long chained actions that mutate order state
+T0125,S02;S05;S18,,single outcome description; no separate actions
+T0126,none,Log in with customer name <name> and <password>,'with username and password' matches 'with customer name'
+T0127,none,,quoted label is a parameter
+T0128,S23,,names Input Field widget
+T0129,none,,standard framework setup step
+T0130,none,,expected outcome (confirmation displayed) is stated
+T0132,none,,quoted values are Gauge parameters
+T0137,S23,,names link widget; quoted value is a parameter
+T0139,none,,quoted spec name is a parameter
+T0140,none,,quoted values are Gauge parameters
+T0141,none,,quoted spec name is a parameter
+T0145,none,,quoted expected output is a parameter
+T0148,none,,pixel count is a quoted parameter
+T0149,none,,quoted URL is a parameter
+T0151,none,,quoted title is a parameter
+T0152,none,,quoted text is a parameter
+T0153,none,,quoted spec name is a parameter
+T0158,none,,quoted values are Gauge parameters
+T0159,S23,,names Drop down widget
+T0161,S25,,css locators in step; locator smell covers it
+T0162,S25,,pixel count is a quoted parameter
+T0165,none,,stream count is a quoted parameter
+T0166,none,,standard framework setup step
+T0171,none,,test-local browser cookie; not shared state
+T0172,S02;S05;S07,,alternatives not chained actions; moderate length
+T0174,none,,quoted spec name is a parameter
+T0176,none,,quoted project name is a parameter
+T0177,S23,,names textArea widget
+T0184,none,,standard framework setup step
+T0187,S08;S09;S16;S20,,long chained checks without expected values
+T0188,none,,quoted project name is a parameter
+T0189,S23,,names Range widget
+T0190,none,,quoted expected output is a parameter
+T0191,none,,single execution command
+T0192,S20;S23,,check without stated expected value
+T0193,none,,standard framework setup step
+T0194,S08;S09;S16;S20;S28,,long; mutates inventory; 'works correctly' unclear
+T0195,none,,quoted values are parameters
+T0196,none,,expected outcome (confirmation displayed) is stated
+T0197,none,,standard framework setup step
+T0198,none,,quoted concept name is a parameter
+T0200,none,,quoted project name is a parameter
+T0201,none,,absence check is the real intent
+T0204,none,,quoted expected output is a parameter
+T0205,none,,quoted label is a parameter
+T0207,none,Checkout,submitting the order is checkout
+T0208,S02,,press-and-release is one click gesture
+T0209,none,,standard framework setup step
+T0210,none,,standard framework setup step
+T0211,none,,absence check is the real intent
+T0213,none,,absence check is the real intent
+T0214,none,,absence check is the real intent
+T0215,none,,quoted concept name is a parameter
+T0216,none,,standard framework setup step
+T0218,none,,standard framework setup step
+T0219,S23,,names Text Box widget
+T0220,none,,quoted text is a parameter
+T0222,none,,quoted project name is a parameter
+T0225,none,,quoted JSON is a parameter
+T0226,none,,standard framework setup step
+T0229,none,,standard framework setup step
+T0230,S23,,one alert-on-click interaction; quoted values are parameters
+T0233,none,,quoted tab name is a parameter
+T0234,S23,,refers to submit control; action itself is clear
+T0237,S25,,css locator in step; locator smell covers it
+T0239,S23,,names Text Box widget; quoted value is a parameter
+T0243,none,,standard framework setup step
+T0244,S23,,one alert-on-click interaction; quoted values are parameters
+T0245,none,Checkout,submitting the order is checkout
+T0246,none,,parses as valid Gauge step
+T0248,none,,count is a quoted parameter
+T0250,none,,standard framework setup step
+T0251,none,,quoted text is a parameter
+T0253,none,,quoted JSON is a parameter
+T0256,none,,quoted project name is a parameter
+T0258,S25,,pixel count is a quoted parameter
+T0260,S01,,single login action with hard-coded credentials
+T0261,none,,quoted text is a parameter
+T0263,none,,quoted spec name is a parameter
+T0264,none,Checkout,submitting the order is checkout
+T0265,none,,quoted values are Gauge parameters
+T0268,none,,quoted value is a parameter
+T0269,none,,quoted text is a parameter
+T0270,S01;S08;S09;S16;S23;S28,,placing order and sending email mutate state
+T0271,S23,,names Input Field widget
+T0272,S07;S08;S09;S16;S30,,quoted status value is data not a credential/path
+T0274,none,,standard framework setup step
+T0275,none,,standard framework setup step
+T0276,none,,quoted spec name is a parameter
+T0277,none,,quoted text is a parameter
+T0280,S23,,names Text Box widget; quoted value is a parameter
+T0283,none,,quoted label is a parameter; no widget type named
+T0286,S25,,css locators in step; locator smell covers it
+T0287,none,,quoted project name is a parameter
+T0288,none,,quoted label is a parameter
+T0290,S08;S23,,select plus verify; quoted values are parameters
+T0291,S23,,names TextBox widget; quoted value is a parameter
+T0294,none,,quoted label is a parameter
+T0295,none,,quoted values are Gauge parameters
+T0299,S23,,names radioButton widget; quoted value is a parameter
+T0301,none,,numbers are quoted parameters
+T0302,none,,quoted spec name is a parameter
+T0305,S12;S23,,step does not say what is done with the radio button
+T0307,S25,,pixel count is a quoted parameter
+T0308,S25,,pixel count is a quoted parameter
+T0309,none,,quoted values are Gauge parameters
+T0310,none,,quoted values are Gauge parameters
+T0312,none,,quoted values are Gauge parameters
+T0313,none,,standard framework setup step
+T0316,none,,quoted text is a parameter
+T0317,S02,,press-and-release is one click gesture
+T0318,none,,quoted values are Gauge parameters
+T0319,S23,,names Text Box widget
+T0321,none,,quoted project name is a parameter
+T0324,none,,standard framework setup step
+T0325,S25,,pixel count is a quoted parameter
+T0326,S20,,unclear assertion already covers vagueness
+T0328,none,,quoted expected output is a parameter
+T0329,none,,standard framework setup step
+T0331,S23,,names Text Box widget
+T0332,none,,quoted text is a parameter
+T0333,none,,quoted values are Gauge parameters
+T0334,none,,quoted expected output is a parameter
+T0335,none,,quoted spec name is a parameter
+T0341,none,,quoted project name is a parameter
+T0347,none,,quoted expected output is a parameter
+T0349,none,,standard framework setup step
+T0352,none,,quoted text is a parameter
+T0353,none,,quoted spec name is a parameter
+T0355,S20,,operands are quoted parameters
+T0357,none,,quoted key is a parameter
+T0359,none,,quoted label is a parameter
+T0361,none,,quoted spec name is a parameter
+T0363,none,,quoted expected output is a parameter
+T0364,none,,quoted project name is a parameter
+T0365,none,,expected structure given in following table
+T0367,S20,,expected value unclear; verb itself is specific
+T0368,none,,quoted text is a parameter
+T0370,none,,quoted project name is a parameter
+T0371,none,,quoted text is a parameter
+T0372,S23,,names Range widget; quoted value is a parameter
+T0373,none,,pixel count is a quoted parameter
+T0375,S23,,names Text Box widget; quoted value is a parameter
+T0380,none,,pixel count is a quoted parameter
+T0382,none,,quoted text is a parameter
+T0383,none,,quoted expected output is a parameter
+T0385,none,Checkout,submitting the order is checkout
+T0387,none,,standard framework setup step
+T0388,S23,,names Text Box widget
+T0391,S02,,unparameterised batch number baked into step text
+T0393,none,,standard framework setup step
+T0396,none,,quoted device name is a parameter
+T0397,none,,quoted key is a parameter
+T0398,S20,,expected value unclear; verb itself is specific
+T0399,S12;S23,,step does not say what is done with the radio button
+T0400,S17,,vague setup; 'valid' is not an ambiguity keyword
