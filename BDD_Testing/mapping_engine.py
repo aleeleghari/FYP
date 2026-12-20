@@ -203,7 +203,8 @@ class MappingEngine:
     # ---- core mapping ----
     def map_steps(self, spec_items: List[Dict[str, Any]],
                   impls: List[gp.StepImpl],
-                  usage_texts: Optional[List[str]] = None) -> TraceabilityMatrix:
+                  usage_texts: Optional[List[str]] = None,
+                  usage_owners: Optional[List[int]] = None) -> TraceabilityMatrix:
         """spec_items: list of {file, scenario, text, match_text, line, keyword}.
         impls: parsed @step implementations.
         usage_texts: extra step texts that COUNT AS USING an implementation but
@@ -238,6 +239,14 @@ class MappingEngine:
             sims = self._cosine_to_all(spec_vecs[k], impl_vecs, impl_norms)
             order = np.argsort(sims)[::-1]
             best_i = int(order[0])
+            # Preprocessing can make two implementations indistinguishable ("with
+            # the example specs" / "without example spec"). Among such ties take
+            # the one whose step text Gauge itself would match.
+            tied = np.flatnonzero(sims >= sims[best_i] - 1e-6)
+            if len(tied) > 1:
+                wanted = {gauge_step_signature(it["text"]), gauge_step_signature(it["text"], True)}
+                best_i = next((int(i) for i in tied
+                               if gauge_step_signature(impls[i].step_text) in wanted), best_i)
             best = float(sims[best_i])
             second = float(sims[int(order[1])]) if len(order) > 1 else 0.0
             orphaned = best < self.threshold
@@ -270,11 +279,14 @@ class MappingEngine:
                 # and "... Log Out" become indistinguishable, and differing
                 # parameter NAMES (<customer> vs <name>) look like different
                 # steps when Gauge considers them the same.
-                exact = by_signature.get(gauge_step_signature(text))
+                exact = [i for i in by_signature.get(gauge_step_signature(text), [])
+                         if not usage_owners or i != usage_owners[u]]
                 if exact:
                     mapped_impl_idx.update(exact)
                     continue
                 sims = self._cosine_to_all(usage_vecs[u], impl_vecs, impl_norms)
+                if usage_owners:
+                    sims[usage_owners[u]] = -1.0    # a concept is not used by its own sub-steps
                 best = float(np.max(sims))
                 if best >= self.threshold:
                     # Credit every target tied at the best score, for the same
@@ -318,7 +330,8 @@ class MappingEngine:
         # spec's behalf, so they mark those targets as used for the
         # dead-code check without appearing as traceability links themselves.
         usage_texts = [s for c in project.concepts for s in c.sub_steps]
-        return self.map_steps(spec_items, targets, usage_texts=usage_texts)
+        usage_owners = [len(project.impls) + i for i, c in enumerate(project.concepts) for _ in c.sub_steps]
+        return self.map_steps(spec_items, targets, usage_texts=usage_texts, usage_owners=usage_owners)
 
 
 def map_project_dir(root: str, threshold: Optional[float] = None,

@@ -346,6 +346,8 @@ def parse_step_impl_file(path: str) -> List[StepImpl]:
 # Gauge's Java runner: `@Step("Sign up as <customer> with email <email>")` or,
 # for aliases, `@Step({"Log out", "Sign out"})`, on a method. Java string
 # literals may contain escaped quotes (\").
+_JAVA_TOKEN_RE = re.compile(r'/\*.*?\*/|//[^\n]*|"""(?:[^\\]|\\.)*?"""'
+                            r'|"(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)+\'', re.DOTALL)
 _JAVA_STRING_RE = re.compile(r'"((?:[^"\\]|\\.)*)"')
 _JAVA_STEP_RE = re.compile(r'@(?:com\.thoughtworks\.gauge\.)?Step\s*\(\s*(\{[^}]*\}|"(?:[^"\\]|\\.)*")\s*\)',
                            re.DOTALL)
@@ -365,11 +367,20 @@ def parse_java_step_text(text: str, file: str = "") -> List[StepImpl]:
     # Blank /* block */ and // line comments, preserving newlines and offsets.
     def _blank(m):
         return re.sub(r'[^\n]', ' ', m.group(0))
-    code = re.sub(r'/\*.*?\*/', _blank, text, flags=re.DOTALL)
-    code = re.sub(r'(?m)(?<!:)//[^\n]*', lambda m: ' ' * len(m.group(0)), code)
+    # Strings and comments are scanned together, so "//" in a string is not a
+    # comment, and an "@Step(" written inside a string is not an annotation.
+    in_string = set()
+    def _scan(m):
+        if m.group(0).startswith("/"):
+            return _blank(m)
+        in_string.update(range(m.start() + 1, m.end()))
+        return m.group(0)
+    code = _JAVA_TOKEN_RE.sub(_scan, text)
     # Keep string contents intact: comments were removed from `code`, but the
     # step texts are read from the original text at the same offsets.
     for m in _JAVA_STEP_RE.finditer(code):
+        if m.start() in in_string:
+            continue
         arg = text[m.start(1):m.end(1)]
         texts = [_java_unescape(s) for s in _JAVA_STRING_RE.findall(arg)]
         if not texts:

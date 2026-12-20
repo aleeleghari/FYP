@@ -1233,8 +1233,12 @@ def add_smell(rows, file, scenario_title, line_1based, step_text, smell, matched
 
 # ---------------- Scenario-structure smells (ported) ----------------
 def normalize_step_key(step: str) -> str:
-    text = PARAM_NAME_RE.sub("<param>", step.strip().lower())
-    return re.sub(r"\s+", " ", text)
+    """Two steps are the same when their wording matches, ignoring case, AND
+    their quoted arguments are identical: "Hello world!" and "Hello World!"
+    are different test data."""
+    parts = re.split(r'("(?:[^"\\]|\\.)*")', step.strip())
+    return "".join(p if i % 2 else re.sub(r"\s+", " ", PARAM_NAME_RE.sub("<param>", p.lower()))
+                   for i, p in enumerate(parts))
 
 def is_assertion_step(step: str) -> bool:
     return bool(ASSERTION_HINT_RE.search(step))
@@ -1348,9 +1352,10 @@ def split_table_cells(line: str) -> Any:
     if not stripped.startswith("|"):
         return None
     body = stripped[1:]
-    if body.endswith("|"):
+    if body.endswith("|") and not body.endswith("\\|"):
         body = body[:-1]
-    return [c.strip() for c in body.split("|")]
+    # "\|" is an escaped pipe: part of the cell's text, not a column border.
+    return [c.strip() for c in re.split(r"(?<!\\)\|", body)]
 
 def is_separator_row(cells: List[str]) -> bool:
     if not cells:
@@ -1598,7 +1603,8 @@ def detect_table_and_syntax_issues(file_name: str, lines: List[str]) -> List[Dic
             i += 1
             continue
         step = m.group(1).strip()
-        params = PARAM_NAME_RE.findall(step)
+        # "<name>" inside quotes is literal text, not a parameter of this step.
+        params = PARAM_NAME_RE.findall(strip_quoted(step))
         if not params:
             i += 1
             continue
