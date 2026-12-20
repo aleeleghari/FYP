@@ -119,8 +119,11 @@ once argument values are removed, and mapping is close to perfect
 (Table~\ref{tab:mapreal}). All 18 python-selenium steps (candidate
 implementations: 13 \texttt{@step} functions and 8 concepts) and all 17
 java-maven-selenium steps were linked to the implementation Gauge would
-run. On gauge-tests, for 976 of the 981 steps that Gauge itself resolves
-the link agrees with Gauge (99.5\%). Most python-selenium steps reach their code through a
+run. On gauge-tests the link agrees with Gauge for all 981 steps that
+Gauge's matching rule resolves. The Semantic and Deep modes reach this
+unaided; in the Fast mode some implementations differ only in stop words
+and tie, and the tool breaks such ties with Gauge's own rule (without it,
+the Fast mode agrees on 976 of the 981 steps, 99.5\%). Most python-selenium steps reach their code through a
 concept, so concept resolution is essential.
 
 \begin{table}[t]
@@ -134,7 +137,7 @@ Project & Steps & Same link as Gauge \\
 \hline
 python-selenium & 18 & 18/18 (100\%) \\
 java-maven-selenium & 17 & 17/17 (100\%) \\
-gauge-tests & 984 & 976/981 (99.5\%) \\
+gauge-tests & 984 & 981/981 (100\%) \\
 \hline
 \end{tabular}
 \end{table}
@@ -190,8 +193,9 @@ significant (McNemar $p=0.12$, $0.56$ and $0.33$).
 
 \begin{quote}
 \textbf{Answer to RQ1.} When steps reuse the words of their code, NLP
-mapping links them almost perfectly (100\% on the Python and Java
-examples, 99.5\% on Gauge's own suite). When the wording differs, plain
+mapping links them as Gauge does (100\% on the Python and Java examples
+and on Gauge's own suite; 99.5\% on the latter for TF-IDF without Gauge's
+rule as a tie-break). When the wording differs, plain
 string matching fails (1.3\%) and sentence-level embeddings are
 significantly better than lexical similarity (88.5\% against 56--67\%).
 \end{quote}
@@ -324,17 +328,17 @@ maintainability was not measured; we answer RQ3 by how common the smells
 are and how they combine, following PyNose~\cite{wang2021pynose}.
 
 \paragraph{Prevalence}
-The final rules report 603 findings (0.46 per step) of 26 types; the other
-32 types never fire on these projects. All four projects and 69 of the 73
-specifications (94.5\%) contain at least one smell; PyNose found smells in
+The final rules report 587 findings (0.44 per step) of 25 types; the other
+33 types never fire on these projects. All four projects and 68 of the 73
+specifications (93.2\%) contain at least one smell; PyNose found smells in
 98\% of Python projects and 84\% of test suites. A typical specification
-has two scenarios, 14 steps and six findings. Fig.~\ref{fig:prev} shows
+has two scenarios, 14 steps and five findings. Fig.~\ref{fig:prev} shows
 the most common types. Duplication dominates: a cross-file near-copy of a
 step or a copied block of three or more steps occurs in 86.3\% of the
-specifications, and repeated steps within a scenario in 23.3\%. These are
+specifications, and repeated steps within a scenario in 21.9\%. These are
 exactly the situations Gauge concepts are designed to remove. Assertion
 Roulette, a scenario with many unexplained checks, occurs in 56.2\%. By
-severity, 87.1\% of the findings are Medium, 7.8\% High and 5.1\% Low.
+severity, 88.6\% of the findings are Medium, 6.1\% High and 5.3\% Low.
 
 \begin{figure*}[t]
 \centering
@@ -350,12 +354,12 @@ and unclear-assertion smells occur only or mainly in taiko, whose
 browser-automation steps name widgets; the data-table smells occur only in
 gauge-tests. Smell density differs accordingly: the median taiko
 specification has 0.92 findings per step, the median gauge-tests
-specification 0.31 (Mann--Whitney $U=696.5$, $p<0.001$). Larger
-specifications contain more findings (Spearman $\rho=0.75$, $p<0.001$).
+specification 0.29 (Mann--Whitney $U=705.5$, $p<0.001$). Larger
+specifications contain more findings (Spearman $\rho=0.72$, $p<0.001$).
 
 \paragraph{Co-occurrence}
-Specifications contain 2.96 different smell types on average (median 2);
-only 5.5\% are smell-free and 39.7\% have exactly two types. Smells
+Specifications contain 2.88 different smell types on average (median 2);
+only 6.8\% are smell-free and 41.1\% have exactly two types. Smells
 cluster. Every specification with Assertion Roulette also has a cross-file
 duplicate (41/41, $\phi=0.45$, $p<0.001$) and every one with a Long Scenario
 also has Assertion Roulette (10/10, $\phi=0.35$, $p=0.002$), so one long
@@ -367,7 +371,7 @@ projects are large, these clusters also reflect the two projects' styles.
 
 \begin{quote}
 \textbf{Answer to RQ3.} Specification-level smells are the norm: they
-occur in every project and in 94.5\% of the specifications, mostly as
+occur in every project and in 93.2\% of the specifications, mostly as
 duplicated steps and overloaded scenarios that Gauge concepts and smaller
 scenarios would remove. Smells cluster by project style, so a few design
 changes would remove many findings at once. The measured effect of such
@@ -386,7 +390,7 @@ table) or depend on fixed word lists. Rules written without knowledge of
 the framework also over-report: treating every reuse of a Gauge step as
 duplication and every quoted argument as hard-coded data raised the
 findings on the four projects to 2,541 before the rules were made
-Gauge-aware (603 after).
+Gauge-aware and five implementation defects were corrected (587 after).
 \item \emph{Lexical mapping is fragile.} TF-IDF and word vectors fail on
 heavily re-worded steps (7.7--26.9\%), and word vectors rate related
 actions such as ``Log in'' and ``Log out'' as similar. Sentence embeddings
@@ -414,7 +418,7 @@ Markdown, HTML and a traceability CSV. The analysis is fast enough for
 routine use: a full analysis of the largest project, gauge-tests (984
 steps), including mapping, completes within the 60~s performance target
 set for the tool. The tool is
-covered by 352 automated tests and an automated click-through test of the
+covered by 367 automated tests and an automated click-through test of the
 dashboard. It is not yet integrated into continuous integration or an IDE.
 
 \begin{quote}
