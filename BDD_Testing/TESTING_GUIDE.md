@@ -102,7 +102,7 @@ via config flags in `smell_analysis.py` to reduce noise; flip
 | Type | Minimal trigger |
 |---|---|
 | Ambiguous Step | `* Log in with some credentials` |
-| Ambiguous Step (Table Row) | Table cell text: `\| some results might be approximate \|` (table must NOT immediately follow a parameterized step) |
+| Ambiguous Step (Table Row) | A table cell that holds only a vague word: `\| pen \| maybe \|` (table must NOT immediately follow a parameterized step). Other cell wording is test data and is not judged |
 | Assertion Roulette | Scenario with 4+ steps like `* Verify a is shown`, `* Verify b is shown`, ... |
 | Conditional Steps | `* If the user is logged in, redirect to dashboard`. Not flagged: a yes/no check — `* Check if the user is logged in`, `* Test if "<x>" divide by "<y>" works`, or `* If "<haystack>" contains "<needle>"` with no second clause (no comma/then/else/otherwise). |
 | Incorrect Assertions | `* Should not fail when retried`, `* Verify the upload raises no error`, `* Verify the import completes without exceptions` — asserting that nothing went wrong |
@@ -114,7 +114,7 @@ via config flags in `smell_analysis.py` to reduce noise; flip
 | Untestable Steps | `* The page usually loads within a few seconds` (also often, frequently, rarely, seldom) |
 | UI Element Dependency | `* Click the checkout button`; two-word widgets too: Text Box, Text Area, Combo Box, Drop down, Check Box, file field, input field |
 | Steps with Ambiguous Keywords | `* Select the appropriate option from various choices` (also numerous, a number of, lots of, enough) |
-| Steps with External Data Sources | `* Fetch the record from the database` (whole words: database, db, csv, json, xml, api, spreadsheet, data feed, web service; ignored inside quoted values, URLs and paths, and in "API key"). "table" is not a keyword — in a Gauge spec it means the spec's own data table. |
+| Steps with External Data Sources | `* Fetch the record from the database` (whole words: database, db, api, spreadsheet, data feed, web service; csv/json/xml only when the step reads from the file, e.g. `Load the customers from the CSV file`; ignored inside quoted values, URLs and paths, and in "API key"). "table" is not a keyword — in a Gauge spec it means the spec's own data table. |
 
 ### Duplication & redundancy
 
@@ -124,8 +124,8 @@ via config flags in `smell_analysis.py` to reduce noise; flip
 | Duplicate Step (Within Scenario) | Same step text repeated twice in one scenario |
 | Duplicate Step (Cross-File) | Across two different `.spec` files: a **near-copy** (`* Submit order` / `* Submit the order` — a different Gauge step with the same content words and argument count), or a **repeated block** of 3+ consecutive steps (reported once, on the block's first step). Calling the same step from several specs (`* Log in as "alice"` / `* Log in as "bob"`) is ordinary reuse and is not flagged. |
 | Duplicate Tags | `tags: smoke, smoke` |
-| Redundant Preconditions | Scenario with 2+ `Given`/`Assume`/`Precondition` steps |
-| Repetitive Steps | `* Repeat the same login step again` |
+| Redundant Preconditions | The first 2+ steps are identical in every scenario of a spec, or one scenario has 2+ `Given`/`Assume`/`Precondition` steps |
+| Repetitive Steps | Three steps in a row that differ only in values: `* Add "pen"`, `* Add "ink"`, `* Add "pad"` |
 
 ### Tables & parameters
 

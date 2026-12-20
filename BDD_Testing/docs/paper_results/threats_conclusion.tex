@@ -39,7 +39,9 @@ the held-out benchmark was written by a different author, its hash was
 recorded before scoring, and we report the scores of the rules frozen
 before the held-out data were produced next to those of the final rules.
 Both versions score alike once Hard-Coded Data is excluded (F1 0.632 and
-0.635), so the later changes have little effect on the held-out scores.
+0.644). The final rules were revised after the held-out scores were
+known, so only the frozen-rule scores are a true held-out test; the
+final scores may be slightly optimistic.
 The development and held-out samples, however, come from the same projects,
 and the rule changes were motivated by those projects, so the prevalence
 figures of RQ3 are measured on projects that influenced the rules. For
@@ -47,11 +49,12 @@ mapping on real projects we used Gauge's own step binding as the oracle,
 which removes human judgement; for re-worded steps the correct
 implementation is known by construction. Errors in our own analysis
 scripts are a further threat; all figures were produced by scripts and
-re-computed from the stored results, and the tool itself is covered by 367
+re-computed from the stored results, and the tool itself is covered by 408
 automated tests. A manual check of the findings on the four projects
 exposed five implementation defects, which we corrected; this removed 16
 false alarms (603 to 587 findings) and left all accuracy scores on the
-held-out oracles unchanged. In the Fast mapping mode, ties between
+held-out oracles unchanged. A second review replaced keyword matching in
+seven rules; it removed 50 findings and added 14 (551 in total). In the Fast mapping mode, ties between
 implementations are broken with Gauge's own matching rule, which is also
 the oracle on the real projects; without it the agreement on gauge-tests
 is 99.5\% instead of 100\%, and the other two modes are unaffected.
@@ -95,11 +98,11 @@ Gauge does (100\% on the Python and Java examples and on Gauge's own test
 suite); when the wording differs, Sentence-BERT embeddings are
 significantly more robust than lexical similarity (88.5\% top-1 accuracy
 against 56--67\%, and 1.3\% for exact matching). \emph{RQ2}: on 400
-held-out real steps the detector reaches precision 0.70, recall 0.58 and
-F1 0.635, about the level at which two independent annotators agree, and
-on a blind benchmark of planted smells F1 0.788 with 87.5\% of the planted
+held-out real steps the detector reaches precision 0.71, recall 0.59 and
+F1 0.644, about the level at which two independent annotators agree, and
+on a blind benchmark of planted smells F1 0.795 with 88.2\% of the planted
 smells found. \emph{RQ3}: specification smells are the norm: they occur in
-every project and in 93.2\% of the specifications, mostly as duplicated
+every project and in 91.8\% of the specifications, mostly as duplicated
 steps and overloaded scenarios, and they cluster by project style.
 \emph{RQ4}: the main limitations are the subjectivity of natural-language
 smells, keyword rules that miss context outside the step, the fragility
@@ -110,7 +113,7 @@ standard report formats, and analyses the largest project within a minute.
 
 Two lessons stand out. First, smell rules must know the framework: rules
 written without regard to Gauge's concepts and parameters reported 2,541
-findings on the four projects, most of them false alarms, against 587 once
+findings on the four projects, most of them false alarms, against 551 once
 the rules were made Gauge-aware and corrected. Second, specifications and code drift
 apart in wording, and sentence-level embeddings are needed to keep the
 link between them when they do.

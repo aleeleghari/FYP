@@ -82,7 +82,7 @@ LLM author from the smell definitions alone: for each of the 34 types four
 positives and two near-misses (steps that resemble the smell but are not
 smelly), plus 40 clean steps. Its SHA-256 hash was recorded before scoring.
 As for the step sample, a development benchmark was used for rule fixes
-and a second, held-out benchmark by a new author was scored once.
+and a second, held-out benchmark by a new author was kept for scoring.
 \item \emph{Re-worded steps.} Each of the 26 implementations of the
 tool's own Gauge example project (18 \texttt{@step} functions and 8
 concepts) was re-worded
@@ -208,11 +208,14 @@ rules. One smell was redefined in between: the annotators' definition of
 \emph{Hard-Coded Data} was any quoted literal in a step, whereas the final
 rules no longer report quoted arguments, because they are Gauge's own
 mechanism for passing data. We therefore also report the scores without
-that type. Without it, the frozen and final rules perform the same (F1
-0.632 and 0.635); every other type gives identical counts except two
-false-alarm reductions. Against the labels as given, F1 falls from 0.704
-to 0.552 only because 47 of the 48 labelled quoted literals are no longer
-reported.
+that type. Without it, the frozen and final rules perform about the same
+(F1 0.632 and 0.644). Against the labels as given, F1 falls from 0.704
+to 0.559 only because 47 of the 48 labelled quoted literals are no longer
+reported. Only the frozen-rule scores are a true held-out test: the final
+rules were revised after the held-out data had been scored, in part after
+a review of the findings on gauge-tests and taiko. That review raised F1
+from 0.635 to 0.644 (without Hard-Coded Data) and from 0.788 to 0.795 on
+the seeded benchmark, gains well inside the confidence intervals.
 
 \begin{table*}[t]
 \centering
@@ -223,26 +226,26 @@ reported.
 \hline
 Oracle & Frozen rules & Final rules & Final F1 95\% CI \\
 \hline
-400 steps, all types (labels as given) & 0.755 / 0.659 / 0.704 & 0.701 / 0.455 / 0.552 & 0.47--0.62 \\
-400 steps, without HCD & 0.681 / 0.589 / 0.632 & 0.699 / 0.583 / \textbf{0.635} & 0.56--0.70 \\
-315 real-project steps, without HCD & 0.565 / 0.558 / 0.561 & 0.585 / 0.558 / 0.571 & 0.47--0.66 \\
-223 steps with unseen wording, without HCD & 0.675 / 0.681 / 0.678 & 0.694 / 0.681 / 0.688 & 0.61--0.76 \\
-Seeded benchmark, 244 cases & 0.725 / 0.883 / 0.796 & 0.721 / 0.869 / \textbf{0.788} & 0.74--0.84 \\
-Seeded benchmark, without HCD & -- & 0.721 / 0.895 / 0.799 & 0.75--0.85 \\
+400 steps, all types (labels as given) & 0.755 / 0.659 / 0.704 & 0.713 / 0.460 / 0.559 & 0.48--0.62 \\
+400 steps, without HCD & 0.681 / 0.589 / 0.632 & 0.711 / 0.589 / \textbf{0.644} & 0.57--0.70 \\
+315 real-project steps, without HCD & 0.565 / 0.558 / 0.561 & 0.600 / 0.558 / 0.578 & 0.48--0.67 \\
+223 steps with unseen wording, without HCD & 0.675 / 0.681 / 0.678 & 0.716 / 0.690 / 0.703 & 0.62--0.76 \\
+Seeded benchmark, 244 cases & 0.725 / 0.883 / 0.796 & 0.727 / 0.876 / \textbf{0.795} & 0.75--0.84 \\
+Seeded benchmark, without HCD & -- & 0.727 / 0.902 / 0.805 & 0.75--0.85 \\
 \hline
 \end{tabular}
 \end{table*}
 
-The tool's agreement with the adjudicated reference ($\kappa=0.546$) is
+The tool's agreement with the adjudicated reference ($\kappa=0.554$) is
 about as high as the agreement between the two annotators
 ($\kappa=0.555$). Measured as the share of all step-and-smell decisions,
 as Santana et al.~\cite{santana2025llm} report accuracy, the tool agrees
 with the reference on 98.9\%; because most steps are clean, the stricter
 measures are more informative: the tool's set of smells equals the
-reference set for 67.0\% of the steps (76.5\% without Hard-Coded Data), and
-it raises no finding on 219 of the 240 clean steps (91.2\%). On the seeded
-benchmark it finds the planted smell in 119 of 136 positives (87.5\%) and
-wrongly flags 9 of 68 near-misses and 3 of 40 clean steps; 12 of the 34
+reference set for 66.5\% of the steps (76.5\% without Hard-Coded Data), and
+it raises no finding on 217 of the 240 clean steps (90.4\%). On the seeded
+benchmark it finds the planted smell in 120 of 136 positives (88.2\%) and
+wrongly flags 8 of 68 near-misses and 3 of 40 clean steps; 13 of the 34
 types reach F1 1.00.
 
 \begin{table}[t]
@@ -257,25 +260,25 @@ Smell type & Inst. & P & R & F1 \\
 Hard-Coded Data$^{a}$ & 48 & 1.00 & 0.02 & 0.04 \\
 Unclear Assertions & 44 & 0.90 & 0.20 & 0.33 \\
 UI Element Dependency & 35 & 0.58 & 0.91 & 0.71 \\
-Multiple Actions per Step & 14 & 0.86 & 0.86 & 0.86 \\
-Non-descriptive Step Names & 13 & 0.60 & 0.23 & 0.33 \\
+Multiple Actions per Step & 14 & 0.72 & 0.93 & 0.81 \\
+Non-descriptive Step Names & 13 & 0.75 & 0.23 & 0.35 \\
 Unmaintainable Steps & 11 & 0.65 & 1.00 & 0.79 \\
 Hard-Coded Data (Numeric) & 8 & 0.75 & 0.38 & 0.50 \\
 Hard-to-Understand Steps & 8 & 1.00 & 0.88 & 0.93 \\
 Long Step Name & 7 & 0.86 & 0.86 & 0.86 \\
 Ambiguous Step & 6 & 1.00 & 1.00 & 1.00 \\
 Conditional Steps & 4 & 1.00 & 1.00 & 1.00 \\
-9 other types$^{b}$ & 13 & 0.29 & 0.15 & -- \\
+8 other types$^{b}$ & 13 & 0.67 & 0.15 & -- \\
 \hline
-Weighted average & 211 & 0.79 & 0.45 & 0.45 \\
-Weighted average, without HCD & 163 & 0.73 & 0.58 & 0.58 \\
+Weighted average & 211 & 0.79 & 0.46 & 0.45 \\
+Weighted average, without HCD & 163 & 0.73 & 0.59 & 0.57 \\
 \hline
 \multicolumn{5}{l}{\footnotesize $^{a}$Labelled with the earlier definition (any quoted literal).}\\
-\multicolumn{5}{l}{\footnotesize $^{b}$Pooled: 2 TP, 5 FP, 11 FN (two of the nine only raised false alarms).}\\
+\multicolumn{5}{l}{\footnotesize $^{b}$Pooled: 2 TP, 1 FP, 11 FN (one of the eight only raised a false alarm).}\\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:pertype} shows that six types reach F1 $\geq 0.86$ and
+Table~\ref{tab:pertype} shows that five types reach F1 $\geq 0.86$ and
 that the errors concentrate in three rules. \emph{Unclear Assertions}
 (recall 0.20): 28 of its 35 misses are two gauge-tests steps whose
 expected values are in the data table that follows the step, which the
@@ -297,10 +300,10 @@ Tool & Artefact & Oracle & Validation data & P & R & F1 \\
 tsDetect~\cite{peruma2020tsdetect} (as reported in~\cite{wang2021pynose}) & Java unit tests & labelled files & -- & 96.0\% & 97.1\% & 96.5\% \\
 PyNose~\cite{wang2021pynose} & Python unittest & 3 authors, consensus & 37 files, 8 projects & 94.0\% & 95.8\% & 94.9\% \\
 Best LLM (Gemini 1.5 Pro)~\cite{santana2025llm} & Python / Java tests & PyNose / tsDetect output & $>$1,400 tasks & \multicolumn{3}{l}{accuracy 74.35\% (Python), 80.32\% (Java)} \\
-This work & Gauge steps & 2 LLM annotators + adjudicator & 400 held-out steps & 69.9\% & 58.3\% & 63.5\%$^{*}$ \\
-This work & Gauge steps & planted by construction & 244 held-out cases & 72.1\% & 86.9\% & 78.8\% \\
+This work & Gauge steps & 2 LLM annotators + adjudicator & 400 held-out steps & 71.1\% & 58.9\% & 64.4\%$^{*}$ \\
+This work & Gauge steps & planted by construction & 244 held-out cases & 72.7\% & 87.6\% & 79.5\% \\
 \hline
-\multicolumn{7}{l}{\footnotesize $^{*}$Without Hard-Coded Data; 70.1\% / 45.5\% / 55.2\% against the labels as given.}\\
+\multicolumn{7}{l}{\footnotesize $^{*}$Without Hard-Coded Data; 71.3\% / 46.0\% / 55.9\% against the labels as given.}\\
 \end{tabular}
 \end{table*}
 
@@ -310,15 +313,15 @@ largely syntactic (a call to \texttt{sleep()}, an assertion without a
 message), whereas specification smells are judgements about natural
 language, on which even two independent annotators agree only moderately
 ($\kappa=0.555$); this bounds any detector scored against them. Where the
-truth is known by construction, the tool reaches F1 0.788 with recall
-0.869.
+truth is known by construction, the tool reaches F1 0.795 with recall
+0.876.
 
 \begin{quote}
 \textbf{Answer to RQ2.} On a held-out sample of real steps the final rules
-reach precision 0.70, recall 0.58 and F1 0.635 (0.552 including a smell
+reach precision 0.71, recall 0.59 and F1 0.644 (0.559 including a smell
 whose definition changed after labelling), about the level at which two
 independent annotators agree with each other. On a blind benchmark of
-planted smells they reach F1 0.788 and find 87.5\% of the planted smells.
+planted smells they reach F1 0.795 and find 88.2\% of the planted smells.
 \end{quote}
 
 \subsubsection{RQ3: What do the detected smells reveal about the quality and maintainability of BDD test code?}
@@ -328,17 +331,17 @@ maintainability was not measured; we answer RQ3 by how common the smells
 are and how they combine, following PyNose~\cite{wang2021pynose}.
 
 \paragraph{Prevalence}
-The final rules report 587 findings (0.44 per step) of 25 types; the other
-33 types never fire on these projects. All four projects and 68 of the 73
-specifications (93.2\%) contain at least one smell; PyNose found smells in
+The final rules report 551 findings (0.42 per step) of 24 types; the other
+34 types never fire on these projects. All four projects and 67 of the 73
+specifications (91.8\%) contain at least one smell; PyNose found smells in
 98\% of Python projects and 84\% of test suites. A typical specification
-has two scenarios, 14 steps and five findings. Fig.~\ref{fig:prev} shows
+has two scenarios, 14 steps and six findings. Fig.~\ref{fig:prev} shows
 the most common types. Duplication dominates: a cross-file near-copy of a
 step or a copied block of three or more steps occurs in 86.3\% of the
 specifications, and repeated steps within a scenario in 21.9\%. These are
 exactly the situations Gauge concepts are designed to remove. Assertion
 Roulette, a scenario with many unexplained checks, occurs in 56.2\%. By
-severity, 88.6\% of the findings are Medium, 6.1\% High and 5.3\% Low.
+severity, 89.7\% of the findings are Medium, 6.5\% High and 3.8\% Low.
 
 \begin{figure*}[t]
 \centering
@@ -354,24 +357,24 @@ and unclear-assertion smells occur only or mainly in taiko, whose
 browser-automation steps name widgets; the data-table smells occur only in
 gauge-tests. Smell density differs accordingly: the median taiko
 specification has 0.92 findings per step, the median gauge-tests
-specification 0.29 (Mann--Whitney $U=705.5$, $p<0.001$). Larger
+specification 0.29 (Mann--Whitney $U=727.0$, $p<0.001$). Larger
 specifications contain more findings (Spearman $\rho=0.72$, $p<0.001$).
 
 \paragraph{Co-occurrence}
-Specifications contain 2.88 different smell types on average (median 2);
-only 6.8\% are smell-free and 41.1\% have exactly two types. Smells
+Specifications contain 2.79 different smell types on average (median 2);
+only 8.2\% are smell-free and 41.1\% have exactly two types. Smells
 cluster. Every specification with Assertion Roulette also has a cross-file
 duplicate (41/41, $\phi=0.45$, $p<0.001$) and every one with a Long Scenario
 also has Assertion Roulette (10/10, $\phi=0.35$, $p=0.002$), so one long
 scenario typically yields several findings for one design problem. In
 browser-automation specifications, Unmaintainable Steps, Steps with
 Missing Assertions, Unclear Assertions and UI Element Dependency appear
-together ($\phi$ between 0.58 and 0.83, all $p<0.001$). Because only two
+together ($\phi$ between 0.53 and 0.84, all $p<0.001$). Because only two
 projects are large, these clusters also reflect the two projects' styles.
 
 \begin{quote}
 \textbf{Answer to RQ3.} Specification-level smells are the norm: they
-occur in every project and in 93.2\% of the specifications, mostly as
+occur in every project and in 91.8\% of the specifications, mostly as
 duplicated steps and overloaded scenarios that Gauge concepts and smaller
 scenarios would remove. Smells cluster by project style, so a few design
 changes would remove many findings at once. The measured effect of such
@@ -390,7 +393,8 @@ table) or depend on fixed word lists. Rules written without knowledge of
 the framework also over-report: treating every reuse of a Gauge step as
 duplication and every quoted argument as hard-coded data raised the
 findings on the four projects to 2,541 before the rules were made
-Gauge-aware and five implementation defects were corrected (587 after).
+Gauge-aware, five implementation defects were corrected and keyword
+matching was replaced by structural checks where possible (551 after).
 \item \emph{Lexical mapping is fragile.} TF-IDF and word vectors fail on
 heavily re-worded steps (7.7--26.9\%), and word vectors rate related
 actions such as ``Log in'' and ``Log out'' as similar. Sentence embeddings
@@ -418,7 +422,7 @@ Markdown, HTML and a traceability CSV. The analysis is fast enough for
 routine use: a full analysis of the largest project, gauge-tests (984
 steps), including mapping, completes within the 60~s performance target
 set for the tool. The tool is
-covered by 367 automated tests and an automated click-through test of the
+covered by 408 automated tests and an automated click-through test of the
 dashboard. It is not yet integrated into continuous integration or an IDE.
 
 \begin{quote}

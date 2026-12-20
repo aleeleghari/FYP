@@ -29,7 +29,7 @@ window.SMELL_CATALOG = {
 
   // ---- clarity & wording ----
   'Ambiguous Step':                  ['clarity', 'Vague words (some, maybe, etc., typically…) make the expected behaviour unclear.'],
-  'Ambiguous Step (Table Row)':      ['clarity', 'A table row used as an instruction contains vague wording.'],
+  'Ambiguous Step (Table Row)':      ['clarity', 'A table cell holds only a vague word (maybe, etc.) where a test value should be.'],
   'Steps with Ambiguous Keywords':   ['clarity', 'Imprecise quantities (several, many, appropriate…) where a concrete value is needed.'],
   'Conditional Steps':               ['clarity', 'If/unless/otherwise logic inside a step hides two behaviours in one; split it. (“Check if …” is a check, not a branch.)'],
   'Multiple Actions per Step':       ['clarity', 'The step chains several actions (…and then…). One step should do one thing.'],
@@ -57,7 +57,7 @@ window.SMELL_CATALOG = {
   'UI Element Dependency':           ['brittleness', 'The step names UI widgets (button, link, dropdown…) instead of user intent.'],
   'Insufficient Waits':              ['brittleness', 'A fixed or vague delay (“wait 5 seconds”, “wait a while”) instead of waiting for a condition — slow and flaky.'],
   'Unmaintainable Steps':            ['brittleness', 'Locators (xpath, css=, By., indexes) are baked into the specification text.'],
-  'Steps with External Data Sources':['brittleness', 'Depends on a database, API, CSV or service the test does not control.'],
+  'Steps with External Data Sources':['brittleness', 'Reads from a database, API or data file the test does not control.'],
   'Steps with External Dependencies':['brittleness', 'Depends on a third-party, remote or upstream system.'],
   'Steps with Side Effects':         ['brittleness', 'Mutates shared state (deletes records, sends email, charges payment…).'],
 
@@ -65,8 +65,8 @@ window.SMELL_CATALOG = {
   'Duplicate Step (Within Scenario)':['duplication', 'The same step appears twice in one scenario.'],
   'Duplicate Step (Cross-File)':     ['duplication', 'A step reworded slightly in another spec, or a block of 3+ steps copied between specs; use one wording or a Gauge concept.'],
   'Duplicate Tags':                  ['duplication', 'The same tag is listed more than once.'],
-  'Redundant Preconditions':         ['duplication', 'Several separate setup (Given) steps where one consolidated setup would do.'],
-  'Repetitive Steps':                ['duplication', 'Words like again / repeat / same hint at copy-paste that a parameter could replace.'],
+  'Redundant Preconditions':         ['duplication', 'The same set-up steps are repeated in every scenario (or several Given steps in one); context steps would hold them once.'],
+  'Repetitive Steps':                ['duplication', 'Three or more steps in a row differ only in their values; one step with a data table would do.'],
 
   // ---- tables & parameters ----
   'Malformed Table':                 ['tables', 'A data table is missing its header, separator row or leading “|”.'],

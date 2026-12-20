@@ -128,6 +128,11 @@ VAGUE_OUTCOME_RE   = re.compile(
 OUTCOME_WORD_RE    = re.compile(
     r'^\s*(?:in\s+)?(?:the\s+)?(success|failure|pass(?:es)?|fail(?:s|ure)?)\s*\.?\s*$', re.IGNORECASE)
 # The expected values follow in a data table or a table parameter.
+# The expected value follows directly: 'page navigated to "/windows"',
+# 'longitude as "78.04"'. "logged in as <user>" names who, not what is expected.
+EXPECTED_VALUE_RE  = re.compile(
+    r'(?:\b(?:navigated|redirected|changed|set|updated)\s+to|'
+    r'(?<!\bin)(?<!\blogin)(?<!\buser)\s+as)\s+["<]', re.IGNORECASE)
 TABLE_EXPECT_RE    = re.compile(r'(?:\b(?:with|following|as\s+follows)|:)\s*$|<table:', re.IGNORECASE)
 QUOTED_RE          = re.compile(r'"([^"]*)"')
 
@@ -209,7 +214,12 @@ COMPLEX_LOOP_RE    = re.compile(
     r'\b(for (?:each|every)|iterate|loop(?:s|ing)?|(?<!\ba )(?<!\bA )while(?=\s+\w)(?!\s+\w+ing\b)|'
     r'(?:repeat|retry|keep\s+\w+ing|poll)\w*\s+(?:\w+\s+){0,4}?until|'
     r'repeat(?:edly)?(?=\s+(?:the|this|these|steps?|for|until|while|\d|<|it)\b))', re.IGNORECASE)
-REPETITIVE_RE      = re.compile(r'\b(again|once more|repeat|duplicate|same)\b', re.IGNORECASE)
+# A step that is a check, not set-up. ASSERTION_HINT_RE is too broad here: it
+# matches "return" in "Configure project to ... return <file>".
+OPENS_WITH_CHECK_RE = re.compile(
+    r'^\s*(?:verify|check|assert|ensure|confirm|validate|expect)\b|\bshould\b', re.IGNORECASE)
+SHARED_SETUP_MIN_STEPS = 2  # identical opening steps that make a redundant precondition
+REPETITIVE_RUN_MIN = 3      # consecutive steps that differ only in their values
 DEPRECATED_RE      = re.compile(r'\b(deprecated|obsolete|old|legacy|outdated|no longer|retired)\b', re.IGNORECASE)
 # Letters outside basic ASCII (é, ç, ü, Cyrillic, CJK, ...). Punctuation and
 # symbols such as an em dash, curly quotes or "≠" are NOT a second language;
@@ -482,6 +492,32 @@ def description_missing(scen: Dict[str, Any]) -> bool:
         return True
     return False
 
+def step_table(scen: Dict[str, Any], step_line: int) -> List[str]:
+    """The lines of the data table attached to the step on this line, if any."""
+    lines, k = scen["lines"], step_line + 1
+    while k < scen["end"] and not lines[k].strip():
+        k += 1
+    table = []
+    while k < scen["end"] and lines[k].strip().startswith("|"):
+        table.append(re.sub(r"\s+", "", lines[k]))
+        k += 1
+    return table
+
+def shared_setup_length(scenarios: List[Dict[str, Any]]) -> int:
+    """How many opening steps are identical (text and data table) in every
+    scenario of a spec, up to the first check. 0 for fewer than two scenarios."""
+    flows = [[(normalize_step_key(s["text"]), step_table(scen, s["i"]), s["text"])
+              for s in iter_steps(scen)] for scen in scenarios]
+    if len(flows) < 2:
+        return 0
+    n = 0
+    for same_position in zip(*flows):
+        first = same_position[0]
+        if OPENS_WITH_CHECK_RE.search(first[2]) or any(f[:2] != first[:2] for f in same_position):
+            break
+        n += 1
+    return n
+
 def redundant_preconditions(scen: Dict[str, Any]) -> bool:
     setup = re.compile(r'^\s*\*\s*(Given|Assume|Precondition)\b', re.IGNORECASE)
     count = 0
@@ -543,6 +579,7 @@ GENERIC_OBJECT_WORDS = {
     "element", "elements", "data", "button", "page", "item", "items", "thing", "things",
     "values", "value", "stuff", "it", "this", "that", "field", "something", "details", "info",
 }
+WHOLE_PAGE_VERBS = {"reload", "refresh"}
 DANGLING_END_WORDS = {"to", "on", "at", "into", "onto"}
 
 
@@ -565,6 +602,8 @@ def detect_nondescriptive_step_names(step):
     tokens = re.findall(r"\"[^\"]*\"|<[^<>]*>|[A-Za-z']+", step)
     words = [("VALUE" if t[0] in '"<' else t.lower()) for t in tokens]
     words = [w for w in words if w not in ("the", "a", "an", "some")]
+    if len(words) == 2 and words[1] == "page" and words[0] in WHOLE_PAGE_VERBS:
+        return False      # "Reload the page" can only mean the current page
     if 2 <= len(words) <= 3:
         return words[-1] in GENERIC_OBJECT_WORDS or words[-1] in DANGLING_END_WORDS
     return False
@@ -580,7 +619,13 @@ def detect_complicated_step_definitions(step):
     return bool(COMPUTATION_RE.search(strip_quoted(step))) and len(step.split()) > 10
 
 EXTERNAL_DATA_SOURCE_RE = re.compile(
-    r'\b(?:database|db|csv|json|xml|api|spreadsheet|data\s+feed|web\s+service)s?\b', re.IGNORECASE)
+    r'\b(?:database|db|api|spreadsheet|data\s+feed|web\s+service)s?\b', re.IGNORECASE)
+# csv / json / xml are formats. They are a data source only when the step reads
+# from one ("Load the customers from the CSV file"), not when it writes one, or
+# carries the data itself ('Respond to <url> with json "{...}"').
+DATA_FORMAT_SOURCE_RE = re.compile(
+    r'\b(?:from|against|using|load|read|import|fetch|parse|match(?:es)?)\b(?:\s+[^\s"]+){0,5}?\s+'
+    r'(?:csv|json|xml)s?\b', re.IGNORECASE)
 
 def detect_steps_with_external_data_sources(step):
     """Detect steps that reference external data sources.
@@ -596,7 +641,7 @@ def detect_steps_with_external_data_sources(step):
     alarms); the path itself is reported as External Resource Dependency."""
     clean = URL_OR_PATH_RE.sub(" ", strip_quoted(step))
     clean = re.sub(r'\bapi[-_ ]?keys?\b', ' ', clean, flags=re.IGNORECASE)
-    return bool(EXTERNAL_DATA_SOURCE_RE.search(clean))
+    return bool(EXTERNAL_DATA_SOURCE_RE.search(clean) or DATA_FORMAT_SOURCE_RE.search(clean))
 
 UNTESTABLE_RE = re.compile(
     r'\b(sometimes|usually|normally|typically|occasionally|often|frequently|rarely|seldom)\b', re.IGNORECASE)
@@ -640,9 +685,35 @@ def detect_steps_with_complex_loops(step):
     """Detect steps that involve complex looping logic"""
     return bool(COMPLEX_LOOP_RE.search(step))
 
-def detect_repetitive_steps(step):
-    """Detect repetitive steps that could be parameterized"""
-    return bool(REPETITIVE_RE.search(step))
+def repetitive_step_runs(scen: Dict[str, Any]) -> List[Tuple[int, str, int]]:
+    """Runs of REPETITIVE_RUN_MIN or more consecutive steps that are the same
+    Gauge step with different values ("Add "pen"", "Add "ink"", "Add "pad""):
+    one step with a data table would say the same. Returns (line index, text,
+    run length) of the first step of each run.
+
+    This replaced a search for the words again / repeat / duplicate / same.
+    All 15 findings of that test on the real projects were false: "Repeat last
+    run and ensure success" runs Gauge's own repeat command. Steps that already
+    take a table are left out, and so are exact copies, which Duplicate Step
+    (Within Scenario) reports."""
+    import gauge_parser as gp
+    runs, run, run_sig = [], [], None
+
+    def close():
+        if len({normalize_step_key(t) for _, t in run}) >= REPETITIVE_RUN_MIN:
+            runs.append((run[0][0], run[0][1], len(run)))
+
+    for step in iter_steps(scen):
+        sig = None
+        if not step_table(scen, step["i"]):
+            sig = gp.gauge_step_signature(step["text"])
+        if sig is None or sig != run_sig:
+            close()
+            run, run_sig = [], sig
+        if sig is not None:
+            run.append((step["i"], step["text"]))
+    close()
+    return runs
 
 def detect_deprecated_steps(step):
     """Detect steps that reference deprecated functionality"""
@@ -962,6 +1033,30 @@ def _sentence_has_verb(sent) -> bool:
     return any(t.pos_ in {"VERB", "AUX"} for t in sent)
 
 
+def _describes_a_thing(verb_tok) -> bool:
+    """The verb is part of the description of a noun, not an instruction:
+    "with steps TO READ and write", "with FAILED and repeat flags"."""
+    if verb_tok.dep_ == "amod":
+        return True
+    return verb_tok.dep_ in {"relcl", "acl"} and any(
+        c.dep_ == "aux" and c.lower_ == "to" for c in verb_tok.children)
+
+
+def _is_second_instruction(tok) -> bool:
+    """A base-form verb joined by "and" to a step whose opening verb spaCy read
+    as a noun or adjective ('Alert "Hi" and await accept'). "Drag X and drop on
+    Y" is one gesture."""
+    if tok.tag_ != "VB" or tok.dep_ != "conj" or tok.head.pos_ in {"VERB", "AUX"}:
+        return False
+    if tok.i == 0 or tok.nbor(-1).lower_ != "and" or _is_outcome_check(tok):
+        return False
+    if tok.lower_ in _CHECK_VERBS and not any(t.is_alpha for t in tok.doc[tok.i + 1:]):
+        return False      # 'Repeat last run and ensure "SUCCESS"': a quoted outcome
+    if any(t.lower_ == "to" and t.tag_ == "TO" for t in tok.doc[:tok.i]):
+        return False
+    return not (tok.lower_ == "drop" and tok.doc[0].lower_ == "drag")
+
+
 def is_multiple_actions_step(text: str) -> bool:
     """#22 Steps with Multiple Actions: two verbs joined by a conjunction, an
     explicit sequence ("..., then ..."), or two sentences in one step
@@ -983,7 +1078,9 @@ def is_multiple_actions_step(text: str) -> bool:
                                    for p in parts) >= 2:
             return True
         for tok in doc:
-            if tok.pos_ not in {"VERB", "AUX"}:
+            if _is_second_instruction(tok):
+                return True
+            if tok.pos_ not in {"VERB", "AUX"} or _describes_a_thing(tok):
                 continue
             for c in tok.children:
                 if c.dep_ != "conj" or c.pos_ not in {"VERB", "AUX"}:
@@ -1063,7 +1160,11 @@ def has_unclear_assertion(text: str) -> Tuple[bool, str]:
         return (False, "")
     if VAGUE_OUTCOME_RE.search(rest):
         return (True, verb)
-    if OUTCOME_WORD_RE.match(rest):
+    # strip_quoted keeps positions, so the same slice of the original text
+    # shows a quoted outcome: 'Repeat last run and ensure "SUCCESS"'.
+    if OUTCOME_WORD_RE.match(rest) or OUTCOME_WORD_RE.match(text[m.end():].replace('"', ' ')):
+        return (False, "")
+    if EXPECTED_VALUE_RE.search(rest):
         return (False, "")
     if len(re.findall(r"[A-Za-z<\"]+", rest)) < 2:
         return (True, verb)   # "Assert Exists": nothing to check against
@@ -1889,45 +1990,26 @@ def _near_copy_rows(occ, sigs):
 
 def analyze_table_row(rows_accum, file_name, scen, line_idx, row_text, cells, is_param_table,
                        seen_numbers: Set[Tuple[int, str]], header: List[str] = None):
-    # Two different kinds of checks live in this function, and they don't
-    # both make sense on a "parameter table" (a table of literal example
-    # values feeding a step's <placeholders> -- could be names, comments,
-    # dates, anything, not just credentials):
-    #
-    #  - CONTENT checks (does this VALUE contain something sensitive?):
-    #    Hard-Coded Data (Table), Magic Value (Email), External Resource
-    #    Dependency, Hard-Coded Data (Table Numeric). A password or URL sitting
-    #    in a data table is still a password/URL in source, so these run on
-    #    every table, param or not.
-    #  - WORDING checks (is this SENTENCE ambiguous / doing too much?):
-    #    Multiple Actions per Step, Ambiguous Step (Table Row). These were
-    #    written to judge step-like instructions. A parameter table row is
-    #    data, not an instruction -- e.g. a comment-field test value like
-    #    "maybe next week" would get wrongly flagged as an "ambiguous step"
-    #    even though it's a perfectly normal piece of test data. So these
-    #    two specifically still skip param tables.
-    # Table cells are data. A Gauge data table is exactly where test data is
-    # meant to live (it is the fix the hard-coded-data rules recommend), so the
-    # cell CONTENT checks that used to run here -- Hard-Coded Data (Table),
-    # Magic Value (Email), Hard-Coded Data (Table Numeric) and External
-    # Resource Dependency on a cell value -- were removed (supervisor review,
-    # 2026-11-17). Table STRUCTURE is still checked in
-    # detect_table_and_syntax_issues (malformed rows, empty cells, ...).
+    """Table cells are data, not instructions, so their wording is not judged:
+    a cell such as "some step1" or "Step that throws and continues" is what the
+    test passes in. The content checks that used to run here (hard-coded values,
+    e-mails, URLs) were removed on 2026-11-17 for the same reason, and the
+    multiple-actions and vague-word checks on whole rows after all 14 of their
+    findings on the real projects proved false. Table STRUCTURE is checked in
+    detect_table_and_syntax_issues.
 
-    # Wording checks: skip for genuine parameter-value tables (see docstring
-    # comment above for why -- this is where the previous behavior is
-    # restored, deliberately, unlike the content checks above/below).
-    if not is_param_table:
-        if is_multiple_actions_step(row_text):
-            add_row(rows_accum, file_name, scen, line_idx, row_text,
-                    "Multiple Actions per Step", "and/then",
-                    "Each table row should represent a single action/expectation. Split into separate rows or steps.")
-
-        if has_ambiguous_words(row_text):
-            word = AMBIGUOUS_WORDS_RE.search(strip_quoted(row_text)).group(0)
+    What remains is a cell that holds nothing but a vague word ("maybe",
+    "etc."): it stands where a test value should be. Parameter tables are
+    skipped, because any word can be a legitimate value there."""
+    if is_param_table:
+        return
+    for cell in cells:
+        if AMBIGUOUS_WORDS_RE.fullmatch(cell.strip().strip('"')):
+            word = cell.strip().strip('"')
             add_row(rows_accum, file_name, scen, line_idx, row_text,
                     "Ambiguous Step (Table Row)", word,
                     f"Replace vague '{word}' with a concrete, testable value in the table.")
+            break
 
 
 _CSV_STEP_COLUMNS = ("step", "step_text", "steps", "action", "test_step")
@@ -2059,6 +2141,19 @@ def analyze_text(file_name: str, text: str) -> List[Dict[str, Any]]:
     # Gauge teardown steps follow a line of three or more underscores.
     teardown_at = next((k for k, ln in enumerate(lines) if re.fullmatch(r"\s*_{3,}\s*", ln)), None)
 
+    # Set-up repeated at the start of every scenario belongs in the spec's
+    # context steps (the steps above the first scenario), which Gauge runs
+    # before each one. The Given/Assume rule below cannot see it, because Gauge
+    # specs do not use those keywords. Reported once, on the first scenario.
+    real_scenarios = [c for c in scenarios if c["start"] >= 0 and not c.get("context")]
+    shared_setup = shared_setup_length(real_scenarios)
+    if shared_setup >= SHARED_SETUP_MIN_STEPS:
+        add_row(rows, file_name, real_scenarios[0], real_scenarios[0]["start"], "",
+                "Redundant Preconditions",
+                f"The first {shared_setup} steps are the same in all {len(real_scenarios)} scenarios",
+                "Move the shared set-up steps above the first scenario as context steps; "
+                "Gauge runs them before every scenario.")
+
     for scen in scenarios:
         steps = list(iter_steps(scen))
         has_real_heading = scen["start"] >= 0
@@ -2093,6 +2188,11 @@ def analyze_text(file_name: str, text: str) -> List[Dict[str, Any]]:
             add_row(rows, file_name, scen, scen["start"], "",
                     "Redundant Preconditions", "More than one setup step (Given/Assume/Precondition)",
                     "Consolidate preconditions under a single setup step; use additional '* ' lines for details.")
+
+        for first_line, first_text, run_length in repetitive_step_runs(scen):
+            add_row(rows, file_name, scen, first_line, first_text,
+                    "Repetitive Steps", f"{run_length} steps in a row differ only in their values",
+                    "Replace the run with one step that takes the values from a data table.")
 
         for step in steps:
             s = step["text"]; i = step["i"]
@@ -2172,13 +2272,6 @@ def analyze_text(file_name: str, text: str) -> List[Dict[str, Any]]:
                 add_row(rows, file_name, scen, i, s,
                         "Steps with Complex Loops", loop_word,
                         "Extract complex looping logic into separate helper methods or data-driven scenarios.")
-
-            # Check for repetitive steps
-            if detect_repetitive_steps(s):
-                repetitive_word = REPETITIVE_RE.search(s).group(0) if REPETITIVE_RE.search(s) else "repetitive"
-                add_row(rows, file_name, scen, i, s,
-                        "Repetitive Steps", repetitive_word,
-                        "Parameterize repetitive steps using data tables or scenario outlines.")
 
             # Check for deprecated steps
             if detect_deprecated_steps(s):
