@@ -453,3 +453,41 @@ def test_source_says_exactly_what_analyze_all_covers(api):
     assert active["kind"] == "upload" and active["spec_count"] == 2
     body = client.post("/api/run-tests", headers=headers).get_json()
     assert "all 2 spec file(s) of Upload: my" in body["message"]
+
+
+def test_folder_with_more_than_500_files_can_be_uploaded(api):
+    """Each file is two form parts; Flask's default limit is 1000 parts."""
+    client, headers, tmp = api
+    files = [("big/specs/a.spec", "# A\n\n## One\n\n* Open the shop home page\n")]
+    files += [(f"big/step_impl/s{i}.py", "x = 1\n") for i in range(600)]
+    r = _upload(client, headers, files)
+    assert r.status_code == 200, r.get_json()
+    assert r.get_json()["files_saved"] == 601
+
+
+def test_one_file_that_cannot_be_saved_does_not_fail_the_upload(api, monkeypatch):
+    client, headers, tmp = api
+    real = app_module._save_upload
+    monkeypatch.setattr(app_module, "_save_upload",
+                        lambda up, dest: False if dest.endswith("deep.spec") else real(up, dest))
+    spec = "# A\n\n## One\n\n* Open the shop home page\n"
+    r = _upload(client, headers, [("p/specs/a.spec", spec), ("p/specs/deep.spec", spec)])
+    body = r.get_json()
+    assert r.status_code == 200 and body["spec_count"] == 1
+    assert "could not be saved" in body["message"] and "deep.spec" in body["message"]
+    r = _upload(client, headers, [("p/specs/deep.spec", spec)])
+    assert r.status_code == 400 and "could not be saved" in r.get_json()["message"]
+
+
+def test_save_upload_reports_a_refused_path(tmp_path):
+    class Refused:
+        def save(self, dest):
+            raise FileNotFoundError(dest)
+    assert app_module._save_upload(Refused(), str(tmp_path / "x" / "a.spec")) is False
+
+
+def test_too_large_message_states_the_real_limit(api, monkeypatch):
+    client, headers, tmp = api
+    monkeypatch.setitem(app_module.app.config, "MAX_CONTENT_LENGTH", 100)
+    r = _upload(client, headers, [("a.spec", "# A\n" * 100)])
+    assert r.status_code == 413 and "50 MB" in r.get_json()["message"]

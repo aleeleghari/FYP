@@ -27,6 +27,9 @@ app = Flask(__name__,
 # 50 MB cap on one upload request: a whole Gauge project folder (specs, concepts
 # and step code) can now be uploaded at once, not just one file.
 app.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024
+# Every uploaded file is two form parts (the file and its path). Flask's default
+# of 1000 parts refused any folder with more than 500 files.
+app.config['MAX_FORM_PARTS'] = 20000
 
 # Enable CORS
 CORS(app)
@@ -105,6 +108,23 @@ def _safe_rel_parts(name):
     if not parts or any(p == '..' or re.search(r'[<>:"|?*\x00-\x1f]', p) for p in parts):
         return None
     return parts
+
+
+def _save_upload(up, dest):
+    """Save one uploaded file. False if the system refuses the path (on Windows,
+    usually one over 260 characters), so one such file cannot fail the upload."""
+    try:
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        up.save(dest)
+        return True
+    except OSError as e:
+        app.logger.warning('Could not save uploaded file %s: %s', dest, e)
+        return False
+
+
+def _unsaved_note(unsaved):
+    return (f' {len(unsaved)} file(s) could not be saved (the folder path may be too long): '
+            f'{", ".join(u.rsplit("/", 1)[-1] for u in unsaved[:3])}.') if unsaved else ''
 
 
 def _upload_meta(batch_id):
@@ -697,7 +717,7 @@ def add_upload_files(batch_id):
     for rel in existing:
         by_name.setdefault(rel.rsplit('/', 1)[-1].lower(), []).append(rel)
 
-    added, replaced, skipped, invalid = [], [], [], []
+    added, replaced, skipped, invalid, unsaved = [], [], [], [], []
     for idx, up in enumerate(uploads):
         rel = rel_paths[idx] if idx < len(rel_paths) and rel_paths[idx] else up.filename
         parts = _safe_rel_parts(rel)
@@ -714,8 +734,9 @@ def add_upload_files(batch_id):
         if os.path.commonpath([dest, os.path.abspath(files_dir)]) != os.path.abspath(files_dir):
             invalid.append(rel)
             continue
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
-        up.save(dest)
+        if not _save_upload(up, dest):
+            unsaved.append(dest_rel)
+            continue
         if dest_rel in existing:
             replaced.append(dest_rel)
         else:
@@ -725,6 +746,8 @@ def add_upload_files(batch_id):
 
     if not added and not replaced:
         msg = 'Invalid filename' if invalid and not skipped else 'No .spec, .csv, .cpt, .py or .java file in that selection'
+        if unsaved:
+            msg = 'Nothing was added.' + _unsaved_note(unsaved)
         return jsonify({'status': 'error', 'message': msg}), 400
 
     meta['files'] = existing
@@ -756,7 +779,8 @@ def add_upload_files(batch_id):
         'status': 'completed',
         'message': (f'{" and ".join(what).capitalize()} in “{name}”. All {meta["spec_count"]} spec files '
                     f'of this set were analyzed together again: {smell_count} smell(s) found.'
-                    + (f' {len(skipped)} file(s) of other types were skipped.' if skipped else '')),
+                    + (f' {len(skipped)} file(s) of other types were skipped.' if skipped else '')
+                    + _unsaved_note(unsaved)),
         'added': added, 'replaced': replaced, 'files_skipped': skipped,
         'spec_count': meta['spec_count'], 'smell_count': smell_count,
         'source': _source_info(),
@@ -982,7 +1006,7 @@ def upload_spec():
     batch_id = f"{datetime.now():%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:6]}"
     base = os.path.join(UPLOADS_DIR, batch_id)
     files_dir = os.path.join(base, 'files')
-    saved, skipped, invalid = [], [], []
+    saved, skipped, invalid, unsaved = [], [], [], []
     for idx, up in enumerate(uploads):
         rel = rel_paths[idx] if idx < len(rel_paths) and rel_paths[idx] else up.filename
         parts = _safe_rel_parts(rel)
@@ -995,8 +1019,9 @@ def upload_spec():
             skipped.append('/'.join(parts))
             continue
         dest = os.path.join(files_dir, *parts)
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
-        up.save(dest)
+        if not _save_upload(up, dest):
+            unsaved.append('/'.join(parts))
+            continue
         saved.append('/'.join(parts))
 
     spec_files = [s for s in saved if s.lower().endswith(('.spec', '.csv'))]
@@ -1006,7 +1031,8 @@ def upload_spec():
             return jsonify({'status': 'error', 'message': 'Invalid filename'}), 400
         return jsonify({'status': 'error',
                         'message': 'No .spec or .csv file found in the upload'
-                                   + (f' ({len(skipped)} other file(s) skipped)' if skipped else '')}), 400
+                                   + (f' ({len(skipped)} other file(s) skipped)' if skipped else '')
+                                   + ('.' + _unsaved_note(unsaved) if unsaved else '')}), 400
 
     # A folder upload keeps its own top folder (e.g. "my-project/specs/x.spec"):
     # use it as the project root, and its specs/ subfolder as the specs folder
@@ -1050,7 +1076,8 @@ def upload_spec():
         'message': (f'{len(spec_files)} file(s) analyzed together: {smell_count} smell(s) found.'
                     + (' Cross-file checks compared only these files.' if len(spec_files) > 1 else
                        ' Only this file was checked (no cross-file comparison with the project).')
-                    + (f' {len(skipped)} file(s) of other types were skipped.' if skipped else '')),
+                    + (f' {len(skipped)} file(s) of other types were skipped.' if skipped else '')
+                    + _unsaved_note(unsaved)),
         'upload_id': batch_id,
         'source': _source_info(),
         'file_name': single,
@@ -1756,7 +1783,7 @@ def internal_error(error):
 @app.errorhandler(413)
 def file_too_large(error):
     """Handle uploads exceeding MAX_CONTENT_LENGTH"""
-    return jsonify({'status': 'error', 'message': 'File too large (5 MB limit)'}), 413
+    return jsonify({'status': 'error', 'message': 'Upload too large (the limit is 50 MB or 10,000 files)'}), 413
 
 if __name__ == '__main__':
     # Create necessary directories

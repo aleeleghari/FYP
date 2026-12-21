@@ -77,7 +77,9 @@
   async function api(url, opts = {}) {
     const headers = { Authorization: `Bearer ${state.token}`, ...(opts.headers || {}) };
     if (opts.body && !(opts.body instanceof FormData) && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
-    const res = await fetch(url, { ...opts, headers });
+    let res;
+    try { res = await fetch(url, { ...opts, headers }); }
+    catch (_) { throw new Error('Could not reach the dashboard server. Check that it is still running, then try again.'); }
     if (res.status === 401) { signOutLocal(); throw new Error('Your session has expired. Please sign in again.'); }
     return res;
   }
@@ -1146,22 +1148,33 @@
   // Files chosen for upload: [{file, path}] -- path keeps the folder structure
   // of a folder upload ("my-project/specs/login.spec").
   const UPLOAD_EXT = /\.(spec|csv|cpt|py|java)$|(^|\/)manifest\.json$/i;
+  // Installed packages and tool folders are never part of a test project's own
+  // code. A project's virtual environment alone can hold 20,000+ .py files,
+  // which pushed a small project over the upload limit.
+  const SKIP_DIR = /^(\..+|venv.*|node_modules|site-packages|__pycache__)$/i;
+  // The chosen folder itself (first part) is always kept, whatever its name.
+  const inSkippedDir = (path) => path.split('/').slice(1, -1).some((d) => SKIP_DIR.test(d));
+  const UPLOAD_MAX_MB = 50;   // same as MAX_CONTENT_LENGTH in app.py
   state.pending = [];
   state.uploadMode = 'new';
   const addingToUpload = () => !!(state.source && state.source.kind === 'upload' && state.uploadMode === 'add');
   function setPending(items) {
-    state.pending = items.filter((it) => UPLOAD_EXT.test(it.path));
+    state.pending = items.filter((it) => UPLOAD_EXT.test(it.path) && !inSkippedDir(it.path));
     const specs = state.pending.filter((it) => /\.(spec|csv)$/i.test(it.path)).length;
-    const kb = Math.max(1, Math.round(state.pending.reduce((n, it) => n + it.file.size, 0) / 1024));
+    const bytes = state.pending.reduce((n, it) => n + it.file.size, 0);
+    const kb = Math.max(1, Math.round(bytes / 1024));
+    const tooBig = bytes > UPLOAD_MAX_MB * 1024 * 1024;
     const ignored = items.length - state.pending.length;
     const adding = addingToUpload();
     // A new analysis needs at least one spec; adding step code alone to an
     // existing analysis is fine (it is used for mapping).
-    const ok = adding ? state.pending.length > 0 : specs > 0;
+    const enough = adding ? state.pending.length > 0 : specs > 0;
+    const ok = enough && !tooBig;
     $('#uploadName').textContent = state.pending.length
-      ? `Chosen: ${plural(specs, 'spec file')}${state.pending.length > specs ? ` and ${plural(state.pending.length - specs, 'other file')}` : ''} (${fmt(kb)} KB)${ignored ? ` · ${plural(ignored, 'file')} of other types will be skipped` : ''}`
+      ? `Chosen: ${plural(specs, 'spec file')}${state.pending.length > specs ? ` and ${plural(state.pending.length - specs, 'other file')}` : ''} (${fmt(kb)} KB)${ignored ? ` · ${plural(ignored, 'other file')} will be skipped` : ''}`
       : (items.length ? 'None of those files can be analyzed (see the list below).' : 'Nothing chosen yet.');
-    if (state.pending.length && !ok) $('#uploadName').textContent += ' — choose at least one .spec or .csv file.';
+    if (state.pending.length && !enough) $('#uploadName').textContent += ' — choose at least one .spec or .csv file.';
+    else if (tooBig) $('#uploadName').textContent += ` — too large: the limit is ${UPLOAD_MAX_MB} MB. Choose a smaller folder, such as the one holding your specs.`;
     const btn = $('#uploadBtn');
     btn.disabled = !ok;
     btn.querySelector('span').textContent = adding ? `Add to “${state.source.name}” and re-analyze` : 'Analyze';
@@ -1208,6 +1221,7 @@
         const file = await new Promise((res) => entry.file(res, () => res(null)));
         if (file) out.push({ file, path: prefix + file.name });
       } else if (entry.isDirectory) {
+        if ((prefix || entries.length > 1) && SKIP_DIR.test(entry.name)) return;
         for (const child of await readAll(entry.createReader())) await walk(child, `${prefix}${entry.name}/`);
       }
     }
@@ -1342,9 +1356,22 @@
   const uploadInput = $('#uploadInput'); const uploadFolder = $('#uploadFolder'); const dz = $('#dropzone');
   uploadInput.addEventListener('change', () => setPending([...uploadInput.files].map((f) => ({ file: f, path: f.name }))));
   uploadFolder.addEventListener('change', () => setPending([...uploadFolder.files].map((f) => ({ file: f, path: f.webkitRelativePath || f.name }))));
-  ['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('over'); }));
-  ['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('over'); }));
-  dz.addEventListener('drop', async (e) => {
+  // The browser lists every file of a chosen folder before it reports back, which
+  // can take a while for a big project: say so instead of "Nothing chosen yet".
+  // Clearing the value lets the same files be chosen again after an edit.
+  [uploadInput, uploadFolder].forEach((inp) => {
+    inp.addEventListener('click', () => {
+      inp.value = '';
+      if (inp === uploadFolder) { $('#uploadBtn').disabled = true; $('#uploadName').textContent = 'Waiting for the folder… a large one can take up to a minute to read.'; }
+    });
+    inp.addEventListener('cancel', () => setPending(state.pending || []));
+  });
+  // The whole page accepts the drop: beside the box, the browser would open the file.
+  const dropArea = $('.view[data-view="upload"]');
+  ['dragenter', 'dragover'].forEach((ev) => dropArea.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach((ev) => dropArea.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('over'); }));
+  dropArea.addEventListener('drop', async (e) => {
+    $('#uploadName').textContent = 'Reading the files…';
     const its = [...(e.dataTransfer.items || [])];
     const entries = its.map((it) => (it.webkitGetAsEntry ? it.webkitGetAsEntry() : null)).filter(Boolean);
     if (entries.length) setPending(await entriesToItems(entries));
