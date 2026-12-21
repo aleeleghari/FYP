@@ -129,3 +129,24 @@ def test_second_instruction_is_found(step):
 ])
 def test_one_instruction_is_not_split(step):
     assert not _has(step, "Multiple Actions per Step")
+
+
+# ---- Assertion Roulette: six or more checks ----
+@pytest.mark.parametrize("checks, reported", [(5, False), (6, True)])
+def test_assertion_roulette_starts_at_six_checks(checks, reported):
+    lines = ["# T", "## S", "* Open the shop"] + [f'* Verify "item{n}" is shown' for n in range(checks)]
+    rows = sa.detect_scenario_structure_smells("t.spec", sa.detect_scenarios(lines))
+    assert any(r["smell"] == "Assertion Roulette" for r in rows) is reported
+
+
+# ---- Unclear Assertions: "see" and "is created" without naming anything ----
+@pytest.mark.parametrize("step", ["See items available for purchase.",
+                                  "Verify language specific files are created"])
+def test_check_that_names_nothing_specific_is_unclear(step):
+    assert _has(step, "Unclear Assertions")
+
+
+@pytest.mark.parametrize("step", ['Verify file "a.txt" is created', "Verify the file <name> is created",
+                                  "Verify 3 files are created"])
+def test_named_file_is_created_is_clear(step):
+    assert not _has(step, "Unclear Assertions")

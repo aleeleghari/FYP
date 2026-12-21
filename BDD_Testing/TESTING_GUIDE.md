@@ -103,7 +103,7 @@ via config flags in `smell_analysis.py` to reduce noise; flip
 |---|---|
 | Ambiguous Step | `* Log in with some credentials` |
 | Ambiguous Step (Table Row) | A table cell that holds only a vague word: `\| pen \| maybe \|` (table must NOT immediately follow a parameterized step). Other cell wording is test data and is not judged |
-| Assertion Roulette | Scenario with 4+ steps like `* Verify a is shown`, `* Verify b is shown`, ... |
+| Assertion Roulette | Scenario with 6+ steps like `* Verify a is shown`, `* Verify b is shown`, ... |
 | Conditional Steps | `* If the user is logged in, redirect to dashboard`. Not flagged: a yes/no check — `* Check if the user is logged in`, `* Test if "<x>" divide by "<y>" works`, or `* If "<haystack>" contains "<needle>"` with no second clause (no comma/then/else/otherwise). |
 | Incorrect Assertions | `* Should not fail when retried`, `* Verify the upload raises no error`, `* Verify the import completes without exceptions` — asserting that nothing went wrong |
 | Insufficient Waits | `* Wait for the page to load for 999 seconds`, `* Sleep 2000 ms`, `* Sleep for <delaySeconds> seconds`, `* Wait ten seconds`, `* Wait a few seconds`, `* Pause briefly`, `* Check the inbox after 30 seconds` — a fixed or vague delay instead of waiting for a condition. A plain `* Click submit` is **not** flagged (waiting belongs in the step implementation). |

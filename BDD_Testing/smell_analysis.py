@@ -119,11 +119,15 @@ AMBIGUOUS_WORDS_RE = re.compile(r'\b(some|maybe|etc\.?|perhaps|possibly|often|ty
 # A check verb that opens a check: at the start of the step or after
 # "and"/"then"/",". "Wait for the system to confirm stock" is not a check.
 UNCLEAR_ASSERT_RE  = re.compile(
-    r'(?:^|\b(?:and|then)\s+|,\s*)(check|verify|ensure|confirm|assert|validate|test)\b', re.IGNORECASE)
+    r'(?:^|\b(?:and|then)\s+|,\s*)(check|verify|ensure|confirm|assert|validate|test|see)\b', re.IGNORECASE)
 # The outcome is stated vaguely: the check says nothing concrete.
 VAGUE_OUTCOME_RE   = re.compile(
     r'\b(correctly|properly|as\s+expected|works?|working|fine|ok(?:ay)?|right|appropriately|'
     r'successfully|accordingly)\b', re.IGNORECASE)
+# "... files are created" says that something was made, not what to look for.
+# Only used for steps with no quoted value, <param> or number.
+VAGUE_STATE_END_RE = re.compile(
+    r'\b(?:is|are|was|were|has\s+been|have\s+been)\s+(?:created|generated)\s*\.?\s*$', re.IGNORECASE)
 # A bare outcome word is a concrete expectation ("... and ensure success").
 OUTCOME_WORD_RE    = re.compile(
     r'^\s*(?:in\s+)?(?:the\s+)?(success|failure|pass(?:es)?|fail(?:s|ure)?)\s*\.?\s*$', re.IGNORECASE)
@@ -186,7 +190,7 @@ LONG_SCENARIO_STEPS   = 10   # structural (step-count) long-scenario threshold
 LONG_SPEC_STEPS        = 40   # file-level "Overly Large Specification" threshold
 LARGE_TABLE_ROWS       = 15
 EXCESSIVE_PARAMS_LIMIT = 5    # a step with MORE than this many <params> is flagged
-ASSERTION_ROULETTE_MIN = 4
+ASSERTION_ROULETTE_MIN = 6
 MISSING_ASSERTION_MIN_STEPS = 4
 
 # Additional patterns for missing smells
@@ -1136,7 +1140,7 @@ def _states_expectation(rest: str) -> bool:
 
 def has_unclear_assertion(text: str) -> Tuple[bool, str]:
     """#20 Unclear Assertions: a check (verify / check / ensure / confirm /
-    assert / validate, or a step starting "Test") that does not say what the
+    assert / validate / see, or a step starting "Test") that does not say what the
     expected result is.
 
     Redesigned after the 2026-11 development round, where the old rule (a
@@ -1145,7 +1149,8 @@ def has_unclear_assertion(text: str) -> Tuple[bool, str]:
     the verb states an expectation (a second verb or an operator), is a bare
     outcome ("and ensure success"), or continues in a data table ("verify
     statistics with" + table, "<table:...>"). It is unclear when the outcome
-    is vague ("works", "correctly", "as expected"), when the verb has nothing
+    is vague ("works", "correctly", "as expected"), when the step only says
+    that something unnamed "is created" or "is generated", when the verb has nothing
     after it ("Assert Exists"), or when it only names what to look at."""
     clean = strip_quoted(text)
     matches = list(UNCLEAR_ASSERT_RE.finditer(clean))
@@ -1159,6 +1164,8 @@ def has_unclear_assertion(text: str) -> Tuple[bool, str]:
     if TABLE_EXPECT_RE.search(clean.rstrip()):
         return (False, "")
     if VAGUE_OUTCOME_RE.search(rest):
+        return (True, verb)
+    if VAGUE_STATE_END_RE.search(rest) and not re.search(r'"[^"]*"|<[^<>]+>|\d', text):
         return (True, verb)
     # strip_quoted keeps positions, so the same slice of the original text
     # shows a quoted outcome: 'Repeat last run and ensure "SUCCESS"'.
