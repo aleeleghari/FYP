@@ -1,0 +1,722 @@
+{
+ "gauge-tests": {
+  "Long Step Name": {
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Long Scenario": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Long Scenario (Step Count)": {
+   "tp": 14,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Overly Large Specification": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Large Data Table": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Excessive Parameters": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Empty Table Cell": {
+   "tp": 20,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Inconsistent Columns": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Empty Data Table": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Malformed Table": {
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Inconsistent Data Type": {
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Missing Parameter": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Invalid Placeholder": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Duplicate Step (Within Scenario)": {
+   "tp": 40,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Duplicate Step (Cross-File)": {
+   "tp": 112,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Duplicate Tags": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Empty Tags": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Empty Scenario": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Empty Step Definitions": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Invalid Gauge Syntax": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Steps with Formatting Issues": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Magic Value (Email)": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Steps with SQL Queries": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Steps with Mixed Languages": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Hard-Coded Data (Numeric)": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "External Resource Dependency": {
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Unmaintainable Steps": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Deprecated Steps": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Repetitive Steps": {
+   "tp": 5,
+   "fp": 0,
+   "fn": 15,
+   "fp_items": [],
+   "fn_items": [
+    [
+     "gauge-tests",
+     "advanced_topics/continue_on_failure/continue_on_failure_in_concepts.spec",
+     58
+    ],
+    [
+     "gauge-tests",
+     "advanced_topics/hooks/execution_hooks_passing.spec",
+     10
+    ],
+    [
+     "gauge-tests",
+     "advanced_topics/parallel_execution.spec",
+     7
+    ],
+    [
+     "gauge-tests",
+     "advanced_topics/rerun/rerun_failed_specs.spec",
+     11
+    ],
+    [
+     "gauge-tests",
+     "advanced_topics/rerun/rerun_last.spec",
+     10
+    ],
+    [
+     "gauge-tests",
+     "advanced_topics/rerun/rerun_last.spec",
+     67
+    ],
+    [
+     "gauge-tests",
+     "advanced_topics/tags/tagged_hooks_scenario_level.spec",
+     43
+    ],
+    [
+     "gauge-tests",
+     "advanced_topics/tags/tagged_hooks_scenario_level.spec",
+     7
+    ],
+    [
+     "gauge-tests",
+     "advanced_topics/tags/tagged_hooks_spec_level.spec",
+     7
+    ],
+    [
+     "gauge-tests",
+     "advanced_topics/tags/tagged_hooks_step_level.spec",
+     43
+    ],
+    [
+     "gauge-tests",
+     "advanced_topics/tags/tagged_hooks_step_level.spec",
+     7
+    ],
+    [
+     "gauge-tests",
+     "terminologies/concepts/nested_concept_execution.spec",
+     7
+    ],
+    [
+     "gauge-tests",
+     "terminologies/specifications/basic_specs.spec",
+     29
+    ],
+    [
+     "gauge-tests",
+     "terminologies/specifications/formating.spec",
+     41
+    ],
+    [
+     "gauge-tests",
+     "terminologies/specifications/multiple_specs_in_a_folder.spec",
+     11
+    ]
+   ]
+  },
+  "Redundant Preconditions": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  }
+ },
+ "python-selenium": {
+  "Long Step Name": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Long Scenario": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Long Scenario (Step Count)": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Overly Large Specification": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Large Data Table": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Excessive Parameters": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Empty Table Cell": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Inconsistent Columns": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Empty Data Table": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Malformed Table": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Inconsistent Data Type": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Missing Parameter": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Invalid Placeholder": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Duplicate Step (Within Scenario)": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Duplicate Step (Cross-File)": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Duplicate Tags": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Empty Tags": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Empty Scenario": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Empty Step Definitions": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Invalid Gauge Syntax": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Steps with Formatting Issues": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Magic Value (Email)": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Steps with SQL Queries": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Steps with Mixed Languages": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Hard-Coded Data (Numeric)": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "External Resource Dependency": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Unmaintainable Steps": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Deprecated Steps": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Repetitive Steps": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Redundant Preconditions": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  }
+ },
+ "java-maven-selenium": {
+  "Long Step Name": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Long Scenario": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Long Scenario (Step Count)": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Overly Large Specification": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Large Data Table": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Excessive Parameters": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Empty Table Cell": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Inconsistent Columns": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Empty Data Table": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Malformed Table": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Inconsistent Data Type": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Missing Parameter": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Invalid Placeholder": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Duplicate Step (Within Scenario)": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Duplicate Step (Cross-File)": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Duplicate Tags": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Empty Tags": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Empty Scenario": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Empty Step Definitions": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Invalid Gauge Syntax": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Steps with Formatting Issues": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Magic Value (Email)": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Steps with SQL Queries": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Steps with Mixed Languages": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Hard-Coded Data (Numeric)": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "External Resource Dependency": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Unmaintainable Steps": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Deprecated Steps": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Repetitive Steps": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  },
+  "Redundant Preconditions": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "fp_items": [],
+   "fn_items": []
+  }
+ },
+ "all": {
+  "tp": 219,
+  "fp": 0,
+  "fn": 15,
+  "precision": 1.0,
+  "recall": 0.9359,
+  "f1": 0.9669
+ }
+}

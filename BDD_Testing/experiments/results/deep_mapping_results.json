@@ -1,0 +1,132 @@
+{
+ "Fast": {
+  "gauge-tests": {
+   "steps": 926,
+   "mapped": 926,
+   "correct": 926,
+   "threshold": 0.5,
+   "wrong_above_threshold": 499,
+   "wrong_above_050": 499,
+   "unused": 6,
+   "seconds": 27.19
+  },
+  "python-selenium": {
+   "steps": 18,
+   "mapped": 18,
+   "correct": 18,
+   "threshold": 0.5,
+   "wrong_above_threshold": 5,
+   "wrong_above_050": 5,
+   "unused": 0,
+   "seconds": 1.39
+  },
+  "java-maven-selenium": {
+   "steps": 17,
+   "mapped": 17,
+   "correct": 17,
+   "threshold": 0.5,
+   "wrong_above_threshold": 4,
+   "wrong_above_050": 4,
+   "unused": 0,
+   "seconds": 1.4
+  },
+  "all": {
+   "steps": 961,
+   "mapped": 961,
+   "correct": 961,
+   "wrong_above_threshold": 508,
+   "wrong_above_050": 508,
+   "unused": 6,
+   "seconds": 30.0,
+   "threshold": 0.5
+  }
+ },
+ "Semantic": {
+  "gauge-tests": {
+   "steps": 926,
+   "mapped": 926,
+   "correct": 926,
+   "threshold": 0.5,
+   "wrong_above_threshold": 922,
+   "wrong_above_050": 922,
+   "unused": 6,
+   "seconds": 27.44
+  },
+  "python-selenium": {
+   "steps": 18,
+   "mapped": 18,
+   "correct": 18,
+   "threshold": 0.5,
+   "wrong_above_threshold": 18,
+   "wrong_above_050": 18,
+   "unused": 0,
+   "seconds": 1.47
+  },
+  "java-maven-selenium": {
+   "steps": 17,
+   "mapped": 17,
+   "correct": 17,
+   "threshold": 0.5,
+   "wrong_above_threshold": 17,
+   "wrong_above_050": 17,
+   "unused": 0,
+   "seconds": 1.45
+  },
+  "all": {
+   "steps": 961,
+   "mapped": 961,
+   "correct": 961,
+   "wrong_above_threshold": 957,
+   "wrong_above_050": 957,
+   "unused": 6,
+   "seconds": 30.4,
+   "threshold": 0.5
+  }
+ },
+ "Deep": {
+  "gauge-tests": {
+   "steps": 926,
+   "mapped": 926,
+   "correct": 926,
+   "threshold": 0.4,
+   "wrong_above_threshold": 923,
+   "wrong_above_050": 817,
+   "unused": 6,
+   "seconds": 4.21
+  },
+  "python-selenium": {
+   "steps": 18,
+   "mapped": 18,
+   "correct": 18,
+   "threshold": 0.4,
+   "wrong_above_threshold": 15,
+   "wrong_above_050": 14,
+   "unused": 0,
+   "seconds": 0.34
+  },
+  "java-maven-selenium": {
+   "steps": 17,
+   "mapped": 17,
+   "correct": 17,
+   "threshold": 0.4,
+   "wrong_above_threshold": 14,
+   "wrong_above_050": 13,
+   "unused": 0,
+   "seconds": 0.31
+  },
+  "all": {
+   "steps": 961,
+   "mapped": 961,
+   "correct": 961,
+   "wrong_above_threshold": 952,
+   "wrong_above_050": 844,
+   "unused": 6,
+   "seconds": 4.9,
+   "threshold": 0.4
+  }
+ },
+ "versions": {
+  "sentence_transformers": "3.2.1",
+  "python": "3.8.10"
+ }
+}
