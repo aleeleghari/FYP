@@ -9,8 +9,16 @@ the demo (their SHA-256 fingerprints are checked against the ones recorded with
 
 Reference labels
   LLM reference    experiments/annotation/study_llm_test/  (held-out round)
-                   400 real steps, two blind LLM annotators (Claude Opus,
-                   Claude Sonnet) + a blind LLM adjudicator for disagreements.
+                   243 steps (158 gauge-tests, 85 example specs), two blind LLM
+                   annotators (Claude Opus, Claude Sonnet) + a blind LLM
+                   adjudicator for disagreements. The study files also hold
+                   157 taiko steps; taiko was removed from the project, so
+                   those steps are left out (REMOVED_REPOS).
+  Professor        experiments/annotation/study_expert/  75 gauge-tests steps.
+
+Only the 25 step-level JUDGEMENT smells are scored (JUDGEMENT_SMELLS); any
+other smell in the labels or in the tool's output is ignored. These are the
+numbers of Chapter 5 of the report.
   Human reference  experiments/annotation/study_human/      (optional)
                    a random subset of the SAME held-out steps, labelled by two
                    people working alone, disagreements resolved together.
@@ -55,6 +63,27 @@ EXPERT_STUDY = os.path.join(ANN, "study_expert")
 RESULTS = os.path.join(HERE, "results")
 FINGERPRINTS = os.path.join(RESULTS, "reference_fingerprints.json")
 OWN_PREFIX = "BDD_Testing"
+REAL_PREFIX = "gauge-tests"
+# Projects that were removed from the evaluation; their steps are dropped on load.
+REMOVED_REPOS = ("taiko",)
+
+# The 25 step-level judgement smells (the professor's dropdown list). Only these
+# are scored: a label or a tool finding of any other smell is ignored.
+JUDGEMENT_SMELLS = [
+    "Hard-Coded Data", "Hard-Coded Named Entity", "Ambiguous Step", "Ambiguous Step (Table Row)",
+    "Steps with Ambiguous Keywords", "Conditional Steps", "Multiple Actions per Step",
+    "Hard-to-Understand Steps", "Unnecessary Negations", "Misleading Step Definitions",
+    "Non-descriptive Step Names", "Verbose Step Definitions", "Unclear Setup Steps", "Untestable Steps",
+    "Unclear Assertions", "Incorrect Assertions", "Steps with UI Assertions", "UI Element Dependency",
+    "Insufficient Waits", "Steps with External Data Sources", "Steps with External Dependencies",
+    "Steps with Side Effects", "Complicated Step Definitions", "Steps with Overly Complex Logic",
+    "Steps with Complex Loops",
+]
+_J = set(JUDGEMENT_SMELLS)
+
+
+def _removed(repo):
+    return str(repo).lower().startswith(REMOVED_REPOS)
 
 # ------------------------------------------------------------------ output
 if os.name == "nt":
@@ -160,8 +189,15 @@ def load_study(study):
             gold[i] = adj[i]["codes"]
         else:
             unresolved.append(i)
-    return {"items": a, "A": {i: a[i]["codes"] for i in both}, "B": {i: b[i]["codes"] for i in both},
-            "gold": gold, "unresolved": unresolved, "steps": len(a), "labelled": len(both)}
+    # Drop removed projects, keep judgement smells only (after the key is built,
+    # so the adjudicated answers are exactly the ones in the files).
+    keep = {i for i in a if not _removed(a[i]["repo"])}
+    both = [i for i in both if i in keep]
+    gold = {i: set(v) & _J for i, v in gold.items() if i in keep}
+    unresolved = [i for i in unresolved if i in keep]
+    return {"items": {i: a[i] for i in keep}, "A": {i: set(a[i]["codes"]) & _J for i in both},
+            "B": {i: set(b[i]["codes"]) & _J for i in both},
+            "gold": gold, "unresolved": unresolved, "steps": len(keep), "labelled": len(both)}
 
 
 # ------------------------------------------------------------------ the tool
@@ -203,7 +239,7 @@ def tool_smells(items):
             except (TypeError, ValueError):
                 pass
         for it in its:
-            pred[it["id"]] = {r["smell"] for r in by_line.get(int(it["line"]), []) if r["smell"] in STEP_SMELLS}
+            pred[it["id"]] = {r["smell"] for r in by_line.get(int(it["line"]), []) if r["smell"] in _J}
     return pred, len(by_file), missing
 
 
@@ -226,12 +262,12 @@ def scores(gold, pred, ids):
 
 
 def kappa_sets(x, y, ids):
-    """Cohen's kappa over every (step x smell type) decision."""
+    """Cohen's kappa over every (step x judgement smell) decision."""
     from evaluation import cohen_kappa
     if not ids:
         return float("nan")
-    fa = [s in x[i] for i in ids for s in STEP_SMELLS]
-    fb = [s in y[i] for i in ids for s in STEP_SMELLS]
+    fa = [s in x[i] for i in ids for s in JUDGEMENT_SMELLS]
+    fb = [s in y[i] for i in ids for s in JUDGEMENT_SMELLS]
     return cohen_kappa(fa, fb)
 
 
@@ -342,7 +378,8 @@ def cmd_score(args):
 
     lg = llm["gold"]
     lid = sorted(i for i in lg if i in pred)
-    lid_real = [i for i in lid if not str(items[i]["repo"]).startswith(OWN_PREFIX)]
+    lid_real = [i for i in lid if str(items[i]["repo"]).startswith(REAL_PREFIX)]
+    lid_own = [i for i in lid if str(items[i]["repo"]).startswith(OWN_PREFIX)]
     rows, report = [], {"run_at": time.strftime("%Y-%m-%d %H:%M:%S"), "tool": tool_version()}
 
     def add(name, gold, ids, key, pred_override=None):
@@ -353,10 +390,11 @@ def cmd_score(args):
         report[key] = sc
         return sc
 
-    rule("2. Tool vs reference labels  (precision / recall / F1 over step-level smells)")
+    rule(f"2. Tool vs reference labels  (precision / recall / F1 over the {len(JUDGEMENT_SMELLS)} judgement smells)")
     add("LLM reference (2 LLMs + adjudicator)", lg, lid, "llm_all")
     add("  ... without Hard-Coded Data *", _without(lg, HCD), lid, "llm_no_hcd", pred_override=_without(pred, HCD))
-    add("  ... real projects only", lg, lid_real, "llm_real")
+    add("  ... gauge-tests only", lg, lid_real, "llm_real")
+    add("  ... example specs only", lg, lid_own, "llm_own")
     hid = []
     if human:
         hg = human["gold"]
@@ -367,7 +405,7 @@ def cmd_score(args):
             add("LLM reference on the same steps", lg, same, "llm_same_steps")
     table(["reference", "steps", "precision", "recall", "F1", "TP", "FP", "FN"], rows)
     print(D("  * Hard-Coded Data was redefined after labelling (quoted Gauge arguments are parameters, not\n"
-            "    hard-coded data), so the report quotes F1 with and without it (Section 5.2.11)."))
+            "    hard-coded data), so the report quotes F1 with and without it (Chapter 5)."))
     if not human:
         print(D("  (no human reference yet - create it with `human-packet`)"))
     elif human["unresolved"] or human["labelled"] < human["steps"]:
@@ -425,6 +463,8 @@ def cmd_score(args):
         adj = read_adjudication(os.path.join(LLM_STUDY, "adjudication.xlsx"))
         gi = {}
         for i in a:
+            if _removed(a[i]["repo"]):
+                continue
             ia, ib = a[i]["impl"], b.get(i, {}).get("impl")
             if ia in (None, "n/a") or ib in (None, "n/a"):
                 continue
@@ -496,13 +536,13 @@ def cmd_spot(args):
         rule(f"Step {k} of {len(pick)}")
         _show_step(i, items, pred, llm, human, defs, reveal=False)
         if args.blind:
-            print(D("  Codes: " + ", ".join(f"{c}={n}" for c, n in CODES.items())))
+            print(D("  Codes: " + ", ".join(f"{c}={n}" for c, n in CODES.items() if n in _J)))
             while True:
                 ans = _ask("  Your smell codes for this step (e.g. S08; S23, or none): ")
                 if ans is None:
                     return 0
                 try:
-                    mine = parse_codes(ans)
+                    mine = parse_codes(ans) & _J
                     break
                 except ValueError as e:
                     print(R("  " + str(e)))
@@ -557,7 +597,7 @@ def cmd_show(args):
         items.update(human["items"])
     i = args.id.upper()
     if i not in items:
-        print(R(f"{i} is not in the reference set (IDs run T0001-T{len(llm['items']):04d})."))
+        print(R(f"{i} is not in the reference set ({len(llm['items'])} steps; taiko steps were removed)."))
         return 1
     pred, _, _ = tool_smells({i: items[i]})
     defs = _definitions()
@@ -592,16 +632,7 @@ def cmd_show(args):
 # The 25 step-level smells the professor could choose from (sheet "Dropdown
 # options"). The tool is only scored on these: a tool finding of a smell the
 # professor was not asked about is neither right nor wrong.
-EXPERT_SMELLS = [
-    "Hard-Coded Data", "Hard-Coded Named Entity", "Ambiguous Step", "Ambiguous Step (Table Row)",
-    "Steps with Ambiguous Keywords", "Conditional Steps", "Multiple Actions per Step",
-    "Hard-to-Understand Steps", "Unnecessary Negations", "Misleading Step Definitions",
-    "Non-descriptive Step Names", "Verbose Step Definitions", "Unclear Setup Steps", "Untestable Steps",
-    "Unclear Assertions", "Incorrect Assertions", "Steps with UI Assertions", "UI Element Dependency",
-    "Insufficient Waits", "Steps with External Data Sources", "Steps with External Dependencies",
-    "Steps with Side Effects", "Complicated Step Definitions", "Steps with Overly Complex Logic",
-    "Steps with Complex Loops",
-]
+EXPERT_SMELLS = JUDGEMENT_SMELLS
 EXPERT_REPO = "gauge-tests-master"
 
 
@@ -769,7 +800,7 @@ def cmd_human_packet(args):
         print(R(f"{_rel(HUMAN_STUDY)} already has workbooks - labels may be in progress. Use --force to overwrite."))
         return 1
     with open(os.path.join(LLM_STUDY, "manifest.csv"), encoding="utf-8-sig") as f:
-        rows = list(csv.DictReader(f))
+        rows = [r for r in csv.DictReader(f) if not _removed(r["repo"])]
     rng = random.Random(args.seed)
     by_repo = {}
     for r in rows:
