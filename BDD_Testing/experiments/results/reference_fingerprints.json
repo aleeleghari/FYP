@@ -1,0 +1,15 @@
+{
+  "recorded": "2026-12-27 17:09",
+  "tool": "commit a6477cb8, rules unchanged since that commit",
+  "files": {
+    "experiments/annotation/study_llm_test/manifest.csv": "349f4994140a003dd7fc1aef5301f7df0c65f7cb345a3e735413a3d3b6780ede",
+    "experiments/annotation/study_llm_test/labels_A.csv": "35b1aabe5860787714c00b16b686f5a83e040a52d8f695e10d952fa132ebea72",
+    "experiments/annotation/study_llm_test/labels_B.csv": "78f1d251194fdc9be85e3d100841a1ac49983f941e9d7c3b6eb32bdcdd03cd4c",
+    "experiments/annotation/study_llm_test/adjudication_decisions.csv": "b01e4523af8d98ab8a883256ea8bfe9264beac7b0762e9b9a4bbf60ce45505db",
+    "experiments/annotation/study_llm_test/annotation_A.xlsx": "b41f62a9cf9441ae232f4cca13901c8572acf197034c9c14d305236a1306d002",
+    "experiments/annotation/study_llm_test/annotation_B.xlsx": "5ad03172bcdd8a363b1bdf9d85612d610938df0224d8fa65dae19a1c2aaa613d",
+    "experiments/annotation/study_llm_test/adjudication.xlsx": "514112d76a45c1e44f49b573402ee56cc683ed6962ec5914a76abd5ec32a104a",
+    "experiments/annotation/study_expert/professor_sheet_export.md": "6f4384db4d2f68f5a96e65b3c37581df460efd7e611a6e1ae4d7d52f974d3f8c",
+    "experiments/annotation/study_expert/professor_steps.csv": "041bc8bcae8d50d998fb130bcd3b2678892896984873425c60c99232391717bc"
+  }
+}

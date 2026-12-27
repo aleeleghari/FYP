@@ -474,11 +474,40 @@ _IGNORED_DIRS = {".git", ".hg", ".svn", ".venv", "venv", "__pycache__", "node_mo
                  "build", "dist", "target", "bin", "obj", "reports", "logs"}
 
 
-def _walk_project(top: str):
-    """os.walk that skips ignored and hidden directories."""
+def gauge_excluded_dirs(root: str) -> set:
+    """Absolute paths listed in `gauge_exclude_dirs` in the project's
+    env/<name>/*.properties files - the folders Gauge itself does not search
+    for specs and concepts (for this dashboard: the uploads/ folder, which holds
+    copies of other people's projects)."""
+    out = set()
+    env = os.path.join(root, "env")
+    if not os.path.isdir(env):
+        return out
+    for dirpath, _, files in os.walk(env):
+        for f in files:
+            if not f.endswith(".properties"):
+                continue
+            try:
+                with open(os.path.join(dirpath, f), encoding="utf-8", errors="replace") as fh:
+                    for line in fh:
+                        key, sep, value = line.partition("=")
+                        if sep and key.strip() == "gauge_exclude_dirs":
+                            for d in value.split(","):
+                                d = d.strip().strip("/\\")
+                                if d:
+                                    out.add(os.path.normcase(os.path.abspath(os.path.join(root, d))))
+            except OSError:
+                continue
+    return out
+
+
+def _walk_project(top: str, excluded: Optional[set] = None):
+    """os.walk that skips ignored, hidden and Gauge-excluded directories."""
+    excluded = excluded or set()
     for dirpath, dirnames, files in os.walk(top):
         dirnames[:] = sorted(d for d in dirnames
-                             if d not in _IGNORED_DIRS and not d.startswith("."))
+                             if d not in _IGNORED_DIRS and not d.startswith(".")
+                             and os.path.normcase(os.path.abspath(os.path.join(dirpath, d))) not in excluded)
         yield dirpath, files
 
 
@@ -515,9 +544,10 @@ def load_project(root: str, specs_subdir: str = "specs",
         specs_inside_root = False
     if os.path.isdir(specs_dir) and not specs_inside_root:
         concept_roots.append(specs_dir)
+    excluded = gauge_excluded_dirs(root)
     concept_files = []
     for top in concept_roots:
-        for dirpath, files in _walk_project(top):
+        for dirpath, files in _walk_project(top, excluded):
             concept_files.extend(os.path.join(dirpath, f) for f in sorted(files)
                                  if f.endswith(".cpt"))
     for path in concept_files:
@@ -545,7 +575,7 @@ def load_project(root: str, specs_subdir: str = "specs",
 
     # Java step implementations (Gauge's Java runner), wherever they live in the
     # project -- normally src/test/java. Build output folders are skipped.
-    for dirpath, files in _walk_project(root):
+    for dirpath, files in _walk_project(root, excluded):
         for f in sorted(files):
             if not f.endswith(".java"):
                 continue
